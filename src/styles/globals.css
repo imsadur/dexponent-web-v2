@@ -1,0 +1,433 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Page content width: every section's content spans the full viewport minus a fixed
+   24px gutter each side (1440px viewport → 1392px content). Sections themselves carry no
+   horizontal padding, so this is the only side spacing. */
+@layer components {
+  .page-container {
+    width: 100%;
+    padding-inline: 24px;
+  }
+}
+
+@import "./tokens.css";
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+}
+
+body {
+  margin: 0;
+  background: #0d0f0f;
+  color: #e8ebf0;
+  font: 400 var(--text-base) / 1.6 var(--font-body-stack);
+  -webkit-font-smoothing: antialiased;
+  position: relative;
+}
+
+/* Film grain overlay */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23noise)' opacity='0.05'/%3E%3C/svg%3E");
+  opacity: 0.5;
+  z-index: 1;
+}
+
+a {
+  color: inherit;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+p {
+  margin: 0;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  font-family: var(--font-display-stack);
+  font-variation-settings: "wdth" 112;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: var(--text-h1);
+  font-weight: 780;
+}
+
+h2 {
+  font-size: var(--text-h2);
+  font-weight: 740;
+}
+
+h3 {
+  font-size: var(--text-h3);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  font-variation-settings: "wdth" 105;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* Layout primitives */
+.wrap {
+  max-width: var(--wrap);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.section {
+  padding-block: var(--section-y);
+  border-top: 1px solid var(--line);
+}
+
+/* Text utilities */
+.lede {
+  font-size: var(--text-lg);
+  color: var(--muted);
+  max-width: 58ch;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.mono {
+  font-family: var(--font-mono-stack);
+  font-variant-numeric: tabular-nums;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Glassmorphism utilities */
+.glass {
+  background: rgba(15, 23, 42, 0.8);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(148, 163, 184, 0.1);
+}
+
+.glass-sm {
+  background: rgba(15, 23, 42, 0.6);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(148, 163, 184, 0.08);
+}
+
+/* Gradient utilities */
+.gradient-primary {
+  background: linear-gradient(135deg, #34d399 0%, #0d9488 100%);
+}
+
+.gradient-text-primary {
+  background: linear-gradient(135deg, #6ee7b7 0%, #14b8a6 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Glow effects */
+.glow-primary {
+  box-shadow: 0 0 20px rgba(52, 211, 153, 0.3), 0 0 40px rgba(20, 184, 166, 0.12);
+}
+
+.glow-hover {
+  transition: box-shadow 0.3s ease;
+}
+
+.glow-hover:hover {
+  box-shadow: 0 0 30px rgba(52, 211, 153, 0.45), 0 0 60px rgba(20, 184, 166, 0.2);
+}
+
+/* Smooth scroll and animations */
+@supports (scroll-behavior: smooth) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* About hero portal coin: slow float + tilt, twinkling glint (stilled by reduced motion). */
+@keyframes dex-coin-float {
+  0%, 100% { transform: translateY(0) rotateY(-8deg) rotateX(4deg); }
+  50% { transform: translateY(-10px) rotateY(8deg) rotateX(-3deg); }
+}
+@keyframes dex-glint {
+  0%, 100% { opacity: 0.55; transform: scale(0.85) rotate(0deg); }
+  50% { opacity: 1; transform: scale(1.1) rotate(8deg); }
+}
+.dex-portal-coin-body {
+  animation: dex-coin-float 7s ease-in-out infinite;
+  transform-style: preserve-3d;
+}
+.dex-portal-glint {
+  animation: dex-glint 3.2s ease-in-out infinite;
+}
+
+/* Cursor styles */
+body {
+  cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32"><circle cx="16" cy="16" r="6" fill="none" stroke="%23a78bfa" stroke-width="2"/></svg>') 16 16, auto;
+}
+
+/* Sections with proper spacing */
+.section {
+  position: relative;
+  padding: 12rem 0;
+}
+
+.section-header {
+  margin-bottom: 4rem;
+}
+
+/* Tables and data styling */
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th {
+  text-align: left;
+  font-weight: 600;
+  padding: 1rem;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+  font-family: var(--font-mono-stack);
+  font-size: 0.875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #94a3b8;
+}
+
+td {
+  padding: 1rem;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.05);
+}
+
+tr:hover {
+  background: rgba(148, 163, 184, 0.05);
+}
+
+/* Letter 3D swap CTA labels (see components/ui/Letter3DButton.tsx). */
+.l3d-cube {
+  height: 24px;
+  transform-style: preserve-3d;
+  transform: translateZ(-12px) rotateX(0deg);
+  transition: transform 0.55s cubic-bezier(0.65, 0, 0.35, 1);
+}
+.l3d-face {
+  height: 24px;
+  backface-visibility: hidden;
+}
+.l3d-front {
+  transform: translateZ(12px);
+}
+.l3d-bottom {
+  transform: rotateX(-90deg) translateZ(12px);
+}
+.l3d-btn:hover .l3d-cube,
+.l3d-btn:focus-visible .l3d-cube {
+  transform: translateZ(-12px) rotateX(90deg);
+}
+@media (prefers-reduced-motion: reduce) {
+  .l3d-cube {
+    transition: none !important;
+  }
+}
+
+/* Letter-roll links (see components/ui/RollLink.tsx), after nubo.framer.website. */
+.roll-link {
+  display: inline-block;
+  transition: opacity 0.35s ease;
+}
+.roll-box {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+  height: 1.2em;
+  line-height: 1.2;
+  vertical-align: bottom;
+}
+.roll-inner {
+  display: block;
+  transition: transform 0.5s cubic-bezier(0.65, 0, 0.35, 1);
+}
+.roll-link:hover,
+.roll-link:focus-visible {
+  opacity: 0.5;
+}
+.roll-link:hover .roll-inner,
+.roll-link:focus-visible .roll-inner,
+/* .roll-trigger: roll a RollText inside a larger hover target (e.g. a whole card) without dimming it */
+.roll-trigger:hover .roll-inner,
+.roll-trigger:focus-visible .roll-inner {
+  transform: translateY(-1.2em);
+}
+@media (prefers-reduced-motion: reduce) {
+  .roll-inner {
+    transition: none;
+  }
+}
+
+/* Mega-menu card: two "stars" travel round its 1px border, starting at the top-right and
+   bottom-left corners. A rotating conic gradient (two bright arcs 180° apart) on the
+   padding ring; @property lets the angle animate smoothly. */
+@property --star-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+.star-border {
+  background:
+    conic-gradient(
+      from var(--star-angle),
+      transparent 0deg 22deg,
+      rgba(61, 196, 134, 0.95) 38deg,
+      #ffffff 44deg,
+      transparent 52deg 202deg,
+      rgba(255, 211, 107, 0.95) 218deg,
+      #ffffff 224deg,
+      transparent 232deg 360deg
+    ),
+    rgba(255, 255, 255, 0.1);
+  animation: star-orbit 5s linear infinite;
+}
+@keyframes star-orbit {
+  to {
+    --star-angle: 360deg;
+  }
+}
+
+/* "Live" status dot: smooth breathing blink. */
+.live-dot {
+  line-height: 1;
+  animation: live-blink 1.8s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+@keyframes live-blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.15;
+  }
+}
+
+/* Hero badge: two faint stars glide along the pill's outline, one from the top-left, one from
+   the bottom-right. Drawn on a ::before ring (masked to the border) so the pill stays
+   transparent inside. */
+.star-ring::before {
+  content: "";
+  position: absolute;
+  inset: -0.826px;
+  border-radius: inherit;
+  padding: 1px;
+  background: conic-gradient(
+    from calc(var(--star-angle) + 236deg),
+    transparent 0deg 26deg,
+    rgba(167, 139, 250, 0.55) 38deg,
+    rgba(237, 233, 254, 0.95) 43deg,
+    transparent 50deg 206deg,
+    rgba(167, 139, 250, 0.55) 218deg,
+    rgba(237, 233, 254, 0.95) 223deg,
+    transparent 230deg 360deg
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  animation: star-orbit 7s linear infinite;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .star-border,
+  .star-ring::before,
+  .live-dot {
+    animation: none;
+  }
+}
+
+/* Strategies token background (components/effects/TokenBackground.tsx): stripes drift
+   sideways, film grain jitters. Both stop under reduced motion. */
+.tokenbg-stripes {
+  animation: tokenbg-drift 22s ease-in-out infinite alternate;
+}
+@keyframes tokenbg-drift {
+  to {
+    background-position: 28px 0;
+  }
+}
+.tokenbg-grain {
+  animation: tokenbg-grain 1.2s steps(6) infinite;
+}
+@keyframes tokenbg-grain {
+  0% { transform: translate(0, 0); }
+  20% { transform: translate(-3%, 2%); }
+  40% { transform: translate(2%, -3%); }
+  60% { transform: translate(-2%, -1%); }
+  80% { transform: translate(3%, 3%); }
+  100% { transform: translate(0, 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tokenbg-stripes,
+  .tokenbg-grain {
+    animation: none;
+  }
+}
+
+/* v2: lightweight token strip for touch / low-power devices (see TokenCylinder). Two copies of
+   the row scroll by exactly one copy's width, so the loop is seamless. Compositor-only. */
+@keyframes dex-marquee { from { transform: translate3d(0, -50%, 0); } to { transform: translate3d(-50%, -50%, 0); } }
+.dex-marquee { animation: dex-marquee 40s linear infinite; will-change: transform; }
+@media (prefers-reduced-motion: reduce) { .dex-marquee { animation: none; } }

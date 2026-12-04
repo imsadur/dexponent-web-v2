@@ -1,0 +1,1170 @@
+{
+"title": "Privacy Policy",
+"updated": "7th July 2025",
+"blocks": [
+{
+"t": "h2",
+"x": "GLOBAL PRIVACY POLICY"
+},
+{
+"t": "p",
+"x": "Welcome to the Privacy Policy of Dexponent Inc. (\"Dexponent,\" \"Company,\" \"we,\" \"us,\" or \"our\"). We respect your privacy and are committed to protecting your personal information in accordance with applicable data protection laws."
+},
+{
+"t": "p",
+"x": "This Privacy Policy explains how we collect, use, share, and safeguard the personal data you may provide when interacting with our website https://dexponent.com/ browser extension, mobile application, and other features, tools, or functionalities we make available (collectively, the \"Services\")."
+},
+{
+"t": "p",
+"x": "For the purposes of applicable privacy and data protection laws, including the General Data Protection Regulation (EU) 2016/679 (\"GDPR\") and the UK GDPR, Dexponent Inc. acts as the data controller for the processing of your personal information as described in this Policy."
+},
+{
+"t": "h2",
+"x": "Non-Custodial Architecture Disclosure"
+},
+{
+"t": "p",
+"x": "Dexponent provides a non-custodial wallet interface. This means:"
+},
+{
+"t": "li",
+"x": "You alone control your private keys and digital assets."
+},
+{
+"t": "li",
+"x": "Dexponent never receives, stores, or transmits your funds or private keys."
+},
+{
+"t": "li",
+"x": "All cryptographic operations—including transaction signing—occur locally on your device."
+},
+{
+"t": "li",
+"x": "Dexponent does not act as a custodian, money services business (MSB), or financial intermediary and does not require a money-transmitter license under U.S. or applicable laws."
+},
+{
+"t": "p",
+"x": "Please read this Privacy Policy carefully. By using our Services, you acknowledge that you have read and understood this policy and agree to the terms described herein. If you do not agree with this Privacy Policy, you should not access or use the Services."
+},
+{
+"t": "h2",
+"x": "Questions or Concerns?"
+},
+{
+"t": "p",
+"x": "If you have any questions or concerns about our privacy practices or this policy, you can contact us using the details provided at the end of this document."
+},
+{
+"t": "h2",
+"x": "What Dexponent Users Should Know About Their Privacy"
+},
+{
+"t": "p",
+"x": "At Dexponent, your privacy and security are at the core of how we build. Our goal is to provide a powerful, self-custodial experience that respects your control, minimizes unnecessary data collection, and keeps you in charge of your interactions with the DeFi ecosystem."
+},
+{
+"t": "p",
+"x": "We've designed Dexponent from the ground up to minimize the collection and processing of personal information. Here's what that means for you:"
+},
+{
+"t": "h3",
+"x": "What We Don't Do"
+},
+{
+"t": "li",
+"x": "We never collect your private keys, recovery phrases, or seed words."
+},
+{
+"t": "li",
+"x": "We don't hold or transmit your digital assets—you control your assets at all times."
+},
+{
+"t": "li",
+"x": "We do not sell your personal data to anyone, under any circumstances."
+},
+{
+"t": "li",
+"x": "We don't collect or retain sensitive personal data unless necessary to operate specific features or comply with applicable laws (and only with your consent, where required)."
+},
+{
+"t": "li",
+"x": "We don't process full financial or banking information—even when you use third-party services like token bridges or fiat onramps, such details are handled entirely by those third-party providers."
+},
+{
+"t": "h3",
+"x": "When We May Process Technical Information (e.g. IP Addresses)"
+},
+{
+"t": "p",
+"x": "Dexponent may temporarily process device-related technical data, such as IP addresses, only in limited situations, such as:"
+},
+{
+"t": "li",
+"x": "To facilitate secure network access and prevent abuse or attacks (e.g., DDoS mitigation)."
+},
+{
+"t": "li",
+"x": "To measure latency or performance issues to improve the responsiveness of the app."
+},
+{
+"t": "li",
+"x": "To comply with regulatory obligations, such as economic sanctions or geographic restrictions."
+},
+{
+"t": "li",
+"x": "To proxy requests to third-party protocols (where applicable), helping reduce your device's direct exposure."
+},
+{
+"t": "li",
+"x": "To route traffic via servers closer to your location (if necessary) for smoother interaction."
+},
+{
+"t": "p",
+"x": "If you'd prefer not to share certain technical data like your IP address, you can always use tools like a Virtual Private Network (VPN) to add an additional layer of privacy."
+},
+{
+"t": "h3",
+"x": "What We May Collect (When Necessary)"
+},
+{
+"t": "p",
+"x": "We collect limited categories of information, and only as needed to provide or improve the service:"
+},
+{
+"t": "p",
+"x": "Wallet Addresses: We may process your wallet address temporarily in relation to signed transactions or requests initiated by you. This happens only within the scope of your use of the Dexponent interface and is never retained unnecessarily."
+},
+{
+"t": "p",
+"x": "Settings and Preferences: Some configuration preferences are stored locally on your device. If you opt in to sync across devices, encrypted copies may be processed by Dexponent—only you can decrypt them."
+},
+{
+"t": "p",
+"x": "Feedback & Support Interactions: If you contact us for help, we may retain your communications (e.g. emails or feedback forms) to improve service."
+},
+{
+"t": "p",
+"x": "Event Analytics (Optional): If you choose to opt in, we may collect anonymized usage metrics (e.g. how often a feature is used). These analytics are pseudonymous and help us improve functionality. You can opt out anytime."
+},
+{
+"t": "p",
+"x": "Marketing Preferences (Optional): If you subscribe to updates or marketing emails, we may collect information on your interaction with those communications (e.g., open rate). You can unsubscribe at any time."
+},
+{
+"t": "p",
+"x": "Device Identifiers (Optional): If you opt in to receive mobile push notifications, we may store a device token to send those messages. You can revoke this at any time through your device settings."
+},
+{
+"t": "h3",
+"x": "Third-Party Providers"
+},
+{
+"t": "p",
+"x": "Some services (e.g., fiat ramps, bridges, or RPC infrastructure) may be provided by third-party partners. Dexponent does not control their data practices, so we encourage you to review their privacy policies before using their features. Your interaction with such services is always voluntary and may be turned off or routed through different providers if you prefer."
+},
+{
+"t": "h3",
+"x": "You Stay in Control"
+},
+{
+"t": "p",
+"x": "Dexponent is committed to giving you meaningful control over your privacy. Most data processing is optional and can be managed via your local settings or by adjusting your interaction with external tools."
+},
+{
+"t": "p",
+"x": "We encourage you to review our full Privacy Policy for a detailed explanation of what we collect and how we handle your data."
+},
+{
+"t": "h2",
+"x": "1. Our Role and Your Relationship With Dexponent"
+},
+{
+"t": "p",
+"x": "This section explains how Dexponent Inc. interacts with you, the individual or entity using our services, and how we determine the handling of your personal information."
+},
+{
+"t": "p",
+"x": "Dexponent provides access to its non-custodial software interface and related services and determines the purpose and means of processing any personal data you share with us. In this context, Dexponent acts as a data controller under applicable data protection laws, where relevant."
+},
+{
+"t": "p",
+"x": "You are subject to our Terms of Service when using the platform. If you are using Dexponent on behalf of a company or other legal entity, that organization is considered the account holder and may have certain rights over your access or use of the Services. You represent that you are authorized to act on behalf of such an entity and that your use of the Services is governed by both our Terms and any applicable internal policies of your organization."
+},
+{
+"t": "p",
+"x": "Importantly, Dexponent never takes custody of your digital assets, private keys, or transactions. All cryptographic actions take place locally on your device, and you remain in full control of your assets at all times."
+},
+{
+"t": "h2",
+"x": "2. Information We Collect About You"
+},
+{
+"t": "p",
+"x": "Dexponent collects a limited amount of personal information to provide, maintain, and improve our non-custodial services. We do not collect your private keys, do not sell your personal data, and avoid processing personal information unless it is strictly necessary to deliver the services or comply with applicable law."
+},
+{
+"t": "p",
+"x": "We collect information in the following ways:"
+},
+{
+"t": "li",
+"x": "Information you voluntarily share with us (e.g., for support or feature access)"
+},
+{
+"t": "li",
+"x": "Information collected automatically through your use of the platform"
+},
+{
+"t": "li",
+"x": "Information from third-party service providers, only where necessary"
+},
+{
+"t": "h3",
+"x": "2.1. Information You Provide to Us"
+},
+{
+"t": "p",
+"x": "Depending on how you interact with Dexponent, you may choose to share certain personal information, including:"
+},
+{
+"t": "p",
+"x": "Contact Details: When you engage with customer support or subscribe to communications, you may provide your name, email address, or other contact preferences."
+},
+{
+"t": "p",
+"x": "Support Interactions: If you contact us for assistance, we collect any details you provide (e.g., bug reports, wallet type, browser info, and messages) to help resolve your request."
+},
+{
+"t": "p",
+"x": "Feedback and Surveys: If you participate in a feedback form or usability research, we may collect your responses and any data you share voluntarily."
+},
+{
+"t": "p",
+"x": "Optional Account Information: In some cases (e.g., advanced features), you may be offered the option to create a user profile. If you choose to do so, we will collect the minimum information necessary for that feature (e.g., email or username)."
+},
+{
+"t": "p",
+"x": "Dexponent will never ask for or store your private keys, recovery phrases, or wallet seed data."
+},
+{
+"t": "h3",
+"x": "2.2. Information We Collect Automatically"
+},
+{
+"t": "p",
+"x": "Dexponent may collect limited technical information through your device to enable core functionality and improve performance. This may include:"
+},
+{
+"t": "p",
+"x": "IP Address: Used temporarily for basic network operations such as security protections, DDOS mitigation, or geographic-based service restrictions. This data is anonymized or discarded as quickly as operationally possible."
+},
+{
+"t": "p",
+"x": "Device Information: Including browser type, device type, operating system, and screen resolution, which we may use solely to ensure the interface functions correctly and is compatible with your device."
+},
+{
+"t": "p",
+"x": "Interaction Data: Such as general navigation behavior, button clicks, and usage patterns (e.g., time on page), collected in anonymized form for performance analysis or optional analytics."
+},
+{
+"t": "p",
+"x": "Cookies and Local Storage: Dexponent may use essential cookies or local device storage to remember your settings. You can manage cookie preferences via your browser or device settings. We do not use third-party advertising cookies."
+},
+{
+"t": "h3",
+"x": "2.3. Location Information"
+},
+{
+"t": "p",
+"x": "Dexponent may infer your general geographic location (e.g., city or country) from your IP address to:"
+},
+{
+"t": "li",
+"x": "Route you to the closest server"
+},
+{
+"t": "li",
+"x": "Comply with regulatory restrictions on jurisdictional access"
+},
+{
+"t": "li",
+"x": "Detect and prevent fraudulent or abusive activity"
+},
+{
+"t": "p",
+"x": "We do not track precise GPS location or store geolocation data."
+},
+{
+"t": "h3",
+"x": "2.4. Third-Party Sources"
+},
+{
+"t": "p",
+"x": "If you interact with Dexponent through third-party channels (e.g., email platforms, analytics tools, or integration partners), we may receive limited information such as:"
+},
+{
+"t": "li",
+"x": "Email confirmation of newsletter opt-ins"
+},
+{
+"t": "li",
+"x": "Aggregated usage stats via privacy-respecting analytics providers"
+},
+{
+"t": "li",
+"x": "Third-party bug reports or compatibility data (e.g., from wallet connect interfaces)"
+},
+{
+"t": "p",
+"x": "All such integrations are subject to strict contractual and technical safeguards, and Dexponent never shares or receives unnecessary personal data."
+},
+{
+"t": "h2",
+"x": "3. How We Use the Personal Information We Collect"
+},
+{
+"t": "p",
+"x": "At Dexponent, we collect only the minimum personal information necessary to deliver and improve our services. We do not sell your personal data, and we use the information we collect only for legitimate, clearly defined purposes. The ways in which we use your personal information include:"
+},
+{
+"t": "h3",
+"x": "3.1 Service Provision and User Access"
+},
+{
+"t": "p",
+"x": "We may use your personal information to:"
+},
+{
+"t": "li",
+"x": "Allow you to access and interact with the platform and its features."
+},
+{
+"t": "li",
+"x": "Process and respond to your requests (such as customer support or feature use)."
+},
+{
+"t": "li",
+"x": "Enable essential service functionality such as performance optimization, security, and session continuity."
+},
+{
+"t": "p",
+"x": "In limited circumstances, where you have opted into optional services (e.g., email updates or advanced features), we may use your contact details for authentication or notification purposes."
+},
+{
+"t": "h3",
+"x": "3.2 Personalization and User Experience"
+},
+{
+"t": "p",
+"x": "We may use device-level or usage-based information (e.g., region, language, or browser type) to:"
+},
+{
+"t": "li",
+"x": "Customize certain aspects of the platform to match your preferences."
+},
+{
+"t": "li",
+"x": "Improve loading speeds or route you to optimal infrastructure based on your location."
+},
+{
+"t": "li",
+"x": "Support integration with third-party decentralized applications or blockchain services when you initiate such connections."
+},
+{
+"t": "h3",
+"x": "3.3 Platform Development and Optimization"
+},
+{
+"t": "p",
+"x": "We use aggregated, anonymized usage information to:"
+},
+{
+"t": "li",
+"x": "Identify trends, performance issues, or user behavior patterns to enhance the platform."
+},
+{
+"t": "li",
+"x": "Debug problems, test new features, and ensure compatibility across devices."
+},
+{
+"t": "p",
+"x": "No personally identifiable behavior tracking is performed unless explicitly consented to by you."
+},
+{
+"t": "h3",
+"x": "3.4 Communication and Support"
+},
+{
+"t": "p",
+"x": "We may use your information to:"
+},
+{
+"t": "li",
+"x": "Respond to inquiries or support requests you initiate."
+},
+{
+"t": "li",
+"x": "Send system alerts or important notices (e.g., updates to this Privacy Policy, Terms of Service, or major changes to our infrastructure)."
+},
+{
+"t": "li",
+"x": "Ensure continuity of service and resolve account-related issues."
+},
+{
+"t": "p",
+"x": "Dexponent will never contact you to request your private keys, recovery phrases, or wallet credentials. Any such request should be reported as fraudulent."
+},
+{
+"t": "h3",
+"x": "3.5 Marketing (Optional and Consent-Based)"
+},
+{
+"t": "p",
+"x": "If you opt in, we may use your email address or browser preferences to:"
+},
+{
+"t": "li",
+"x": "Send you occasional updates, feature announcements, or educational content."
+},
+{
+"t": "li",
+"x": "Deliver surveys, feedback requests, or promotions relevant to your use of Dexponent."
+},
+{
+"t": "p",
+"x": "You can opt out of marketing communications at any time by following the unsubscribe link in our emails or updating your preferences."
+},
+{
+"t": "h3",
+"x": "3.6 Aggregated Analytics and Insights"
+},
+{
+"t": "p",
+"x": "We may anonymize or de-identify data for:"
+},
+{
+"t": "li",
+"x": "Measuring user adoption and feature usage."
+},
+{
+"t": "li",
+"x": "Understanding platform performance in different regions or devices."
+},
+{
+"t": "li",
+"x": "Sharing broad usage statistics with partners or ecosystem contributors."
+},
+{
+"t": "p",
+"x": "This data cannot be used to identify you personally and does not include wallet activity or private key information."
+},
+{
+"t": "h3",
+"x": "3.7 Legal and Compliance Purposes"
+},
+{
+"t": "p",
+"x": "We may use personal information as required by law, including:"
+},
+{
+"t": "li",
+"x": "To comply with applicable regulations (e.g., sanctions compliance)."
+},
+{
+"t": "li",
+"x": "To respond to lawful requests from courts, regulators, or enforcement agencies."
+},
+{
+"t": "li",
+"x": "To enforce our Terms of Service, prevent abuse, and protect the rights and safety of Dexponent and its users."
+},
+{
+"t": "p",
+"x": "Dexponent does not store custodial user funds and is not a financial intermediary. However, we may apply access restrictions or service limitations where legally required."
+},
+{
+"t": "h3",
+"x": "3.8 Security and Abuse Prevention"
+},
+{
+"t": "p",
+"x": "To ensure the ongoing safety and integrity of the platform, we may process limited user information to:"
+},
+{
+"t": "li",
+"x": "Prevent fraudulent use or unauthorized access."
+},
+{
+"t": "li",
+"x": "Detect and mitigate denial-of-service attacks, spam, or exploit attempts."
+},
+{
+"t": "li",
+"x": "Investigate incidents involving Terms of Service violations or suspected abuse."
+},
+{
+"t": "p",
+"x": "All security-related processing is subject to strict confidentiality protocols."
+},
+{
+"t": "h2",
+"x": "4. When and With Whom We Share Personal Information"
+},
+{
+"t": "p",
+"x": "Dexponent respects your privacy and does not sell your personal information. However, in order to provide and maintain our services, we may need to share limited personal information with trusted third parties under specific circumstances outlined below."
+},
+{
+"t": "h3",
+"x": "4.1 Dexponent Affiliates and Group Entities"
+},
+{
+"t": "p",
+"x": "We may share personal information with our affiliates, subsidiaries, or group companies, where applicable, to support service delivery, maintenance, infrastructure, compliance, or customer support. All such entities are bound by the same confidentiality and data protection obligations described in this Privacy Policy."
+},
+{
+"t": "h3",
+"x": "4.2 Service Providers and Technical Partners"
+},
+{
+"t": "p",
+"x": "We work with third-party service providers who assist us in the operation and improvement of our platform. These providers may process limited personal information on our behalf, but only as necessary for them to perform specific tasks, such as:"
+},
+{
+"t": "p",
+"x": "Infrastructure and Hosting: Cloud computing platforms that help us securely store and deliver services."
+},
+{
+"t": "p",
+"x": "Analytics and Performance Tools: Partners who help us understand how the platform is used, improve latency, and detect unusual activity."
+},
+{
+"t": "p",
+"x": "Customer Support Platforms: Systems that allow us to communicate with users and resolve inquiries."
+},
+{
+"t": "p",
+"x": "Communication Tools: Third-party services used for transactional messages, alerts, and optional updates."
+},
+{
+"t": "p",
+"x": "Security and Abuse Prevention: Vendors who monitor system integrity and support legal compliance (e.g., restricting access from sanctioned regions or IPs)."
+},
+{
+"t": "p",
+"x": "Payment Processors (if applicable): If you engage in any paid services or optional purchases, your billing details may be shared with PCI-DSS compliant payment gateways solely for processing your transaction. Dexponent does not store your full payment information."
+},
+{
+"t": "p",
+"x": "All such providers are contractually obligated to handle your information with strict confidentiality and in compliance with applicable privacy laws."
+},
+{
+"t": "h3",
+"x": "4.3 Legal or Regulatory Requirements"
+},
+{
+"t": "p",
+"x": "We may disclose your personal information if required to do so by law or in good faith belief that such action is necessary to:"
+},
+{
+"t": "li",
+"x": "Comply with legal obligations, court orders, or valid government requests."
+},
+{
+"t": "li",
+"x": "Enforce our Terms of Service or respond to claims."
+},
+{
+"t": "li",
+"x": "Prevent fraud, abuse, or other prohibited activity."
+},
+{
+"t": "li",
+"x": "Protect the rights, safety, or property of Dexponent, its users, or the public."
+},
+{
+"t": "p",
+"x": "Any such disclosure will be limited to what is legally required and handled with due process."
+},
+{
+"t": "h3",
+"x": "4.4 Third-Party Integrations or Blockchain Services"
+},
+{
+"t": "p",
+"x": "If you choose to interact with decentralized applications, third-party blockchain services, or external wallets through Dexponent's interface, you may share your wallet address, transaction information, or other interaction-related details with these third parties. Dexponent does not control or take responsibility for the data handling practices of these external platforms. Your use of such services is subject to their respective privacy policies and terms."
+},
+{
+"t": "p",
+"x": "We do not share your personal information with these third-party platforms unless you explicitly initiate such interaction."
+},
+{
+"t": "h3",
+"x": "4.5 Strategic Partners (Consent-Based)"
+},
+{
+"t": "p",
+"x": "Where you have given explicit consent (e.g., through opt-in settings), we may share minimal information (such as your email address or usage preferences) with trusted strategic partners for co-branded features, promotional campaigns, or research. You can withdraw this consent at any time."
+},
+{
+"t": "h2",
+"x": "5. Service Providers"
+},
+{
+"t": "p",
+"x": "We work with third-party service providers to support and operate various aspects of our platform, such as hosting infrastructure, analytics, communications, and customer support. These service providers assist us in delivering our services effectively and securely, and they process information only on our instructions and in accordance with applicable data protection laws."
+},
+{
+"t": "h2",
+"x": "6. Your Data Rights"
+},
+{
+"t": "p",
+"x": "Depending on your location and applicable privacy laws, you may have certain rights regarding the personal information we process about you. These rights are described below and can be exercised by contacting us using the details provided in the \"Contact Us\" section of this policy. Please note that some rights may not apply in all jurisdictions."
+},
+{
+"t": "h3",
+"x": "6.1 Access to Your Data"
+},
+{
+"t": "p",
+"x": "You may request access to the personal information we hold about you, along with details on how and why we process it, the categories of third parties it may have been shared with, and the source of the information if not collected directly from you."
+},
+{
+"t": "h3",
+"x": "6.2 Correction of Inaccurate Information"
+},
+{
+"t": "p",
+"x": "If you believe the information we have about you is incorrect or incomplete, you can ask us to update or correct it."
+},
+{
+"t": "h3",
+"x": "6.3 Deletion of Your Information"
+},
+{
+"t": "p",
+"x": "You may request that we delete or anonymize your personal data, subject to certain legal exceptions (such as regulatory compliance or fraud prevention)."
+},
+{
+"t": "h3",
+"x": "6.4 Object to Processing"
+},
+{
+"t": "p",
+"x": "You may object to the processing of your personal data in cases where we rely on our legitimate interests or conduct direct marketing. We will stop processing unless we have compelling lawful reasons to continue."
+},
+{
+"t": "h3",
+"x": "6.5 Restrict Processing"
+},
+{
+"t": "p",
+"x": "You may request that we temporarily suspend our processing of your data under certain circumstances—for example, if the accuracy of the data is contested or you object to its processing."
+},
+{
+"t": "h3",
+"x": "6.6 Data Portability"
+},
+{
+"t": "p",
+"x": "Where technically feasible and legally permitted, you may request a copy of your personal information in a machine-readable format, or ask us to transfer it directly to another service provider."
+},
+{
+"t": "h3",
+"x": "6.7 Withdraw Consent"
+},
+{
+"t": "p",
+"x": "If you have given us consent to process your personal data, you may withdraw it at any time. Please note, this does not affect processing that took place before the withdrawal."
+},
+{
+"t": "h3",
+"x": "6.8 Filing Complaints"
+},
+{
+"t": "p",
+"x": "You have the right to file a complaint with a relevant data protection authority in your country or region if you believe we have violated your data protection rights."
+},
+{
+"t": "h3",
+"x": "6.9 Non-Discrimination"
+},
+{
+"t": "p",
+"x": "You will not be penalized or receive different treatment for exercising your privacy rights."
+},
+{
+"t": "h3",
+"x": "6.10 Opt-Out of Targeted Advertising"
+},
+{
+"t": "p",
+"x": "If required by applicable law, you may request that we stop using your data for personalized marketing or targeting purposes."
+},
+{
+"t": "h2",
+"x": "7. Data Retention"
+},
+{
+"t": "p",
+"x": "We retain your personal information only for as long as necessary to fulfill the purposes for which it was collected, including delivering our Services, responding to your inquiries, maintaining operational integrity, and meeting any legal, regulatory, or contractual obligations."
+},
+{
+"t": "p",
+"x": "Where applicable, we may retain your data:"
+},
+{
+"t": "li",
+"x": "To enforce our Terms of Service or other contractual rights;"
+},
+{
+"t": "li",
+"x": "To comply with applicable tax, legal, or accounting requirements;"
+},
+{
+"t": "li",
+"x": "For the resolution of disputes, security incidents, or technical issues;"
+},
+{
+"t": "li",
+"x": "If retention is required in connection with an ongoing investigation, legal matter, or regulatory proceeding."
+},
+{
+"t": "p",
+"x": "Once your information is no longer required for these purposes, we will either securely delete it or anonymize it in a way that it can no longer be linked back to you."
+},
+{
+"t": "h2",
+"x": "8. Security and Storage"
+},
+{
+"t": "p",
+"x": "Dexponent prioritizes the protection of your personal information and employs reasonable administrative, technical, and organizational safeguards to help prevent unauthorized access, use, loss, or disclosure of data you choose to share with us. These safeguards include encryption, access control, and secure data storage practices where applicable."
+},
+{
+"t": "p",
+"x": "However, no system or method of data transmission over the Internet can be guaranteed to be 100% secure. While we take measures to safeguard your information, you acknowledge that you provide data to us at your own risk, and we cannot guarantee its absolute security. You are encouraged to use secure devices, networks, and updated software to reduce exposure to vulnerabilities."
+},
+{
+"t": "p",
+"x": "If you suspect any unauthorized use of your data or believe your privacy may have been compromised while using Dexponent's services, please notify us immediately."
+},
+{
+"t": "p",
+"x": "Personal information collected through Dexponent's platform may be stored and processed in jurisdictions where we or our service providers operate. By using our services, you consent to the transfer and storage of your information in accordance with this Privacy Policy and applicable laws."
+},
+{
+"t": "h2",
+"x": "9. Data Analytics and Advertising"
+},
+{
+"t": "p",
+"x": "Dexponent may utilize data analytics tools to enhance service functionality, analyze usage patterns, optimize performance, and, where permitted, deliver relevant information or promotional content. We seek user consent where legally required or where appropriate based on regional data protection laws."
+},
+{
+"t": "h3",
+"x": "9.1 Analytics for Service Improvement"
+},
+{
+"t": "p",
+"x": "To understand how users engage with our website and to improve the user experience, we may use first-party analytics systems that collect anonymized or aggregated technical data such as device type, browser version, session duration, and navigation behavior. These insights help us diagnose performance issues, measure engagement, and enhance platform design."
+},
+{
+"t": "p",
+"x": "Where applicable, we may also integrate third-party analytics tools—such as Google Analytics or similar providers—to collect pseudonymized metrics. These third-party services may log anonymized data such as IP address ranges, geographic region, device settings, and referral links to help us assess traffic sources and user flows. All such integrations are configured in accordance with applicable privacy laws, and we never share private keys or wallet-specific transaction data through analytics systems."
+},
+{
+"t": "p",
+"x": "Users who wish to limit Google Analytics tracking may install the Google Analytics Opt-Out Browser Add-on."
+},
+{
+"t": "h3",
+"x": "9.2 Marketing and Interest-Based Advertising"
+},
+{
+"t": "p",
+"x": "Where allowed and with your consent, Dexponent or its authorized partners may use cookies or pixel tags to serve you tailored content or marketing messages across web properties. These technologies enable us to understand which ads or campaigns are relevant based on your interaction with Dexponent's website."
+},
+{
+"t": "p",
+"x": "Advertising platforms such as Google Ads, LinkedIn, or similar partners may display Dexponent-sponsored content based on aggregated user activity or preferences. This does not involve the sharing of your wallet address, financial information, or personally identifiable information (PII). Instead, advertising is typically delivered using anonymized identifiers or browser-based tracking technologies."
+},
+{
+"t": "h3",
+"x": "9.3 Third-Party Cookies and Trackers"
+},
+{
+"t": "p",
+"x": "Please note that third-party cookies or scripts embedded on Dexponent's site such as social sharing buttons or embedded content are subject to those third parties' privacy policies. Dexponent does not control the behavior of such third-party trackers and disclaims responsibility for their data handling practices. We recommend reviewing their privacy policies directly."
+},
+{
+"t": "h2",
+"x": "10. Third-Party Platforms, Links, and External Services"
+},
+{
+"t": "p",
+"x": "Dexponent's platform may enable you to access or interact with external services, decentralized applications (dApps), and other websites or tools operated by third parties (collectively referred to as \"Third-Party Platforms\")."
+},
+{
+"t": "p",
+"x": "Please note that this Privacy Policy does not apply to the privacy practices, content, or operations of any Third-Party Platform you may access through Dexponent. We do not control, endorse, or assume responsibility for the data practices of these external platforms, and any interaction you undertake with them is governed solely by their respective privacy policies and terms of service."
+},
+{
+"t": "p",
+"x": "The presence of a third-party link, embedded widget, or connectivity feature on the Dexponent interface does not constitute our endorsement of that service. Your engagement with those platforms is entirely at your discretion and risk."
+},
+{
+"t": "p",
+"x": "Where technically feasible and permitted by law, Dexponent may implement proxy methods or data minimization practices to reduce the exposure of your personal or technical information when routing interactions to external services. However, once you leave our interface or engage directly with a third-party system (e.g., a dApp, bridge, or fiat on-ramp provider), the handling of your information is subject to that third party's policies—not ours."
+},
+{
+"t": "p",
+"x": "We strongly encourage you to review the privacy and data protection practices of any external application or website before sharing any personal or wallet-related information with them."
+},
+{
+"t": "h2",
+"x": "11. Co-Branded or Affiliated Webpages"
+},
+{
+"t": "p",
+"x": "From time to time, Dexponent's platform or website may include links to third-party websites or services that feature Dexponent's name, logo, or branding in partnership with other organizations or service providers. These co-branded or affiliated pages may appear visually similar to Dexponent's interface, but they are operated by external parties."
+},
+{
+"t": "p",
+"x": "Please note that this Privacy Policy does not govern your use of those co-branded websites or services. The collection, use, and protection of your personal information on such sites are subject to the privacy policies and terms of the respective third-party operators."
+},
+{
+"t": "p",
+"x": "We encourage you to carefully review the applicable privacy notices of any co-branded or affiliated pages before submitting personal or wallet-related information or engaging with their services."
+},
+{
+"t": "h2",
+"x": "12. Eligibility to Use Dexponent's Services"
+},
+{
+"t": "p",
+"x": "Dexponent's services are intended for individuals who have reached the legal age of majority in their jurisdiction of residence. If you are a minor under local law, you may only use our Services with the express consent or under the direct supervision of a parent or legal guardian."
+},
+{
+"t": "p",
+"x": "We do not knowingly collect personal information from individuals under the age of 13. In accordance with the Children's Online Privacy Protection Act (COPPA), if we become aware that we have inadvertently collected personal data from a child under 13 without verified parental consent, we will take immediate steps to delete such information and restrict the child's access to our Services."
+},
+{
+"t": "p",
+"x": "If you are a parent or legal guardian and believe your child has provided us with personal information without your consent, please contact us so we can take appropriate action."
+},
+{
+"t": "h2",
+"x": "13. Business Transfers and Change of Ownership"
+},
+{
+"t": "p",
+"x": "If Dexponent undergoes a corporate transition, such as a merger, acquisition, reorganization, or sale of assets (in whole or in part), your Personal Information may be transferred as part of that transaction. Any such transfer would remain subject to the commitments made in this Privacy Policy unless you are otherwise notified."
+},
+{
+"t": "p",
+"x": "In the event of a change in ownership to an unaffiliated third party, we will make reasonable efforts to notify you, such as by updating this Privacy Policy on our website or, where appropriate, by sending a notice to the email address you have provided (at our discretion)."
+},
+{
+"t": "h2",
+"x": "14. Updates to This Privacy Policy"
+},
+{
+"t": "p",
+"x": "Dexponent may revise this Privacy Policy from time to time to reflect updates in our legal obligations, data handling practices, or the features of our Services. Whenever we make material changes, we will ensure that an updated version is made publicly available on our platform, with the effective date clearly indicated at the top of the policy."
+},
+{
+"t": "p",
+"x": "We encourage you to review this Privacy Policy regularly to stay informed about how we collect, use, and protect your information. Your continued use of Dexponent's Services following any update signifies your acknowledgment and acceptance of the revised terms."
+},
+{
+"t": "h2",
+"x": "15. Complaints and Concerns"
+},
+{
+"t": "p",
+"x": "If you have concerns or complaints regarding Dexponent's handling of your personal information or believe your privacy rights have been violated, we encourage you to contact us using the details provided in the \"Contact Us\" section below. We take all complaints seriously and will aim to investigate and respond to your concerns in a timely and appropriate manner."
+},
+{
+"t": "p",
+"x": "Depending on your location, you may also have the right to file a complaint with your local data protection or supervisory authority."
+},
+{
+"t": "h2",
+"x": "16. Contact Us"
+},
+{
+"t": "p",
+"x": "If you have any questions or comments about this Privacy Notice, our privacy practices, or if you would like to exercise your rights with respect to your Personal Information, please contact us using this Email: support@dexponent.com"
+},
+{
+"t": "h2",
+"x": "Supplemental Privacy Notice (European Economic Area, United Kingdom, Switzerland, Turkey, and EFTA – \"EEA+\")"
+},
+{
+"t": "p",
+"x": "Effective Date: 7th July 2025"
+},
+{
+"t": "p",
+"x": "This Supplemental Privacy Notice applies only to individuals located in the European Union (EU), European Free Trade Association (EFTA) member states, Switzerland, Turkey, and the United Kingdom (\"EEA+\"). It supplements the Dexponent Global Privacy Policy and is provided in compliance with data protection laws applicable in these regions, including the EU General Data Protection Regulation (GDPR) and the UK Data Protection Act 2018."
+},
+{
+"t": "h3",
+"x": "1. Data Controller"
+},
+{
+"t": "p",
+"x": "Dexponent Inc. is the data controller of your personal information where we determine the purposes and means of processing."
+},
+{
+"t": "h3",
+"x": "2. Legal Framework for Handling Your Information"
+},
+{
+"t": "p",
+"x": "In compliance with applicable data protection laws in the EEA+ region (including the GDPR and UK GDPR), Dexponent is required to inform you of the legal grounds on which we process your personal information. The legal basis may vary depending on the context and purpose of the processing. In some cases, more than one legal ground may apply simultaneously."
+},
+{
+"t": "p",
+"x": "Below are the primary legal bases upon which Dexponent relies:"
+},
+{
+"t": "h4",
+"x": "a. Consent"
+},
+{
+"t": "p",
+"x": "We process your personal information when you have given us explicit permission to do so. This applies to certain marketing communications, optional data sharing for analytics, or when interacting with third-party features. You have the right to withdraw your consent at any time without affecting the legality of prior processing."
+},
+{
+"t": "h4",
+"x": "b. Contractual Necessity"
+},
+{
+"t": "p",
+"x": "We process your personal data when it is necessary to enter into or perform a contract with you. For example, we may need your information to:"
+},
+{
+"t": "li",
+"x": "Allow access to Dexponent's services and features,"
+},
+{
+"t": "li",
+"x": "Respond to inquiries and support requests,"
+},
+{
+"t": "li",
+"x": "Fulfill requests made via the platform, or"
+},
+{
+"t": "li",
+"x": "Enable functionality that requires basic identity or contact information."
+},
+{
+"t": "p",
+"x": "Without this data, we may not be able to offer you our core services."
+},
+{
+"t": "h4",
+"x": "c. Legitimate Interests"
+},
+{
+"t": "p",
+"x": "We may process your data based on our legitimate interests, provided such processing does not override your fundamental rights or freedoms. These interests may include:"
+},
+{
+"t": "li",
+"x": "Maintaining the security and performance of our platform,"
+},
+{
+"t": "li",
+"x": "Providing customer support and service improvements,"
+},
+{
+"t": "li",
+"x": "Detecting and preventing fraud or misuse,"
+},
+{
+"t": "li",
+"x": "Analyzing usage to improve functionality and user experience."
+},
+{
+"t": "p",
+"x": "We always weigh our legitimate interests against your privacy rights and provide options to object where applicable."
+},
+{
+"t": "h4",
+"x": "d. Legal Obligations"
+},
+{
+"t": "p",
+"x": "We may process your information when required to do so under applicable laws. This includes:"
+},
+{
+"t": "li",
+"x": "Compliance with anti-money laundering (AML), counter-terrorism financing (CTF), and know-your-customer (KYC) obligations where relevant,"
+},
+{
+"t": "li",
+"x": "Tax, accounting, and regulatory reporting duties,"
+},
+{
+"t": "li",
+"x": "Responding to legal claims or complying with lawful governmental or judicial requests."
+},
+{
+"t": "p",
+"x": "Dexponent ensures that all personal information collected is processed lawfully, fairly, and transparently. You may contact us at any time to learn more about how these legal bases apply to your personal data."
+},
+{
+"t": "h3",
+"x": "3. International Transfers of Your Personal Information"
+},
+{
+"t": "p",
+"x": "Dexponent operates in a globally connected environment, which means your personal information may be transferred to and processed in countries outside your own, including countries that may not offer the same level of data protection as those in the European Economic Area (EEA), Switzerland, Turkey, or the United Kingdom."
+},
+{
+"t": "p",
+"x": "If you access our services from one of these regions and provide personal data, you acknowledge that your information may be transferred to and stored on servers located in jurisdictions such as the United States, where privacy laws may differ from those in your country of residence."
+},
+{
+"t": "p",
+"x": "When we transfer personal information internationally, we apply appropriate safeguards in line with applicable data protection laws. These safeguards may include:"
+},
+{
+"t": "li",
+"x": "Relying on adequacy decisions issued by the European Commission (or equivalent authorities),"
+},
+{
+"t": "li",
+"x": "Using standard contractual clauses approved by regulators, or"
+},
+{
+"t": "li",
+"x": "Applying other lawful transfer mechanisms permitted under local data protection regulations."
+},
+{
+"t": "p",
+"x": "We are committed to protecting your data during such transfers and ensuring it continues to receive a standard of protection essentially equivalent to that required in the EEA+ region."
+},
+{
+"t": "p",
+"x": "If you would like more information about the safeguards we rely on when transferring your data across borders, please contact us using the details provided in the \"Contact Us\" section of this Privacy Policy."
+},
+{
+"t": "h3",
+"x": "4. How to Raise Concerns or File a Complaint"
+},
+{
+"t": "p",
+"x": "If you believe that Dexponent has mishandled your personal information or that your data protection rights have been violated, you have the right to file a complaint with the data protection authority in your country or region."
+},
+{
+"t": "p",
+"x": "We encourage you to reach out to us first so we can try to address your concern directly. However, if you are not satisfied with our response, or prefer to contact a regulatory authority directly, you may lodge a complaint with the appropriate supervisory authority in your jurisdiction."
+},
+{
+"t": "p",
+"x": "For users located in the European Economic Area (EEA), Switzerland, the United Kingdom, or Turkey, a list of national data protection authorities is available online and can typically be found by visiting the official website of your country's data protection agency."
+},
+{
+"t": "h2",
+"x": "Supplemental U.S. State Privacy Notice"
+},
+{
+"t": "p",
+"x": "Effective Date: 7 July 2025"
+},
+{
+"t": "p",
+"x": "This Supplemental Privacy Notice applies only to natural persons residing in U.S. states that have enacted privacy-related consumer protection laws (including, but not limited to, California, Colorado, Connecticut, Utah, and Virginia). This notice is incorporated by reference into Dexponent's Global Privacy Policy and supplements the information contained therein."
+},
+{
+"t": "p",
+"x": "Please note: Some of the laws referenced herein are still subject to updates through implementing regulations. As regulatory guidance evolves, Dexponent will update this section and our internal processes accordingly to ensure ongoing compliance."
+},
+{
+"t": "h3",
+"x": "1. Categories of Personal Information We Collect, Use, and Share"
+},
+{
+"t": "p",
+"x": "Dexponent does not collect personal data beyond what is necessary for functionality, security, and compliance. The categories of data we may collect over the preceding and upcoming 12 months include:"
+},
+{
+"t": "li",
+"x": "Personal Information we collect is set out at section 2 of the Global Privacy Policy."
+},
+{
+"t": "li",
+"x": "How We Use the Personal Information We Collect is set out at Section 3 of the Global Privacy Policy."
+},
+{
+"t": "li",
+"x": "When and With Whom We Share Personal Information is set out at Section 4 of the Global Privacy Policy."
+},
+{
+"t": "h3",
+"x": "Privacy Rights for U.S. Residents"
+},
+{
+"t": "p",
+"x": "Depending on your state of residence, you may have some or all of the following rights:"
+},
+{
+"t": "li",
+"x": "Right to Know the categories and specific pieces of personal information we collect, use, and disclose."
+},
+{
+"t": "li",
+"x": "Right to Delete personal information we collected from you."
+},
+{
+"t": "li",
+"x": "Right to Correct inaccurate personal information."
+},
+{
+"t": "li",
+"x": "Right to Opt Out of the sale or sharing of personal information, if applicable."
+},
+{
+"t": "li",
+"x": "Right to Non-Discrimination for exercising your rights."
+},
+{
+"t": "li",
+"x": "Right to Access or Data Portability (in a readily usable format)."
+},
+{
+"t": "h3",
+"x": "2. No Sale of Personal Information"
+},
+{
+"t": "p",
+"x": "Dexponent does not sell your personal information. Under applicable U.S. state privacy laws, the \"sale\" of personal information typically refers to disclosing personal data to a third party in exchange for monetary or other valuable consideration, for purposes not defined as \"business purposes.\""
+},
+{
+"t": "p",
+"x": "We do not engage in such practices. Any information we may share is done strictly to operate our services, fulfill legal obligations, or at your explicit request. Disclosures made to service providers or integrations necessary to support Dexponent's features are not considered a sale under relevant data privacy laws."
+},
+{
+"t": "h3",
+"x": "3. No Discrimination for Exercising Your Rights"
+},
+{
+"t": "p",
+"x": "We respect your privacy rights and will never discriminate against you for exercising them. In accordance with U.S. state privacy laws, we will not deny you services, provide you with a different level or quality of service, or charge you different prices because you have exercised your rights under applicable data protection laws."
+},
+{
+"t": "h3",
+"x": "4. Updates to This Notice"
+},
+{
+"t": "p",
+"x": "We may revise this Supplemental Privacy Notice from time to time to reflect changes in laws, regulations, or our operational practices. When we make material changes, we will notify you as required under applicable law."
+}
+]
+}

@@ -1,0 +1,1902 @@
+{
+"title": "Terms of Use",
+"updated": "7th July 2025",
+"blocks": [
+{
+"t": "h2",
+"x": "Terms of Service"
+},
+{
+"t": "p",
+"x": "Welcome to Dexponent Inc. (\"Dexponent,\" \"we,\" \"our,\" or \"us\"). These Terms of Service (\"Terms\") form a legally binding agreement between you (\"you,\" \"your,\" or \"User\") and Dexponent Inc., a company incorporated under the laws of the British Virgin Islands (Company Number 2122012), with its registered office at Intershore Consult (BVI) Ltd., Intershore Chambers, Road Town, Tortola, British Virgin Islands. These Terms govern your access to and use of the Dexponent non-custodial wallet interface, accessible through our website at https://dexponent.com/ (the \"Services\")."
+},
+{
+"t": "p",
+"x": "Dexponent provides a non-custodial, self-hosted software interface that enables users to access and interact with public blockchain networks and decentralized technologies. Through the Dexponent interface, you may connect your own self-custodied wallet to decentralized applications (\"dApps\"), interact with on-chain smart contracts, and initiate peer-to-peer digital asset transactions."
+},
+{
+"t": "p",
+"x": "Dexponent does not control, hold, or manage user digital assets. We do not act as a custodian, fiduciary, financial intermediary, or money transmitter. Our Services are non-custodial by design:"
+},
+{
+"t": "li",
+"x": "We do not collect or store your private keys, recovery phrases, or wallet seed information;"
+},
+{
+"t": "li",
+"x": "We do not access or relay user-signed transactions;"
+},
+{
+"t": "li",
+"x": "We do not accept deposits or transmit value on your behalf;"
+},
+{
+"t": "li",
+"x": "We do not hold or intermediate user funds, stablecoins, or tokens in any way."
+},
+{
+"t": "p",
+"x": "All cryptographic operations including transaction signing, broadcasting, and key management are performed locally on your device. You retain full and sole control over your wallet and private keys at all times. By using the Services, you acknowledge and agree that:"
+},
+{
+"t": "li",
+"x": "You are solely responsible for your wallet and private key management;"
+},
+{
+"t": "li",
+"x": "Dexponent does not operate as a Money Services Business (MSB) and is not a money transmitter under current U.S. federal or state laws;"
+},
+{
+"t": "li",
+"x": "You assume full responsibility for any blockchain transactions initiated through the interface."
+},
+{
+"t": "h2",
+"x": "Securities Disclaimer"
+},
+{
+"t": "p",
+"x": "Dexponent offers a non-custodial wallet interface that enables users to independently access and interact with public blockchain networks and decentralized applications. Dexponent does not provide, endorse, or operate any investment products, staking services, or yield-generating strategies. We do not custody user funds, manage digital assets, or offer financial advice of any kind."
+},
+{
+"t": "p",
+"x": "Mentions of decentralized finance (DeFi), staking, or similar protocols are solely for informational and technical reference. Users access third-party protocols at their own discretion and assume full responsibility for understanding and accepting the associated risks."
+},
+{
+"t": "p",
+"x": "Nothing presented via the Dexponent interface should be construed as an offer, solicitation, or recommendation to purchase or sell any security, commodity, or financial instrument."
+},
+{
+"t": "p",
+"x": "Users should consult with qualified legal, tax, or financial professionals before engaging in any digital asset activities. Dexponent disclaims any liability for losses arising from interactions with external platforms or smart contracts."
+},
+{
+"t": "h2",
+"x": "1. Definition"
+},
+{
+"t": "h3",
+"x": "1.1 User"
+},
+{
+"t": "p",
+"x": "Means any individual or legal entity that accesses or uses the Dexponent wallet interface or any related tools or features made available through Dexponent's website or software applications."
+},
+{
+"t": "h3",
+"x": "1.2 Services"
+},
+{
+"t": "p",
+"x": "Refers to the software tools, interfaces, and related functionalities offered by Dexponent that enable Users to interact with public blockchain networks and decentralized protocols in a self-directed manner. These Services are non-custodial in nature."
+},
+{
+"t": "h3",
+"x": "1.3 Non-Custodial"
+},
+{
+"t": "p",
+"x": "Means that Dexponent does not at any time receive, retain, store, transmit, or have access to a User's digital assets, private keys, or seed phrases. All cryptographic operations such as signing transactions are performed locally on the User's device."
+},
+{
+"t": "h2",
+"x": "2. Acceptance of Terms"
+},
+{
+"t": "p",
+"x": "By accessing, downloading, installing, or using the Dexponent wallet interface or any part of the Services (as defined above), you acknowledge that you have read, understood, and agree to be legally bound by these Terms of Service, our Privacy Policy, and any supplemental terms applicable to specific features or functions within the Services."
+},
+{
+"t": "p",
+"x": "If you do not agree to these Terms, you must not access or use the Services in any manner. Your continued use of the Services constitutes your ongoing agreement to be bound by these Terms and any updates we may make from time to time, as permitted under applicable law."
+},
+{
+"t": "h2",
+"x": "3. Registration and Optional Account Features"
+},
+{
+"t": "h3",
+"x": "3.1 Eligibility"
+},
+{
+"t": "p",
+"x": "To use the Dexponent wallet interface, you must be at least 18 years of age or the legal age of majority in your jurisdiction of residence, and you must have the legal capacity to enter into and be bound by these Terms. By using the Services, you represent and warrant that you meet these eligibility requirements."
+},
+{
+"t": "h3",
+"x": "3.2 Optional Account Features"
+},
+{
+"t": "p",
+"x": "The core Dexponent wallet is fully functional without requiring user registration or account creation. Users interact with the interface directly from their own devices using self-custodied credentials."
+},
+{
+"t": "p",
+"x": "However, you may choose to access optional, user-directed features such as storing display preferences, activity logs, or enabling integrations with third-party services by voluntarily creating a basic user profile using an email address or other permitted contact details."
+},
+{
+"t": "p",
+"x": "These features are entirely optional and do not alter the non-custodial nature of the Services. If you opt in, you agree to provide accurate, complete, and current information and to update it as needed."
+},
+{
+"t": "p",
+"x": "Dexponent does not access, store, or transmit your private keys or digital assets in connection with these features. All key management and transaction signing occur exclusively on your device."
+},
+{
+"t": "h3",
+"x": "3.1.3 Optional Features Access"
+},
+{
+"t": "p",
+"x": "Some non-essential features of the Dexponent interface may require optional registration (e.g., for email preferences or integrations). Dexponent reserves the right to limit or disable these optional features in cases of abuse or Terms violations."
+},
+{
+"t": "h3",
+"x": "3.2 Account Responsibility"
+},
+{
+"t": "h3",
+"x": "3.2.1 Wallet Security"
+},
+{
+"t": "p",
+"x": "You are solely and entirely responsible for securing access to your wallet, including managing your private keys, recovery phrase (seed phrase), and any other credentials or devices used to interact with the Dexponent interface."
+},
+{
+"t": "p",
+"x": "Dexponent does not generate, store, transmit, or manage any private keys, seed phrases, or other sensitive credentials. At no point does Dexponent have access to your digital assets or the ability to recover your wallet."
+},
+{
+"t": "p",
+"x": "All transactions are locally signed on your device and broadcast directly to the blockchain. Dexponent has no knowledge of, or control over, your transactions or balances."
+},
+{
+"t": "p",
+"x": "You are fully responsible for any transactions or activity conducted through your wallet, whether authorized by you or not. If you believe your wallet has been compromised, it is solely your responsibility to discontinue use of the affected wallet and take appropriate steps to protect your assets, such as migrating them to a secure address."
+},
+{
+"t": "h3",
+"x": "3.3. Prohibited Use"
+},
+{
+"t": "p",
+"x": "You agree not to use the Dexponent interface or related services to engage in any of the following activities:"
+},
+{
+"t": "p",
+"x": "Illegal Activities: Violating any applicable laws or regulations, including sanctions laws, anti-money laundering laws, or local crypto regulations."
+},
+{
+"t": "p",
+"x": "Fraudulent Behavior: Using the Services to defraud, mislead, or impersonate others, or to access unauthorized features."
+},
+{
+"t": "p",
+"x": "Security Violations: Attempting to compromise or interfere with the integrity or security of Dexponent's interface, backend infrastructure (if applicable), or third-party services accessed via the interface."
+},
+{
+"t": "p",
+"x": "Automated Abuse: Using bots, scrapers, or other automated tools to mine data or overload the interface without prior written consent from Dexponent."
+},
+{
+"t": "p",
+"x": "Network Disruption: Interfering with, disrupting, or degrading the proper functioning of the Services, including denial-of-service attacks or similar behavior."
+},
+{
+"t": "p",
+"x": "Your use of Dexponent must at all times comply with these Terms and all applicable laws."
+},
+{
+"t": "h3",
+"x": "3.4. Term and Termination"
+},
+{
+"t": "h3",
+"x": "3.4.1 Term of Agreement"
+},
+{
+"t": "p",
+"x": "These Terms remain in effect from the date you first access or use the Dexponent interface until terminated in accordance with this Section."
+},
+{
+"t": "p",
+"x": "You may stop using the interface at any time. Dexponent reserves the right to suspend or discontinue access to the Services, in whole or in part, with or without notice, subject to applicable law."
+},
+{
+"t": "h3",
+"x": "3.4.2 Termination by You"
+},
+{
+"t": "p",
+"x": "You may terminate these Terms at any time by discontinuing use of the Dexponent interface. Since Dexponent does not host accounts, custody assets, or retain user data beyond what is technically necessary, no further action is required to terminate your use of the Services."
+},
+{
+"t": "h3",
+"x": "3.4.3 Suspension or Termination by Dexponent"
+},
+{
+"t": "p",
+"x": "We may suspend or terminate your access to the Dexponent interface or Services, in whole or in part, immediately and without prior notice if:"
+},
+{
+"t": "p",
+"x": "(a) You materially violate these Terms;"
+},
+{
+"t": "p",
+"x": "(b) We are required to do so by applicable law, regulation, court order, or legal authority;"
+},
+{
+"t": "p",
+"x": "(c) It is necessary to address suspected fraud, abuse, or technical or security threats;"
+},
+{
+"t": "p",
+"x": "(d) A relationship with a service provider essential to the interface's functionality ends or materially changes; or"
+},
+{
+"t": "p",
+"x": "(e) Continued access would expose Dexponent to undue legal, regulatory, or reputational risk."
+},
+{
+"t": "h3",
+"x": "3.4.4 Effect of Termination"
+},
+{
+"t": "p",
+"x": "Upon termination of these Terms:"
+},
+{
+"t": "p",
+"x": "(i) Your right to access and use the Dexponent interface will immediately end;"
+},
+{
+"t": "p",
+"x": "(ii) Dexponent will have no further obligation to provide access to the interface, updates, or user support;"
+},
+{
+"t": "p",
+"x": "(iii) You will retain full access to your digital assets via your self-custodied wallet or any compatible third-party tools, as Dexponent does not control or store your assets or credentials;"
+},
+{
+"t": "p",
+"x": "(iv) Any provisions of these Terms which by their nature should survive termination including, but not limited to, disclaimers, limitations of liability, intellectual property rights, indemnification, and dispute resolution—shall remain in full force and effect."
+},
+{
+"t": "h2",
+"x": "4. Services Provided"
+},
+{
+"t": "h3",
+"x": "4.1 Dexponent Interface"
+},
+{
+"t": "p",
+"x": "Dexponent provides a non-custodial software interface that enables users to connect their self-custodied wallets to public blockchain networks. The interface allows users to view blockchain data, initiate transactions, and interact directly with decentralized protocols, including smart contracts and third-party decentralized applications (\"dApps\")."
+},
+{
+"t": "p",
+"x": "Dexponent does not custody or manage your assets, private keys, or credentials. All transactions are signed locally on your device. Dexponent never has access to your digital assets, seed phrase, or wallet contents at any time."
+},
+{
+"t": "p",
+"x": "The Dexponent interface may allow users to independently access third-party protocols or decentralized infrastructure, but Dexponent does not own, operate, or control those protocols, nor does it intermediate, recommend, or endorse any specific functionality, token, or outcome. Use of any third-party tools or services remains entirely at your own risk and discretion."
+},
+{
+"t": "h3",
+"x": "4.2 Third-Party Services and Integrations"
+},
+{
+"t": "p",
+"x": "The Dexponent interface may enable access to or interoperability with third-party services, decentralized protocols, or external platforms (\"Third-Party Services\"). These may include, but are not limited to, blockchain explorers, decentralized applications (dApps), fiat on-ramps, or analytics tools."
+},
+{
+"t": "p",
+"x": "You acknowledge and agree that:"
+},
+{
+"t": "p",
+"x": "Dexponent does not own, control, manage, or operate any Third-Party Services that may be accessible via its interface."
+},
+{
+"t": "p",
+"x": "Your interactions with any Third-Party Services are at your sole discretion and risk, and are governed by the terms and privacy policies of those third parties."
+},
+{
+"t": "p",
+"x": "Dexponent makes no representations or warranties as to the accuracy, functionality, legality, or security of any Third-Party Service."
+},
+{
+"t": "p",
+"x": "Dexponent does not assume responsibility for any losses, damages, or issues arising out of or related to your use of any Third-Party Service."
+},
+{
+"t": "p",
+"x": "Dexponent reserves the right to add, remove, or restrict access to any Third-Party Service at its discretion, including to comply with legal obligations or to protect platform integrity."
+},
+{
+"t": "h3",
+"x": "4.3 No Custody or Asset Recovery Support"
+},
+{
+"t": "p",
+"x": "Dexponent is a non-custodial interface and does not store, access, or manage your wallet, digital assets, private keys, or recovery phrases."
+},
+{
+"t": "p",
+"x": "You are solely responsible for securing your private keys and recovery phrase. If you lose access to your wallet, Dexponent cannot retrieve or restore your funds or credentials under any circumstance."
+},
+{
+"t": "p",
+"x": "Dexponent will never request your private key, seed phrase, or wallet access. If you receive such a request, it is fraudulent."
+},
+{
+"t": "p",
+"x": "Any support provided by Dexponent is offered for general informational purposes only, and does not constitute legal, financial, investment, or tax advice."
+},
+{
+"t": "h2",
+"x": "5. Risk Disclosure"
+},
+{
+"t": "p",
+"x": "By using the Dexponent non-custodial wallet interface, you acknowledge and accept the inherent risks associated with interacting with public blockchain networks and decentralized applications (dApps). These risks may include software vulnerabilities, transaction delays or failures, network congestion, and exposure to potentially malicious or unverified smart contracts."
+},
+{
+"t": "p",
+"x": "Dexponent does not custody your assets, access your private keys, or manage any DeFi protocols. Any interaction you choose to undertake with third-party decentralized protocols is done at your own discretion and risk. Dexponent simply provides a user-directed interface for accessing blockchain infrastructure."
+},
+{
+"t": "p",
+"x": "This Risk Disclosure is not exhaustive, and you are solely responsible for conducting your own research, evaluating risk tolerance, and securing your digital assets before engaging in any on-chain activity."
+},
+{
+"t": "h3",
+"x": "5.1 General Risk Acknowledgment"
+},
+{
+"t": "p",
+"x": "Dexponent is a non-custodial wallet interface that allows users to independently access and interact with public blockchain networks. Dexponent does not custody user assets, hold private keys, or transmit user transactions. All cryptographic operations are initiated and signed locally on the user's device."
+},
+{
+"t": "p",
+"x": "While future versions of the interface may offer optional tools to facilitate interaction with decentralized finance (DeFi) protocols, including staking or liquidity pools, no such integrations are active at this time. Any potential future access to third-party protocols will remain fully non-custodial and will be initiated solely at the user's direction."
+},
+{
+"t": "p",
+"x": "You acknowledge that interacting with blockchain-based protocols carries inherent risks, including but not limited to: software vulnerabilities, asset volatility, transaction failures, and exposure to potentially unverified or experimental smart contracts. Dexponent does not endorse, guarantee, or intermediate any outcomes from your on-chain activity. We do not offer financial or investment advice. You are solely responsible for your wallet security, key management, and decisions made using the interface."
+},
+{
+"t": "h3",
+"x": "5.2. Regulatory and Legal Risk"
+},
+{
+"t": "p",
+"x": "The regulatory landscape for blockchain technology, digital assets, and decentralized finance (DeFi) is rapidly evolving and varies significantly across jurisdictions. Legal requirements may change without notice and could affect your ability to interact with certain public blockchain networks or third-party protocols."
+},
+{
+"t": "p",
+"x": "Dexponent is a non-custodial wallet interface and does not custody user funds, transmit assets, or provide financial services. You are solely responsible for understanding and complying with the laws and regulations applicable in your jurisdiction, including those relating to digital assets, taxes, data protection, and financial services."
+},
+{
+"t": "p",
+"x": "We make no representations about the legal status of any protocol, asset, or transaction you may choose to access using the interface. Regulatory inquiries, enforcement actions, or changes in applicable law may impact your ability to access third-party services or blockchain features via the Dexponent interface. Dexponent does not provide legal advice, and your continued use of the interface is at your own risk."
+},
+{
+"t": "h3",
+"x": "5.3. Technological Risk"
+},
+{
+"t": "p",
+"x": "Dexponent's platform operates as a non-custodial interface built on blockchain technology and related decentralized systems. By using the interface, you acknowledge and accept the following technology-related risks:"
+},
+{
+"t": "p",
+"x": "Software Bugs and Vulnerabilities: Smart contracts, open-source components, or blockchain protocols may contain bugs, exploits, or unintended behavior that can result in asset loss or disruption."
+},
+{
+"t": "p",
+"x": "Cybersecurity Threats: Although all cryptographic operations occur locally on your device and Dexponent never stores your private keys, risks such as phishing, malware, or social engineering may compromise your wallet or signing device."
+},
+{
+"t": "p",
+"x": "System Failures: Technical issues, outages, or downtime affecting Dexponent's interface may temporarily limit access to certain features. However, your self-custodied digital assets remain accessible at all times through other compatible tools or wallets not operated by Dexponent."
+},
+{
+"t": "h3",
+"x": "5.4. Counterparty Risk"
+},
+{
+"t": "p",
+"x": "You acknowledge that your use of third-party blockchain protocols, validators, or service providers through the Dexponent interface is solely at your own risk. Dexponent does not control or operate these third-party systems, and makes no guarantees as to their performance, reliability, or continued availability."
+},
+{
+"t": "p",
+"x": "Validator Performance: Rewards, slashing events, or asset security may be affected by the behavior of third-party validators or staking mechanisms accessed independently through your wallet."
+},
+{
+"t": "p",
+"x": "Third-Party Tools and Services: The Dexponent interface may surface, route to, or integrate with third-party services. Dexponent does not endorse or assume responsibility for any such services. Your interactions with them are governed solely by their respective terms and are undertaken at your own discretion."
+},
+{
+"t": "h3",
+"x": "5.5. Operational Risk"
+},
+{
+"t": "p",
+"x": "Dexponent provides a decentralized, non-custodial software interface. While we do not control any user assets or smart contracts, the following operational risks may impact your experience:"
+},
+{
+"t": "p",
+"x": "User Misconfiguration: Incorrect wallet setup, transaction signing errors, or unintended interactions with blockchain protocols may result in permanent loss of assets. You are solely responsible for understanding how to use your wallet and connected services."
+},
+{
+"t": "p",
+"x": "Interface Downtime: Scheduled maintenance, technical failures, or other service interruptions may limit access to the Dexponent interface. However, these do not affect your ability to manage assets through other compatible tools or wallets."
+},
+{
+"t": "p",
+"x": "Smart Contract Failures: Failures in the logic or execution of third-party smart contracts you choose to interact with such as staking contracts or token bridges may result in unexpected outcomes, including asset loss or unavailability. Dexponent does not audit or control these contracts."
+},
+{
+"t": "h3",
+"x": "5.6. Economic and Market Risk"
+},
+{
+"t": "p",
+"x": "The use of blockchain networks and digital assets is subject to substantial economic and market risks, including:"
+},
+{
+"t": "p",
+"x": "Price Volatility: The value of cryptocurrencies and tokens can fluctuate significantly over short periods, which may impact the results of any activity you undertake through third-party protocols."
+},
+{
+"t": "p",
+"x": "Market Sentiment: External factors such as regulatory developments, media reports, or general investor behavior may influence market dynamics in unpredictable ways."
+},
+{
+"t": "p",
+"x": "Liquidity Constraints: During times of market stress, certain tokens may become difficult to trade or convert, even though you retain full control over them via your self-custodied wallet."
+},
+{
+"t": "p",
+"x": "Dexponent does not provide financial advice, does not guarantee asset performance, and is not responsible for any losses resulting from market movements or economic conditions. You are solely responsible for evaluating and managing these risks before interacting with blockchain-based protocols."
+},
+{
+"t": "h3",
+"x": "5.7. Other Risks"
+},
+{
+"t": "p",
+"x": "Additional risks associated with interacting through the Dexponent interface include, but are not limited to:"
+},
+{
+"t": "p",
+"x": "Smart Contract Risk: The protocols you choose to engage with may contain bugs or vulnerabilities that can result in the permanent loss of assets."
+},
+{
+"t": "p",
+"x": "Regulatory Risk: Changes in laws or regulatory guidance may affect your ability to access certain blockchain protocols or use decentralized applications in your jurisdiction."
+},
+{
+"t": "p",
+"x": "Withdrawal Restrictions: Some third-party DeFi protocols may enforce time-based lockups or limitations on the withdrawal or transfer of digital assets. Dexponent does not control or influence such restrictions."
+},
+{
+"t": "h3",
+"x": "5.8 No Guarantee of Returns or Performance"
+},
+{
+"t": "p",
+"x": "Dexponent makes no representations or warranties regarding the performance, reliability, or outcomes of any digital assets or decentralized protocols you access. We do not provide investment advice, endorse third-party protocols, or operate any staking, yield, or strategy-based systems."
+},
+{
+"t": "p",
+"x": "All decisions to use DeFi protocols, smart contracts, or third-party services via the Dexponent interface are made solely at your own discretion and risk. You are responsible for performing your own diligence and evaluating the suitability of any protocol, asset, or interaction."
+},
+{
+"t": "h3",
+"x": "5.9. Non-Custodial Nature"
+},
+{
+"t": "p",
+"x": "Dexponent is a non-custodial wallet interface. You alone are responsible for managing your wallet, including securing your private keys and seed phrases. Dexponent does not have access to, store, or recover user credentials, nor do we have the ability to reverse transactions or restore lost funds."
+},
+{
+"t": "p",
+"x": "Your access to digital assets exists independently of Dexponent's interface and can be restored using compatible self-custody tools, provided you retain your wallet credentials."
+},
+{
+"t": "h2",
+"x": "6. User Information"
+},
+{
+"t": "h3",
+"x": "6.1. Collection of Information"
+},
+{
+"t": "p",
+"x": "Dexponent does not collect, access, or store users' private keys, seed phrases, or any information that would allow us to control or recover user digital assets. You remain solely responsible for safeguarding your wallet credentials."
+},
+{
+"t": "p",
+"x": "We may collect limited technical or usage information such as device type, interaction logs, or browser metadata to operate, maintain, and improve the performance and security of the Dexponent interface. If you contact our support team, we may retain basic communication records to assist with your inquiry."
+},
+{
+"t": "p",
+"x": "This information is never used for advertising or sold to third parties. For more detail, please refer to our https://dexponent.com/privacy."
+},
+{
+"t": "h3",
+"x": "6.1.1 Usage Data"
+},
+{
+"t": "p",
+"x": "We may collect limited technical information related to your interaction with our interface, such as IP address, browser type, device model, operating system, language preferences, and basic usage metrics. This information is used solely to help us understand usage trends, detect issues, and improve the performance and usability of the Dexponent interface."
+},
+{
+"t": "h3",
+"x": "6.1.2 Communication Data"
+},
+{
+"t": "p",
+"x": "If you voluntarily contact us for support, feedback, or inquiries, we may retain related communications such as emails, support tickets, or form submissions for the purpose of assisting you and improving our services. We do not link this data to your on-chain activity or wallet address."
+},
+{
+"t": "h3",
+"x": "6.2 How We Use This Information"
+},
+{
+"t": "p",
+"x": "The limited information we collect is used strictly to:"
+},
+{
+"t": "li",
+"x": "Operate, maintain, and improve the Dexponent interface"
+},
+{
+"t": "li",
+"x": "Respond to support inquiries"
+},
+{
+"t": "li",
+"x": "Enhance security and technical functionality"
+},
+{
+"t": "li",
+"x": "Comply with applicable legal obligations (e.g., sanctions screening if required)"
+},
+{
+"t": "h3",
+"x": "6.3 Data Security"
+},
+{
+"t": "p",
+"x": "We employ reasonable administrative, technical, and organizational safeguards such as HTTPS, secure server environments, and access controls to protect any information we process. However, no internet-based method of transmission or storage is completely secure, and we cannot guarantee absolute security."
+},
+{
+"t": "h3",
+"x": "6.4 Data Retention"
+},
+{
+"t": "p",
+"x": "We retain technical and communication data only as long as necessary to fulfill its intended purpose or to comply with applicable legal or regulatory obligations. When data is no longer required, we take steps to delete or anonymize it securely."
+},
+{
+"t": "h3",
+"x": "6.5 Your Rights"
+},
+{
+"t": "p",
+"x": "Depending on your jurisdiction, you may have rights to:"
+},
+{
+"t": "li",
+"x": "Access the personal data we hold about you"
+},
+{
+"t": "li",
+"x": "Request correction, restriction, or deletion of that data"
+},
+{
+"t": "li",
+"x": "Withdraw your consent to data processing"
+},
+{
+"t": "li",
+"x": "Request a portable copy of your personal information"
+},
+{
+"t": "p",
+"x": "To exercise these rights, please contact us at support@dexponent.com. Please note that Dexponent does not store any on-chain data or operate blockchain infrastructure, and thus cannot alter, delete, or recover information stored on public blockchains."
+},
+{
+"t": "h2",
+"x": "7. User Eligibility and Responsibility"
+},
+{
+"t": "h3",
+"x": "7.1. Eligibility Requirements"
+},
+{
+"t": "p",
+"x": "To use Dexponent's non-custodial wallet interface, you must meet the following conditions:"
+},
+{
+"t": "h4",
+"x": "7.1.1. Legal Age"
+},
+{
+"t": "p",
+"x": "You must be at least 18 years old, or the legal age of majority in your jurisdiction, whichever is higher. By accessing or using Dexponent, you represent and warrant that you meet this requirement."
+},
+{
+"t": "h4",
+"x": "7.1.2. Legal Capacity"
+},
+{
+"t": "p",
+"x": "You must have the full legal capacity and authority to enter into a binding agreement. If you are restricted from using blockchain-based software or decentralized tools under the laws applicable to you, you may not use Dexponent."
+},
+{
+"t": "h4",
+"x": "7.1.3. Jurisdictional Responsibility"
+},
+{
+"t": "p",
+"x": "Dexponent does not geo-block or restrict access based on location. However, you are solely responsible for ensuring that your use of Dexponent complies with all laws, regulations, and policies of your jurisdiction, including those related to digital assets, decentralized finance (DeFi), or non-custodial wallets. Dexponent does not offer, manage, or guarantee access to any specific blockchain, asset, or staking product, and assumes no responsibility for your legal or regulatory compliance."
+},
+{
+"t": "h3",
+"x": "7.2. User Rights"
+},
+{
+"t": "p",
+"x": "As a user of Dexponent's non-custodial wallet interface, you are entitled to the following:"
+},
+{
+"t": "h3",
+"x": "7.2.1. Access to the Interface"
+},
+{
+"t": "p",
+"x": "You may access and use Dexponent's software in accordance with these Terms, provided you meet the eligibility criteria. Dexponent does not host or control your funds, and all cryptographic operations are executed locally on your device."
+},
+{
+"t": "h3",
+"x": "7.2.2. Privacy and Security"
+},
+{
+"t": "p",
+"x": "Dexponent is committed to limiting data collection and protecting your privacy. We implement commercially reasonable security practices to safeguard technical and communication data that may be collected in connection with your use of the interface."
+},
+{
+"t": "h3",
+"x": "7.2.3. Information and Transparency"
+},
+{
+"t": "p",
+"x": "You have the right to receive clear, timely information about the functionality of the Dexponent interface, including legal disclaimers, privacy notices, and updates to these Terms."
+},
+{
+"t": "h3",
+"x": "7.2.4. Limited Support"
+},
+{
+"t": "p",
+"x": "You may contact Dexponent for general support or technical questions via the channels provided. However, Dexponent cannot restore lost private keys, reverse blockchain transactions, or access your wallet."
+},
+{
+"t": "h3",
+"x": "7.2.5. Dispute Resolution"
+},
+{
+"t": "p",
+"x": "If you experience issues with the interface, you have the right to contact us for clarification or resolution. Disputes will be governed in accordance with the governing law and dispute resolution terms described below."
+},
+{
+"t": "h3",
+"x": "7.2.6. Voluntary Cessation of Use"
+},
+{
+"t": "p",
+"x": "You may discontinue your use of Dexponent at any time. Because Dexponent is non-custodial and does not create or manage user accounts, there is no need to \"close\" an account. You retain access to your self-custodied digital assets via other compatible tools, even after ceasing to use Dexponent."
+},
+{
+"t": "h2",
+"x": "8. User Obligations"
+},
+{
+"t": "p",
+"x": "By accessing or using Dexponent's non-custodial wallet interface, you agree to the following responsibilities:"
+},
+{
+"t": "h3",
+"x": "8.1 General Use Obligations"
+},
+{
+"t": "h4",
+"x": "8.1.1 Compliance with Terms"
+},
+{
+"t": "p",
+"x": "You agree to comply with these Terms of Service and any related policies made available by Dexponent. Failure to comply may result in the suspension or restriction of your access to the interface."
+},
+{
+"t": "h4",
+"x": "8.1.2 Legal Compliance"
+},
+{
+"t": "p",
+"x": "You are solely responsible for ensuring that your use of Dexponent complies with all applicable laws, rules, and regulations, including but not limited to tax obligations and blockchain usage restrictions in your jurisdiction."
+},
+{
+"t": "p",
+"x": "Dexponent does not perform identity verification (KYC), does not provide custodial services, and does not offer investment, legal, or financial advice."
+},
+{
+"t": "h4",
+"x": "8.1.3 Accuracy of Information"
+},
+{
+"t": "p",
+"x": "If you voluntarily provide contact or identifying information (such as an email address for support), you represent that the information is accurate, complete, and up to date."
+},
+{
+"t": "h4",
+"x": "8.1.4 Responsible Use"
+},
+{
+"t": "p",
+"x": "You agree not to use Dexponent in any manner that:"
+},
+{
+"t": "li",
+"x": "Damages, disables, or disrupts the availability, performance, or integrity of the interface;"
+},
+{
+"t": "li",
+"x": "Infringes the rights of others; or"
+},
+{
+"t": "li",
+"x": "Violates applicable law."
+},
+{
+"t": "h4",
+"x": "8.1.5 Key and Device Security"
+},
+{
+"t": "p",
+"x": "You are fully responsible for securing your private keys, recovery phrase, and any devices you use to interact with the Dexponent interface. Dexponent cannot recover lost keys, reverse transactions, or access user wallets under any circumstance."
+},
+{
+"t": "h4",
+"x": "8.1.6 Prohibited Activities"
+},
+{
+"t": "p",
+"x": "You may not use the Dexponent interface to:"
+},
+{
+"t": "li",
+"x": "Violate any applicable laws, regulations, or export restrictions;"
+},
+{
+"t": "li",
+"x": "Infringe upon the rights of others, including intellectual property rights;"
+},
+{
+"t": "li",
+"x": "Distribute or introduce malware, viruses, or phishing content;"
+},
+{
+"t": "li",
+"x": "Attempt to access non-public areas of the interface or Dexponent infrastructure;"
+},
+{
+"t": "li",
+"x": "Use automated tools (e.g., bots, scrapers) in a way that impairs or abuses the functionality of the interface."
+},
+{
+"t": "h4",
+"x": "8.1.7 Sanctions and Export Controls"
+},
+{
+"t": "p",
+"x": "You represent and warrant that you are not:"
+},
+{
+"t": "li",
+"x": "Located in or a resident of any country or region subject to comprehensive U.S. sanctions or embargoes (including but not limited to Cuba, Iran, North Korea, Syria, and the Crimea, Donetsk, or Luhansk regions of Ukraine);"
+},
+{
+"t": "li",
+"x": "Listed on any U.S., UK, EU, or United Nations sanctions or restricted persons lists."
+},
+{
+"t": "p",
+"x": "You further agree not to use Dexponent to conduct transactions involving or on behalf of any sanctioned persons, entities, or jurisdictions. While Dexponent does not monitor or control blockchain activity, it may restrict access to publicly known sanctioned addresses through reasonable and lawful means."
+},
+{
+"t": "h3",
+"x": "8.2. Use of the Platform"
+},
+{
+"t": "h3",
+"x": "8.2.1. Acceptable Use"
+},
+{
+"t": "p",
+"x": "You may use the Dexponent interface solely for lawful purposes and in accordance with these Terms. You agree not to misuse, interfere with, or disrupt the normal operation of the interface or impair other users' access or use of the Services."
+},
+{
+"t": "h3",
+"x": "8.2.2. Prohibited Content"
+},
+{
+"t": "p",
+"x": "You agree not to upload, transmit, or publish any content through the Dexponent interface that:"
+},
+{
+"t": "li",
+"x": "Is unlawful, defamatory, obscene, harassing, or abusive;"
+},
+{
+"t": "li",
+"x": "Infringes the intellectual property rights, privacy rights, or other legal rights of any third party;"
+},
+{
+"t": "li",
+"x": "Promotes or enables illegal activities, scams, or financial fraud."
+},
+{
+"t": "h3",
+"x": "8.2.3. Automated Access"
+},
+{
+"t": "p",
+"x": "You may not use bots, scrapers, spiders, or other automated tools to access, extract data from, or interact with the interface without Dexponent's prior written consent. Dexponent may limit or block access from IP addresses, devices, or accounts that engage in unauthorized automation, abuse platform functionality, or degrade performance for other users."
+},
+{
+"t": "h3",
+"x": "8.3. Financial Responsibility and Compliance"
+},
+{
+"t": "h3",
+"x": "8.3.1. Use of Funds"
+},
+{
+"t": "p",
+"x": "You are solely responsible for the lawful acquisition, custody, and use of any digital assets you access or interact with through the Dexponent interface. Dexponent does not store, transmit, or have custody or control over your digital assets or private keys at any time."
+},
+{
+"t": "h3",
+"x": "8.3.2. Transaction Accuracy"
+},
+{
+"t": "p",
+"x": "Before submitting any transaction, you are responsible for verifying all details, including blockchain addresses, transaction amounts, fees, and associated network conditions. All transactions are signed locally on your device. Once broadcasted to the blockchain, transactions are generally irreversible."
+},
+{
+"t": "h3",
+"x": "8.3.3. Legal and Regulatory Compliance"
+},
+{
+"t": "p",
+"x": "You agree to comply with all applicable laws, rules, and regulations in connection with your use of Dexponent, including but not limited to those related to anti-money laundering (AML), sanctions, tax obligations, and digital asset reporting. Dexponent does not conduct Know Your Customer (KYC) procedures, does not monitor transactions, and has no ability to freeze or reverse any transaction."
+},
+{
+"t": "h3",
+"x": "8.4. Communication"
+},
+{
+"t": "h3",
+"x": "8.4.1. Honest Communication"
+},
+{
+"t": "p",
+"x": "You agree to provide truthful and accurate information in any voluntary communication you initiate with Dexponent, such as when seeking support, reporting issues, or submitting feedback. Dexponent may use this information solely to assist you or improve its services."
+},
+{
+"t": "h3",
+"x": "8.4.2. Support Correspondence"
+},
+{
+"t": "p",
+"x": "If you reach out to Dexponent for support, you agree to respond in a timely and respectful manner. Dexponent does not perform account verification or request sensitive personal data such as private keys or seed phrases."
+},
+{
+"t": "h3",
+"x": "8.5. Feedback and Security Awareness"
+},
+{
+"t": "h3",
+"x": "8.5.1. Security Concerns"
+},
+{
+"t": "p",
+"x": "If you notice any suspicious behavior involving Dexponent's interface such as phishing attempts, impersonation, or UI bugs we encourage you to report it promptly to help protect the broader user community. Dexponent cannot reverse blockchain transactions or access your private keys."
+},
+{
+"t": "h3",
+"x": "8.5.2. Responsible Use Feedback"
+},
+{
+"t": "p",
+"x": "If you become aware of conduct that may violate these Terms when using Dexponent's interface, you may report it to our support team. While we cannot moderate decentralized activity, we may take appropriate action with respect to interface access (e.g., rate-limiting or abuse filtering)."
+},
+{
+"t": "h3",
+"x": "8.6. Cooperation with Lawful Requests"
+},
+{
+"t": "h3",
+"x": "8.6.1. Security Monitoring"
+},
+{
+"t": "p",
+"x": "Dexponent reserves the right to monitor and restrict use of its non-custodial interface to prevent abuse (e.g., spam, denial-of-service, or UI exploits). Users who attempt to disrupt the interface or engage in abuse may be denied access."
+},
+{
+"t": "h3",
+"x": "8.6.2. Legal Requests"
+},
+{
+"t": "p",
+"x": "While Dexponent does not collect or store private keys or financial transaction data, we may cooperate with lawful requests where required by applicable law, to the extent permitted and technically possible. You acknowledge that responsibility for compliance with legal obligations (including tax and regulatory reporting) rests with you."
+},
+{
+"t": "h3",
+"x": "8.7. Consequences of Breach"
+},
+{
+"t": "h3",
+"x": "8.7.1. Interface Access Restriction"
+},
+{
+"t": "p",
+"x": "If you violate these Terms or misuse Dexponent's interface (e.g., attempting to overload services or interfere with functionality), Dexponent reserves the right to suspend or permanently restrict your access to its user interface. This does not affect your control of any self-custodied assets."
+},
+{
+"t": "h3",
+"x": "8.7.2. Legal Enforcement"
+},
+{
+"t": "p",
+"x": "In cases of fraud, abuse, or attacks on Dexponent's infrastructure, Dexponent may pursue appropriate legal remedies under applicable law. Dexponent does not intervene in blockchain transactions and is not responsible for user-initiated financial outcomes."
+},
+{
+"t": "h3",
+"x": "8.7.3. Liability for Abuse"
+},
+{
+"t": "p",
+"x": "You may be held liable for direct losses Dexponent incurs due to your abuse of its interface or intellectual property, including reasonable legal costs related to such enforcement."
+},
+{
+"t": "h2",
+"x": "9. Service Content"
+},
+{
+"t": "p",
+"x": "Dexponent provides access to a non-custodial wallet interface and associated informational tools. This section governs the ownership, accuracy, and limitations of content made available through the platform."
+},
+{
+"t": "h3",
+"x": "9.1. Ownership and Intellectual Property"
+},
+{
+"t": "p",
+"x": "Unless otherwise specified, all content accessible through the Dexponent interface including text, graphics, software, code, user interface elements, and design is the property of Dexponent Inc. or its licensors, and is protected by applicable intellectual property laws."
+},
+{
+"t": "p",
+"x": "Your use of the platform does not grant you any ownership or license rights in Dexponent's proprietary content, unless explicitly provided by us in writing or made available under a valid open-source license. Any open-source software integrated into the Dexponent platform is subject to its respective license terms."
+},
+{
+"t": "p",
+"x": "You agree not to reproduce, distribute, modify, or create derivative works from Dexponent's content without prior written permission, unless otherwise permitted by law or applicable license."
+},
+{
+"t": "h3",
+"x": "9.2. Accuracy of Information"
+},
+{
+"t": "p",
+"x": "Dexponent makes reasonable efforts to ensure that the information presented on its platform is accurate, reliable, and current. However, we do not guarantee the completeness, suitability, or correctness of any content, including but not limited to: token information, validator rankings, price feeds, or educational materials."
+},
+{
+"t": "p",
+"x": "All content is provided for informational purposes only and may be updated, modified, or removed at any time without notice. You are solely responsible for verifying the accuracy of any data before relying on it."
+},
+{
+"t": "h3",
+"x": "9.3. Third-Party Content and Services"
+},
+{
+"t": "p",
+"x": "The Dexponent interface may display, reference, or link to third-party websites, APIs, smart contracts, or other tools (\"Third-Party Services\"). These are provided solely for user convenience."
+},
+{
+"t": "p",
+"x": "Dexponent does not operate, control, or endorse Third-Party Services and is not responsible for their availability, accuracy, security, or legality. Your use of any third-party service is entirely at your own risk and is subject to their respective terms and privacy policies."
+},
+{
+"t": "p",
+"x": "Dexponent disclaims all liability for losses, claims, or disputes that arise from your interactions with Third-Party Services."
+},
+{
+"t": "h3",
+"x": "9.4. User-Generated Content"
+},
+{
+"t": "p",
+"x": "If the Dexponent interface enables you to post, upload, or transmit content such as feedback or suggestions (\"User Content\"), you retain ownership of any intellectual property rights you hold in that content."
+},
+{
+"t": "p",
+"x": "By submitting User Content, you grant Dexponent a non-exclusive, worldwide, royalty-free license to use, reproduce, display, and distribute the content solely for the purpose of operating, supporting, or improving the Dexponent interface."
+},
+{
+"t": "p",
+"x": "You must not submit content that is unlawful, infringing, defamatory, harmful, or otherwise violates the rights of third parties. You represent and warrant that you have the legal right to submit the content and that it does not infringe the intellectual property, privacy, or contractual rights of others."
+},
+{
+"t": "p",
+"x": "Dexponent reserves the right but is not obligated to monitor or remove User Content that violates these Terms."
+},
+{
+"t": "h2",
+"x": "10. Service Usage Specification"
+},
+{
+"t": "p",
+"x": "You agree to use the Dexponent platform lawfully and in accordance with these Terms. Dexponent provides a non-custodial software interface that allows users to interact with decentralized networks; your usage must not interfere with or misuse the platform."
+},
+{
+"t": "h3",
+"x": "10.1. Acceptable Use"
+},
+{
+"t": "p",
+"x": "You may access and use Dexponent's interface solely for its intended purpose interacting with decentralized protocols using your self-custodied wallet. Acceptable use includes:"
+},
+{
+"t": "li",
+"x": "Using the platform in compliance with applicable local laws and regulations;"
+},
+{
+"t": "li",
+"x": "Avoiding actions that impair, damage, or disrupt the functionality or integrity of the platform;"
+},
+{
+"t": "li",
+"x": "Respecting other users' rights and Dexponent's intellectual property."
+},
+{
+"t": "h3",
+"x": "10.2. Prohibited Use"
+},
+{
+"t": "p",
+"x": "You must not:"
+},
+{
+"t": "li",
+"x": "Use the platform to engage in illegal activities, including fraud, scams, money laundering, or financing unlawful conduct;"
+},
+{
+"t": "li",
+"x": "Attempt to gain unauthorized access to any system, network, or data;"
+},
+{
+"t": "li",
+"x": "Use bots, scrapers, or automated tools to access or interact with the platform without written consent;"
+},
+{
+"t": "li",
+"x": "Upload malicious code, spam, or perform denial-of-service (DoS) attacks."
+},
+{
+"t": "p",
+"x": "Dexponent does not monitor your on-chain activity and cannot prevent or reverse actions taken on the blockchain. However, we may take reasonable measures, including limiting access to the interface, if we detect platform abuse or violations of these Terms."
+},
+{
+"t": "h3",
+"x": "10.3. Account Responsibility"
+},
+{
+"t": "p",
+"x": "As a user of Dexponent's non-custodial interface, you are solely responsible for maintaining the security of your device, wallet credentials, private keys, and any recovery phrases. Dexponent does not store or have access to this information and cannot assist in key recovery or transaction reversal."
+},
+{
+"t": "p",
+"x": "You are also responsible for all interactions with the platform made through your self-custodied wallet. If you suspect that your credentials or device have been compromised, you should take immediate steps to secure your assets. Dexponent disclaims liability for any losses resulting from compromised user credentials or unauthorized access to your wallet."
+},
+{
+"t": "h3",
+"x": "10.4. Transaction Limits and Fees (Non-Custodial)"
+},
+{
+"t": "p",
+"x": "All transactions conducted through the Dexponent interface are initiated and cryptographically signed locally on your device. Dexponent does not transmit, process, or store your digital assets, private keys, or transaction data, and does not have access to your wallet or its contents."
+},
+{
+"t": "p",
+"x": "Dexponent does not impose any on-chain transaction limits. However, limitations may arise from external factors, including blockchain network conditions, smart contract configurations, or restrictions imposed by third-party services or protocols. To maintain platform integrity, Dexponent may implement reasonable interface-level safeguards (e.g., rate limiting or spam protection)."
+},
+{
+"t": "p",
+"x": "Certain actions may require the payment of blockchain network fees (such as gas fees) or optional service-related charges. Where applicable, any such fees will be transparently disclosed within the interface before you authorize a transaction. You are solely responsible for reviewing and accepting all transaction-related costs before proceeding."
+},
+{
+"t": "p",
+"x": "Dexponent reserves the right to update interface-related fee disclosures or mechanisms with or without notice, to the extent permitted by applicable law."
+},
+{
+"t": "h3",
+"x": "10.5. Suspension and Termination of Service"
+},
+{
+"t": "p",
+"x": "Dexponent reserves the right to restrict, suspend, or terminate your access to its non-custodial interface at any time, with or without notice, including but not limited to the following circumstances:"
+},
+{
+"t": "li",
+"x": "You violate any provision of these Terms of Service or applicable laws;"
+},
+{
+"t": "li",
+"x": "Your interactions with the interface are linked to illegal, fraudulent, or suspicious activities."
+},
+{
+"t": "li",
+"x": "Suspension is necessary to protect the integrity, security, or compliance posture of the platform."
+},
+{
+"t": "p",
+"x": "Because Dexponent does not store or control your private keys, your access to self-custodied assets remains unaffected by interface suspension. However, your ability to use Dexponent's software interface or related services may be disabled. Dexponent disclaims liability for any losses resulting from the inability to access the interface during a suspension or termination."
+},
+{
+"t": "h3",
+"x": "10.6. Service Modifications"
+},
+{
+"t": "p",
+"x": "Dexponent may update, modify, or discontinue portions of its software interface or related features at any time, with or without prior notice. Material changes will be communicated through the platform or other appropriate channels."
+},
+{
+"t": "p",
+"x": "As a non-custodial provider, Dexponent's updates do not impact your access to on-chain assets or transactions outside the platform. Continued use of the platform following changes constitutes your acceptance of the modified Terms. Users are responsible for reviewing changes and ensuring continued compliance."
+},
+{
+"t": "h2",
+"x": "11. Intellectual Property"
+},
+{
+"t": "p",
+"x": "This section outlines the intellectual property rights associated with the Dexponent platform and your use of the Services."
+},
+{
+"t": "h3",
+"x": "11.1. Dexponent's Intellectual Property"
+},
+{
+"t": "p",
+"x": "Dexponent Inc. owns or has licensed all intellectual property rights in the Dexponent platform, including but not limited to:"
+},
+{
+"t": "li",
+"x": "Software code, algorithms, and technical architecture;"
+},
+{
+"t": "li",
+"x": "User interface design, graphics, and visual elements;"
+},
+{
+"t": "li",
+"x": "Trademarks, service marks, and brand names;"
+},
+{
+"t": "li",
+"x": "Documentation, educational content, and written materials."
+},
+{
+"t": "p",
+"x": "These rights are protected by copyright, trademark, patent, and other applicable intellectual property laws. Your use of the platform does not grant you any ownership rights in Dexponent's intellectual property."
+},
+{
+"t": "h3",
+"x": "11.2. Limited License to Use"
+},
+{
+"t": "p",
+"x": "Subject to your compliance with these Terms, Dexponent grants you a limited, non-exclusive, non-transferable, revocable license to access and use the Dexponent interface solely for its intended purpose: interacting with decentralized blockchain networks through your self-custodied wallet."
+},
+{
+"t": "p",
+"x": "This license does not permit you to: (a) modify, copy, distribute, or create derivative works from the platform; (b) reverse engineer, decompile, or disassemble the software; or (c) use the platform for commercial purposes without written consent."
+},
+{
+"t": "h3",
+"x": "11.3. Open Source Components"
+},
+{
+"t": "p",
+"x": "The Dexponent platform may incorporate open-source software components that are subject to their respective licenses (e.g., MIT, Apache, GPL). Where applicable, these licenses govern your use of the open-source components and may grant you additional rights beyond those provided in these Terms."
+},
+{
+"t": "p",
+"x": "A list of open-source components and their licenses may be made available upon request or within the platform documentation."
+},
+{
+"t": "h3",
+"x": "11.4. User Content and Feedback"
+},
+{
+"t": "p",
+"x": "If you provide feedback, suggestions, or other content to Dexponent (e.g., through support channels or community forums), you grant Dexponent a non-exclusive, worldwide, royalty-free, perpetual license to use, modify, and incorporate such content for the purpose of improving the platform."
+},
+{
+"t": "p",
+"x": "You represent that any content you provide does not infringe the intellectual property rights of third parties and that you have the authority to grant the above license."
+},
+{
+"t": "h3",
+"x": "11.5. Trademark Usage"
+},
+{
+"t": "p",
+"x": "\"Dexponent\" and related trademarks, logos, and service marks are the property of Dexponent Inc. You may not use these marks without prior written permission, except as necessary to identify Dexponent's services in factual, non-commercial contexts."
+},
+{
+"t": "p",
+"x": "Any unauthorized use of Dexponent's trademarks may constitute trademark infringement and unfair competition under applicable law."
+},
+{
+"t": "h3",
+"x": "11.6. Infringement Claims"
+},
+{
+"t": "p",
+"x": "If you believe that content on the Dexponent platform infringes your intellectual property rights, please contact us with the following information:"
+},
+{
+"t": "li",
+"x": "A description of the copyrighted work or intellectual property you claim has been infringed;"
+},
+{
+"t": "li",
+"x": "The location of the allegedly infringing content on the platform;"
+},
+{
+"t": "li",
+"x": "Your contact information and a statement of good faith belief that the use is unauthorized;"
+},
+{
+"t": "li",
+"x": "A statement that the information is accurate and that you are authorized to act on behalf of the owner."
+},
+{
+"t": "p",
+"x": "Dexponent will investigate valid claims and take appropriate action, which may include removing or disabling access to allegedly infringing content."
+},
+{
+"t": "h2",
+"x": "12. Availability of Services"
+},
+{
+"t": "p",
+"x": "Dexponent strives to provide reliable access to its non-custodial wallet interface. However, the availability of the Services may be affected by various factors beyond our control."
+},
+{
+"t": "h3",
+"x": "12.1. Service Uptime"
+},
+{
+"t": "p",
+"x": "While Dexponent makes commercially reasonable efforts to maintain platform availability, we do not guarantee uninterrupted or error-free access to the interface. Service interruptions may occur due to:"
+},
+{
+"t": "li",
+"x": "Scheduled maintenance or updates;"
+},
+{
+"t": "li",
+"x": "Technical failures or infrastructure issues;"
+},
+{
+"t": "li",
+"x": "Third-party service provider outages;"
+},
+{
+"t": "li",
+"x": "Network congestion or connectivity problems;"
+},
+{
+"t": "li",
+"x": "Security incidents or abuse mitigation measures."
+},
+{
+"t": "p",
+"x": "Dexponent disclaims liability for any losses resulting from service unavailability or interruptions."
+},
+{
+"t": "h3",
+"x": "12.2. Geographic Availability"
+},
+{
+"t": "p",
+"x": "The Dexponent interface is made available globally via the internet. However, access may be restricted or unavailable in certain jurisdictions due to:"
+},
+{
+"t": "li",
+"x": "Local laws or regulatory requirements;"
+},
+{
+"t": "li",
+"x": "Economic sanctions or trade restrictions;"
+},
+{
+"t": "li",
+"x": "Technical limitations or infrastructure constraints."
+},
+{
+"t": "p",
+"x": "Users are solely responsible for ensuring that their access and use of Dexponent complies with applicable local laws."
+},
+{
+"t": "h3",
+"x": "12.3. Blockchain Network Dependencies"
+},
+{
+"t": "p",
+"x": "The functionality of the Dexponent interface depends on the availability and performance of underlying blockchain networks and third-party infrastructure. Dexponent does not control these networks and cannot guarantee their availability, speed, or reliability."
+},
+{
+"t": "p",
+"x": "Issues such as network congestion, hard forks, or validator outages may impact your ability to interact with blockchain protocols through the interface."
+},
+{
+"t": "h3",
+"x": "12.4. Service Modifications and Discontinuation"
+},
+{
+"t": "p",
+"x": "Dexponent reserves the right to modify, suspend, or discontinue any aspect of the Services at any time, with or without notice. This may include:"
+},
+{
+"t": "li",
+"x": "Adding, removing, or changing features or functionality;"
+},
+{
+"t": "li",
+"x": "Updating the user interface or underlying technology;"
+},
+{
+"t": "li",
+"x": "Discontinuing support for certain blockchain networks or protocols."
+},
+{
+"t": "p",
+"x": "Because Dexponent is non-custodial, service modifications or discontinuation do not affect your control over your digital assets, which remain accessible through other compatible tools and interfaces."
+},
+{
+"t": "h2",
+"x": "13. Warranties"
+},
+{
+"t": "p",
+"x": "Dexponent provides its non-custodial wallet interface on an \"as is\" and \"as available\" basis. This section outlines the warranties and disclaimers that apply to your use of the Services."
+},
+{
+"t": "h3",
+"x": "13.1. Limited Warranty"
+},
+{
+"t": "p",
+"x": "Dexponent warrants that it will provide the Services with reasonable care and skill, in accordance with these Terms and applicable law. However, this warranty is subject to the disclaimers and limitations set forth below."
+},
+{
+"t": "h3",
+"x": "13.2. Disclaimer of Warranties"
+},
+{
+"t": "p",
+"x": "To the maximum extent permitted by applicable law, Dexponent disclaims all other warranties, whether express, implied, or statutory, including but not limited to:"
+},
+{
+"t": "li",
+"x": "Warranties of merchantability, fitness for a particular purpose, and non-infringement;"
+},
+{
+"t": "li",
+"x": "Warranties that the Services will be uninterrupted, error-free, or completely secure;"
+},
+{
+"t": "li",
+"x": "Warranties regarding the accuracy, reliability, or completeness of any content or information;"
+},
+{
+"t": "li",
+"x": "Warranties that defects or errors will be corrected."
+},
+{
+"t": "h3",
+"x": "13.3. Third-Party Services"
+},
+{
+"t": "p",
+"x": "Dexponent makes no warranties or representations regarding any third-party services, blockchain networks, or decentralized protocols that you may access through the interface. Your use of such services is entirely at your own risk."
+},
+{
+"t": "h3",
+"x": "13.4. No Financial or Investment Advice"
+},
+{
+"t": "p",
+"x": "Dexponent does not provide financial, investment, tax, or legal advice. Any information presented through the interface is for informational purposes only and should not be construed as professional advice."
+},
+{
+"t": "p",
+"x": "You should consult with qualified professionals before making any financial or legal decisions related to your use of digital assets or blockchain technologies."
+},
+{
+"t": "h2",
+"x": "14. Limitation of Liability"
+},
+{
+"t": "h3",
+"x": "14.1. General Limitation"
+},
+{
+"t": "p",
+"x": "To the maximum extent permitted by applicable law, Dexponent Inc. and its affiliates, directors, employees, licensors, and service providers (collectively, the \"Dexponent Parties\") shall not be liable for any indirect, incidental, special, consequential, or punitive damages, or for any loss of profits, revenue, data, use, goodwill, or other intangible losses, arising out of or relating to your use of the Services."
+},
+{
+"t": "p",
+"x": "This limitation applies regardless of the legal theory on which the claim is based, whether in contract, tort, negligence, strict liability, or otherwise, and even if the Dexponent Parties have been advised of the possibility of such damages."
+},
+{
+"t": "h3",
+"x": "14.2. Cap on Direct Damages"
+},
+{
+"t": "p",
+"x": "In no event shall the total liability of the Dexponent Parties for all claims arising out of or relating to these Terms or your use of the Services exceed the greater of: (a) the amount you have paid to Dexponent in the twelve (12) months preceding the claim, or (b) one hundred dollars ($100)."
+},
+{
+"t": "h3",
+"x": "14.3. Non-Custodial Nature"
+},
+{
+"t": "p",
+"x": "You acknowledge and agree that Dexponent is a non-custodial service provider. The Dexponent Parties shall not be liable for any losses arising from:"
+},
+{
+"t": "li",
+"x": "Your failure to properly secure your private keys, seed phrases, or wallet credentials;"
+},
+{
+"t": "li",
+"x": "Unauthorized access to your wallet or digital assets;"
+},
+{
+"t": "li",
+"x": "Errors in transaction details, addresses, or amounts that you input;"
+},
+{
+"t": "li",
+"x": "Your interactions with third-party protocols, smart contracts, or decentralized applications;"
+},
+{
+"t": "li",
+"x": "Blockchain network failures, congestion, or other technical issues beyond our control."
+},
+{
+"t": "h3",
+"x": "14.4. Financial and Regulatory Disclaimer"
+},
+{
+"t": "p",
+"x": "Dexponent does not control or hold your funds. You are solely responsible for the custody, use, and security of your private keys and assets. The Dexponent Parties disclaim any liability for losses arising from:"
+},
+{
+"t": "li",
+"x": "The fluctuation of token prices or staking returns;"
+},
+{
+"t": "li",
+"x": "Gas fees, slippage, failed transactions, or impermanent loss;"
+},
+{
+"t": "li",
+"x": "Regulatory actions or legal obligations in your jurisdiction, including tax compliance and reporting requirements."
+},
+{
+"t": "h3",
+"x": "14.5. Third-Party Actions"
+},
+{
+"t": "p",
+"x": "The Dexponent Parties shall not be liable for any losses or damages resulting from:"
+},
+{
+"t": "li",
+"x": "Actions or omissions of third-party service providers, validators, or protocol operators;"
+},
+{
+"t": "li",
+"x": "Bugs, exploits, or vulnerabilities in third-party smart contracts or blockchain protocols;"
+},
+{
+"t": "li",
+"x": "Phishing attacks, social engineering, or other fraudulent activities by third parties;"
+},
+{
+"t": "li",
+"x": "Interruptions or failures of internet service providers or telecommunications networks."
+},
+{
+"t": "h3",
+"x": "14.6. Force Majeure"
+},
+{
+"t": "p",
+"x": "The Dexponent Parties shall not be liable for any failure or delay in performance due to circumstances beyond their reasonable control, including but not limited to acts of God, natural disasters, war, terrorism, government actions, labor disputes, or widespread internet outages."
+},
+{
+"t": "h3",
+"x": "14.7. Jurisdictional Variations"
+},
+{
+"t": "p",
+"x": "Some jurisdictions do not allow the exclusion or limitation of certain damages. In such jurisdictions, the liability of the Dexponent Parties shall be limited to the maximum extent permitted by applicable law."
+},
+{
+"t": "h2",
+"x": "15. Disclaimer"
+},
+{
+"t": "h3",
+"x": "15.1. No Warranties"
+},
+{
+"t": "p",
+"x": "Dexponent provides access to its software and related services on an \"as is\" and \"as available\" basis, without warranties of any kind—express, implied, statutory, or otherwise. We specifically disclaim all warranties including, but not limited to, warranties of merchantability, fitness for a particular purpose, title, and non-infringement."
+},
+{
+"t": "p",
+"x": "We do not warrant that the Services will meet your requirements, be available on an uninterrupted, timely, secure, or error-free basis, or that any defects or errors will be corrected."
+},
+{
+"t": "h3",
+"x": "15.2. No Financial or Legal Advice"
+},
+{
+"t": "p",
+"x": "Information available on the Dexponent platform is provided for informational purposes only and does not constitute financial, investment, tax, or legal advice. We do not recommend or endorse any particular digital asset, investment strategy, or course of action."
+},
+{
+"t": "p",
+"x": "You should consult with a qualified professional before making any financial, investment, or legal decisions related to digital assets or blockchain technologies."
+},
+{
+"t": "h3",
+"x": "15.3. No Control Over Blockchain or Smart Contracts"
+},
+{
+"t": "p",
+"x": "We do not control, maintain, or guarantee the performance of any third-party protocols, smart contracts, blockchain networks, or validators. You assume all risks associated with interacting directly with these technologies."
+},
+{
+"t": "p",
+"x": "Blockchain transactions are generally irreversible, and we cannot undo, reverse, or refund any transactions you initiate through the interface."
+},
+{
+"t": "h3",
+"x": "15.4. Security Risks"
+},
+{
+"t": "p",
+"x": "While we implement reasonable security measures, we cannot guarantee that the Services will be free from security vulnerabilities, unauthorized access, or other security threats. You are responsible for implementing appropriate security measures to protect your devices, wallet credentials, and digital assets."
+},
+{
+"t": "h3",
+"x": "15.5. Regulatory Uncertainty"
+},
+{
+"t": "p",
+"x": "The regulatory landscape for digital assets and blockchain technologies is rapidly evolving and varies by jurisdiction. We make no representations about the legal status of any digital assets, protocols, or activities accessible through the interface."
+},
+{
+"t": "p",
+"x": "You are solely responsible for understanding and complying with applicable laws and regulations in your jurisdiction."
+},
+{
+"t": "h3",
+"x": "15.6. Third-Party Content and Services"
+},
+{
+"t": "p",
+"x": "The interface may display or provide access to third-party content, services, or protocols. We do not endorse, control, or assume responsibility for any third-party content or services."
+},
+{
+"t": "p",
+"x": "Your interactions with third parties are solely between you and such third parties, and you agree that Dexponent is not responsible or liable for any loss or damage incurred as a result of such interactions."
+},
+{
+"t": "h2",
+"x": "16. Governing Law"
+},
+{
+"t": "p",
+"x": "These Terms of Service and any disputes arising out of or relating to these Terms or your use of the Services shall be governed by and construed in accordance with the laws of the British Virgin Islands, without regard to its conflict of law principles."
+},
+{
+"t": "p",
+"x": "The application of the United Nations Convention on Contracts for the International Sale of Goods is expressly excluded."
+},
+{
+"t": "p",
+"x": "By using the Services, you consent to the jurisdiction and venue of the courts of the British Virgin Islands for the resolution of any disputes, subject to the arbitration provisions set forth below."
+},
+{
+"t": "h2",
+"x": "17. Dispute Resolution"
+},
+{
+"t": "p",
+"x": "This section outlines the process for resolving disputes that may arise between you and Dexponent in connection with these Terms or your use of the Services."
+},
+{
+"t": "h3",
+"x": "17.1. Informal Resolution"
+},
+{
+"t": "p",
+"x": "Before initiating any formal dispute resolution process, you agree to first attempt to resolve any dispute informally by contacting Dexponent's support team. We will make reasonable efforts to resolve the dispute through good faith negotiations."
+},
+{
+"t": "h3",
+"x": "17.2. Binding Arbitration"
+},
+{
+"t": "p",
+"x": "If informal resolution is unsuccessful, any dispute, claim, or controversy arising out of or relating to these Terms or your use of the Services shall be resolved through binding arbitration rather than in court, except as otherwise provided herein."
+},
+{
+"t": "p",
+"x": "The arbitration shall be conducted under the rules of a recognized arbitration institution, such as the International Chamber of Commerce (ICC) or the London Court of International Arbitration (LCIA), with the seat of arbitration in a neutral jurisdiction agreed upon by the parties."
+},
+{
+"t": "h3",
+"x": "17.3. Class Action Waiver"
+},
+{
+"t": "p",
+"x": "You agree that any arbitration or legal proceeding shall be conducted on an individual basis only and not as a class action, collective action, or representative proceeding. You waive any right to participate in a class action lawsuit or class-wide arbitration."
+},
+{
+"t": "h3",
+"x": "17.4. Exceptions to Arbitration"
+},
+{
+"t": "p",
+"x": "Notwithstanding the arbitration requirement, either party may seek injunctive or other equitable relief in a court of competent jurisdiction to prevent the actual or threatened infringement, misappropriation, or violation of intellectual property rights."
+},
+{
+"t": "h3",
+"x": "17.5. Limitation Period"
+},
+{
+"t": "p",
+"x": "Any claim or dispute must be filed within one (1) year after the claim or cause of action arises, or it will be permanently barred."
+},
+{
+"t": "h2",
+"x": "18. Severability"
+},
+{
+"t": "p",
+"x": "If any provision of these Terms is found to be invalid, illegal, or unenforceable by a court of competent jurisdiction, such provision shall be deemed severed from these Terms, and the remaining provisions shall continue in full force and effect."
+},
+{
+"t": "p",
+"x": "The parties agree to replace any invalid, illegal, or unenforceable provision with a valid and enforceable provision that achieves, to the extent possible, the original intent and economic effect of the invalid provision."
+},
+{
+"t": "h2",
+"x": "19. Assignment"
+},
+{
+"t": "p",
+"x": "You may not assign, transfer, or delegate any of your rights or obligations under these Terms without the prior written consent of Dexponent. Any attempted assignment in violation of this provision shall be null and void."
+},
+{
+"t": "p",
+"x": "Dexponent may assign these Terms, in whole or in part, to any affiliate or in connection with a merger, acquisition, corporate reorganization, or sale of all or substantially all of its assets, without your consent."
+},
+{
+"t": "h2",
+"x": "20. Waiver"
+},
+{
+"t": "p",
+"x": "No waiver of any provision of these Terms shall be deemed or shall constitute a waiver of any other provision. No failure or delay by Dexponent in exercising any right, power, or privilege under these Terms shall operate as a waiver thereof."
+},
+{
+"t": "p",
+"x": "Any waiver must be in writing and signed by the party against whom the waiver is sought to be enforced."
+},
+{
+"t": "h2",
+"x": "21. Indemnification"
+},
+{
+"t": "p",
+"x": "You agree to indemnify, defend, and hold harmless Dexponent, its affiliates, directors, officers, employees, agents, licensors, and service providers (collectively, the \"Indemnified Parties\") from and against any and all claims, damages, obligations, losses, liabilities, costs, or expenses (including reasonable attorneys' fees) arising from or relating to:"
+},
+{
+"t": "li",
+"x": "Your use or misuse of the Services;"
+},
+{
+"t": "li",
+"x": "Your violation of these Terms or any applicable law or regulation;"
+},
+{
+"t": "li",
+"x": "Your violation of any third-party rights, including intellectual property, privacy, or contractual rights;"
+},
+{
+"t": "li",
+"x": "Any content or information you provide through the Services;"
+},
+{
+"t": "li",
+"x": "Your interactions with third-party services, protocols, or smart contracts accessed through the interface."
+},
+{
+"t": "p",
+"x": "This indemnification obligation shall survive the termination of these Terms and your use of the Services."
+},
+{
+"t": "p",
+"x": "Dexponent reserves the right to assume the exclusive defense and control of any matter subject to indemnification by you, and you agree to cooperate with Dexponent's defense of such claims."
+},
+{
+"t": "h2",
+"x": "22. Entire Agreement"
+},
+{
+"t": "p",
+"x": "These Terms of Service, together with our Privacy Policy and any other legal notices or agreements referenced herein, constitute the entire agreement between you and Dexponent regarding your use of the Services."
+},
+{
+"t": "p",
+"x": "These Terms supersede all prior or contemporaneous communications, proposals, and agreements, whether oral or written, between you and Dexponent relating to the subject matter herein."
+},
+{
+"t": "h2",
+"x": "23. Survival"
+},
+{
+"t": "p",
+"x": "The following provisions shall survive the termination of these Terms: Sections 5 (Risk Disclosure), 14 (Limitation of Liability), 15 (Disclaimer), 16 (Governing Law), 17 (Dispute Resolution), 21 (Indemnification), and any other provisions that by their nature should survive termination."
+},
+{
+"t": "h2",
+"x": "24. Force Majeure"
+},
+{
+"t": "p",
+"x": "Dexponent shall not be liable for any failure or delay in performance of its obligations under these Terms if such failure or delay results from circumstances beyond its reasonable control, including but not limited to:"
+},
+{
+"t": "li",
+"x": "Acts of God, natural disasters, or extreme weather conditions;"
+},
+{
+"t": "li",
+"x": "War, terrorism, civil unrest, or government actions;"
+},
+{
+"t": "li",
+"x": "Labor disputes, strikes, or lockouts;"
+},
+{
+"t": "li",
+"x": "Internet outages, cyberattacks, or widespread technical failures;"
+},
+{
+"t": "li",
+"x": "Regulatory changes or legal restrictions that prevent performance."
+},
+{
+"t": "p",
+"x": "In the event of a force majeure situation, Dexponent will make reasonable efforts to minimize the impact and resume normal operations as soon as practicable."
+},
+{
+"t": "h2",
+"x": "25. Electronic Communications"
+},
+{
+"t": "p",
+"x": "By using the Services, you consent to receive electronic communications from Dexponent, including but not limited to notices, agreements, and other information concerning or related to the Services."
+},
+{
+"t": "p",
+"x": "You agree that any notices, agreements, disclosures, or other communications that we send to you electronically will satisfy any legal communication requirements, including that such communications be in writing."
+},
+{
+"t": "p",
+"x": "Electronic communications may be delivered through the interface, email, or other electronic means to the contact information you have provided."
+},
+{
+"t": "h2",
+"x": "26. Language"
+},
+{
+"t": "p",
+"x": "These Terms are written in English. Any translations provided are for convenience only and may not accurately reflect the original English version."
+},
+{
+"t": "p",
+"x": "In the event of any conflict or inconsistency between the English version and any translation, the English version shall prevail and control."
+},
+{
+"t": "h2",
+"x": "27. Improvement and Modification of the Terms of Service"
+},
+{
+"t": "p",
+"x": "We may update or revise these Terms from time to time to reflect changes in the law, technology, or the nature of our services. When we do, we will update the \"Last Updated\" date and may provide additional notice if required by law."
+},
+{
+"t": "p",
+"x": "Material changes will be communicated through the interface or other appropriate channels. Your continued access or use of Dexponent's services after any changes become effective constitutes your acceptance of the revised Terms."
+},
+{
+"t": "p",
+"x": "If you do not agree to the modified Terms, you should discontinue your use of the Services. Because Dexponent is non-custodial, you will retain full control over your digital assets regardless of whether you continue to use the interface."
+},
+{
+"t": "h2",
+"x": "28. Contact Information"
+},
+{
+"t": "p",
+"x": "If you have any questions, concerns, or feedback regarding these Terms of Service, or if you need to reach us in connection with your use of the Dexponent interface, you may contact us at:"
+},
+{
+"t": "p",
+"x": "Dexponent Inc. Company Number: 2122012 Registered Office: Intershore Consult (BVI) Ltd., Intershore Chambers, Road Town, Tortola, British Virgin Islands"
+},
+{
+"t": "p",
+"x": "Email: support@dexponent.com"
+}
+]
+}
