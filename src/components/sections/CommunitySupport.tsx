@@ -10,8 +10,8 @@ import { EASE, SectionHeader } from "../ui/SectionHeading";
 
 // "Community & support" bento, shared by the Protocol page (in place of the nudge banner) and
 // the Contact page (DESIGN.md §8b). Grid: a featured community card (title, sub text, a
-// fixed-height live chat thread, Join Telegram (main) and Join Discord CTAs, every channel as
-// an icon button),
+// fixed-height live chat thread, Join Telegram (main) and Join Discord CTAs with X, LinkedIn
+// and Reddit icon buttons on the same row),
 // one wide link card and two small link cards. Cards lift on hover; arrows nudge.
 // Defaults are the Protocol page's copy and cards; pages override the header and cards.
 
@@ -113,7 +113,8 @@ export default function CommunitySupport({
   small?: [BentoCard, BentoCard];
 } = {}) {
   const C = PROTOCOL.community;
-  const socials = LINKS.SOCIAL;
+  // Telegram and Discord already have their own CTAs; the icons cover the other channels
+  const socials = LINKS.SOCIAL.filter((s) => s.label !== "Telegram" && s.label !== "Discord");
 
   return (
     <>
@@ -133,8 +134,8 @@ export default function CommunitySupport({
             <div className="relative">
               <ChatThread />
             </div>
-            <div className="relative mt-auto flex flex-col gap-5">
-              {/* Main channels: Telegram first, Discord second */}
+            <div className="relative mt-auto flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3">
+              {/* Main channels (Telegram first, Discord second), then the other channels as icons, in one row */}
               <div className="flex flex-col gap-3 sm:flex-row">
                 <Letter3DButton
                   href={C.ctas.primary.href}
@@ -155,8 +156,7 @@ export default function CommunitySupport({
                   iconClassName="size-[22px]"
                 />
               </div>
-              {/* Every channel, as quiet icon buttons with a subtle ring */}
-              <ul className="flex flex-wrap items-center gap-2">
+              <ul className="flex flex-wrap items-center gap-2 sm:ml-1">
                 {socials.map((s) => (
                   <li key={s.label}>
                     <a
