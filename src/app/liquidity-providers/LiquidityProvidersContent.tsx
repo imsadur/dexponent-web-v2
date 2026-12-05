@@ -37,7 +37,7 @@ export default function LiquidityProvidersContent({ strategies }: { strategies: 
 
       {/* Put your capital to work */}
       <Section>
-        <SplitCopy align="center" heading={capital.heading} subheading={capital.subheading} body={capital.body} />
+        <SplitCopy heading={capital.heading} subheading={capital.subheading} body={capital.body} />
       </Section>
 
       {/* Their strategy. Your opportunity.: centred, frosted cards over the node-network pattern */}

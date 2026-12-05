@@ -7,7 +7,7 @@ import { accentItalic } from "../../lib/accentFont";
 
 // Heading block (optional eyebrow, heading, optional green subheading) and paragraphs ending in
 // an optional tagline and CTA. The subheading and tagline are punch lines, set in the accent
-// italic. `align="center"`: everything stacked and centred.
+// italic.
 // Without `visual`: heading on the left, paragraphs on the right. With `visual`: heading and
 // paragraphs stacked on the left, the visual on the right. Stacks below lg.
 // Used by the LP page's copy sections.
@@ -19,7 +19,6 @@ export default function SplitCopy({
   body,
   tagline,
   visual,
-  align = "split",
   children,
   className = "",
 }: {
@@ -30,13 +29,11 @@ export default function SplitCopy({
   body: readonly string[];
   tagline?: string;
   visual?: React.ReactNode;
-  align?: "split" | "center"; // center: everything stacked and centred (ignored with `visual`)
   children?: React.ReactNode;
   className?: string;
 }) {
-  const center = align === "center" && !visual;
   const head = (
-    <div className={`flex flex-col gap-3 ${center ? "items-center text-center" : "items-start lg:max-w-[520px]"}`}>
+    <div className="flex flex-col items-start gap-3 lg:max-w-[520px]">
       {eyebrow && <SectionEyebrow mark={false}>{eyebrow}</SectionEyebrow>}
       <RevealHeading id={id} lines={[heading]} />
       {subheading && (
@@ -47,7 +44,7 @@ export default function SplitCopy({
     </div>
   );
   const copy = (
-    <div className={`flex flex-col gap-6 ${center ? "items-center text-center" : "items-start lg:max-w-[640px]"}`}>
+    <div className="flex flex-col items-start gap-6 lg:max-w-[640px]">
       {body.map((para, i) => (
         <motion.p key={i} {...fadeUp(0.2 + i * 0.08)} className="text-[16px] font-light leading-[25px] text-white/80 sm:text-[18px] sm:leading-[28px]">
           {para}
@@ -73,14 +70,6 @@ export default function SplitCopy({
           {copy}
         </div>
         <motion.div {...fadeUp(0.15)}>{visual}</motion.div>
-      </div>
-    );
-  }
-  if (center) {
-    return (
-      <div className={`mx-auto flex max-w-[800px] flex-col items-center gap-8 ${className}`}>
-        {head}
-        {copy}
       </div>
     );
   }

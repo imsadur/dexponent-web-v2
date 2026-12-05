@@ -7,10 +7,10 @@ import { CAPABILITIES, CAPABILITIES_BENTO } from "../../lib/content";
 import StackedCards from "../ui/StackedCards";
 import { FeatureScene } from "../effects/lazy";
 import type { FeatureSceneName } from "../effects/FeatureScene";
-import { EASE, fadeUp, RevealHeading, SectionEyebrow } from "../ui/SectionHeading";
+import { EASE, RevealHeading, SectionEyebrow } from "../ui/SectionHeading";
 import { GEIST_HEADING } from "../page/PagePrimitives";
 
-// Capabilities (Liquidity Providers page). Header (eyebrow, heading, aside), then three
+// Capabilities (Liquidity Providers page). Header (eyebrow, heading), then three
 // capabilities (Discover → Deposit → Portfolio; the manager "Launch" card is left out on this
 // LP page) as a sticky stack of cards: each next card slides up
 // over the previous one while scrolling (StackedCards). Cards are 70% of the container wide and
@@ -145,11 +145,11 @@ function StackCard({ scene, frame, eyebrow, title, caption }: { scene: FeatureSc
         </h3>
         <p className="max-w-[440px] text-[16px] font-light leading-[26px] text-white/80 sm:text-[18px] sm:leading-[28px]">{caption}</p>
       </div>
-      <div className="relative h-[255px] sm:h-[289px] md:h-[340px] xl:h-[374px]">
-        <Scene scene={scene} frame={frame} target={ref} className="mix-blend-screen" />
-        {/* Melts the scene's left edge into the copy panel. */}
-        <div aria-hidden className="pointer-events-none absolute inset-0 hidden bg-[linear-gradient(90deg,#01563e_0%,rgba(1,86,62,0)_22%)] md:block" />
-        <div aria-hidden className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,#01563e_0%,rgba(1,86,62,0)_18%)] md:hidden" />
+      {/* The scene is clipped to its panel and faded out with a mask (top edge on phones, left
+          edge beside the copy) instead of a colour overlay, so neither its hover zoom nor its
+          screened field can show a hard vertical edge against the card. */}
+      <div className="relative h-[255px] overflow-hidden mix-blend-screen [mask-image:linear-gradient(180deg,transparent,#000_18%)] sm:h-[289px] md:h-[340px] md:[mask-image:linear-gradient(90deg,transparent,#000_22%)] xl:h-[374px]">
+        <Scene scene={scene} frame={frame} target={ref} />
       </div>
     </div>
   );
@@ -167,15 +167,11 @@ export default function CapabilitiesBento() {
 
   return (
     <section aria-labelledby="capabilities-heading" className={`${GeistSans.className} relative bg-[#0d0f0f] section-y`}>
-      {/* Header */}
-      {/* Header, centred: eyebrow, heading, then the aside as a lead. */}
+      {/* Header, centred: eyebrow and heading. */}
       <div className="page-container relative mb-10 lg:mb-[64px]">
-        <div className="mx-auto flex max-w-[760px] flex-col items-center gap-[12px] text-center">
+        <div className="mx-auto flex max-w-[960px] flex-col items-center gap-[12px] text-center">
           <SectionEyebrow mark={false}>{CAPABILITIES.eyebrow}</SectionEyebrow>
           <RevealHeading id="capabilities-heading" lines={CAPABILITIES.headingLines} />
-          <motion.p {...fadeUp(0.4)} className="mt-3 max-w-[560px] text-[16px] font-light leading-[26px] text-white/80 sm:text-[18px] sm:leading-[28px]">
-            {CAPABILITIES.aside}
-          </motion.p>
         </div>
       </div>
 

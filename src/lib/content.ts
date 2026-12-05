@@ -749,8 +749,7 @@ export const INTRO_STATEMENT = {
 // (the screenshot's Figma box inside the 394×330 card) are the no-WebGL fallback only.
 export const CAPABILITIES = {
   eyebrow: "CAPABILITIES",
-  headingLines: ["Everything You Need,", "All in One Place"],
-  aside: "One dashboard to track every asset and one tap to deposit.",
+  headingLines: ["Everything to manage, trade, and grow", "all in one place."],
   features: [
     {
       title: "Track & Manage Your Portfolio",
@@ -994,7 +993,10 @@ export const PROTOCOL = {
     eyebrow: "Community & support",
     heading: "Join an active developer community.",
     body: "Collaborate, share ideas, and contribute to the evolution of the Dexponent ecosystem — where DTF managers and LPs build the future of on-chain asset management together.",
-    cta: { text: "Join our community", href: "https://discord.com/invite/yermEKz6rc" },
+    ctas: {
+      primary: { text: "Join Telegram", href: LINKS.COMMUNITY.telegram },
+      secondary: { text: "Join Discord", href: LINKS.COMMUNITY.discord },
+    },
   },
 };
 
@@ -1351,7 +1353,7 @@ export const CONTACT = {
     eyebrow: "Community",
     heading: "Join the conversation.",
     headingLines: ["Join the conversation."],
-    aside: "Talk to LPs, managers and the team on Discord and Telegram, or follow along on X, LinkedIn and Reddit for the latest posts and news.",
+    aside: "Talk to LPs, managers and the team on Telegram and Discord, or follow along on X, LinkedIn and Reddit for the latest posts and news.",
     lead: "Join us to stay updated with the latest posts and news.",
     channels: [
       { label: "Discord", body: "Dedicated support and community engagement.", action: "Join" },

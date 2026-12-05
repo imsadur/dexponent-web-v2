@@ -82,7 +82,7 @@ function Featured({ p }: { p: Pillar }) {
   const seen = useInView(ref, { once: true, margin: "-80px" });
   const reduce = useReducedMotion();
   return (
-    <motion.li ref={ref} {...reveal(0)} className="relative flex flex-1 flex-col gap-6 overflow-hidden rounded-[20px] bg-[#151918] p-6 sm:p-8 lg:p-10">
+    <motion.li ref={ref} {...reveal(0)} className="relative flex flex-1 flex-col gap-6 overflow-hidden rounded-[20px] bg-[#151918] p-6 sm:p-8">
       <div aria-hidden className="pointer-events-none absolute -right-24 -top-24 size-[320px] rounded-full bg-[#3dc486] opacity-[0.08] blur-[90px]" />
       <span className="relative flex size-12 items-center justify-center rounded-[12px] bg-[#3dc486]/10">
         <Icon name={p.icon} className="size-6 text-[#3dc486]" />

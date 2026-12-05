@@ -10,7 +10,8 @@ import { EASE, SectionHeader } from "../ui/SectionHeading";
 
 // "Community & support" bento, shared by the Protocol page (in place of the nudge banner) and
 // the Contact page (DESIGN.md §8b). Grid: a featured community card (title, sub text, a
-// fixed-height live chat thread, every social channel as an icon button and the Discord CTA),
+// fixed-height live chat thread, Join Telegram (main) and Join Discord CTAs, every channel as
+// an icon button),
 // one wide link card and two small link cards. Cards lift on hover; arrows nudge.
 // Defaults are the Protocol page's copy and cards; pages override the header and cards.
 
@@ -71,7 +72,7 @@ function ChatThread() {
             animate={{ opacity: 0.45 + i * 0.275, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -14 }}
             transition={{ duration: 0.5, ease: EASE }}
-            className="flex h-[64px] shrink-0 items-center gap-3 rounded-[12px] border border-white/[0.07] bg-[#0b1a13]/80 px-4"
+            className="flex h-[64px] shrink-0 items-center gap-3 rounded-[12px] bg-[#0b1a13]/80 px-4"
           >
             <span className="flex size-7 shrink-0 items-center justify-center rounded-full text-[10px] font-semibold text-[#04100b]" style={{ backgroundColor: r.c }}>
               {r.who.slice(0, 2)}
@@ -132,8 +133,29 @@ export default function CommunitySupport({
             <div className="relative">
               <ChatThread />
             </div>
-            <div className="relative mt-auto flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
-              {/* All channels */}
+            <div className="relative mt-auto flex flex-col gap-5">
+              {/* Main channels: Telegram first, Discord second */}
+              <div className="flex flex-col gap-3 sm:flex-row">
+                <Letter3DButton
+                  href={C.ctas.primary.href}
+                  text={C.ctas.primary.text}
+                  icon="/images/hero/arrow-up-right-ink.svg"
+                  className="bg-[#3dc486] !flex-none"
+                  textClassName="text-[#0d0f0f]"
+                  sizeClassName="h-[48px] px-[24px] w-auto"
+                  iconClassName="size-[22px]"
+                />
+                <Letter3DButton
+                  href={C.ctas.secondary.href}
+                  text={C.ctas.secondary.text}
+                  icon="/images/nudge/arrow-up-right-dark.svg"
+                  className="bg-white !flex-none"
+                  textClassName="text-[#0d0f0f] opacity-80"
+                  sizeClassName="h-[48px] px-[24px] w-auto"
+                  iconClassName="size-[22px]"
+                />
+              </div>
+              {/* Every channel, as quiet icon buttons with a subtle ring */}
               <ul className="flex flex-wrap items-center gap-2">
                 {socials.map((s) => (
                   <li key={s.label}>
@@ -143,22 +165,14 @@ export default function CommunitySupport({
                       rel="noopener noreferrer"
                       aria-label={s.label}
                       title={s.label}
-                      className="flex size-11 items-center justify-center rounded-full border border-white/12 bg-white/[0.04] transition-[transform,background-color,border-color] duration-300 hover:-translate-y-0.5 hover:border-[#3dc486]/60 hover:bg-[#3dc486]/15"
+                      className="flex size-11 items-center justify-center rounded-full border border-white/[0.12] bg-white/[0.04] transition-[transform,background-color,border-color] duration-300 hover:-translate-y-0.5 hover:border-[#3dc486]/60 hover:bg-[#3dc486]/15 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3dc486]"
                     >
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img src={s.icon} alt="" className="size-[18px] opacity-90" />
                     </a>
                   </li>
                 ))}
               </ul>
-              <Letter3DButton
-                href={C.cta.href}
-                text={C.cta.text}
-                icon="/images/hero/arrow-up-right-ink.svg"
-                className="bg-[#3dc486] !flex-none"
-                textClassName="text-[#0d0f0f]"
-                sizeClassName="h-[48px] px-[24px] w-auto"
-                iconClassName="size-[22px]"
-              />
             </div>
           </div>
         </motion.div>

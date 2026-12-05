@@ -41,10 +41,17 @@ export const SITE = {
   blog: "https://medium.com/@Dexponent",
 };
 
+// Community chat. Telegram is the main "join" (where crypto traders and LPs already are: one tap on
+// mobile, fast announcements); Discord is the second (structured support for managers and devs).
+export const COMMUNITY = {
+  telegram: "https://t.me/+5NZOk4DLnWE4ZjY1",
+  discord: "https://discord.com/invite/yermEKz6rc",
+};
+
 export const SOCIAL = [
   { label: "X", href: "https://x.com/0xDexponent", icon: "/images/social/x.svg" },
-  { label: "Discord", href: "https://discord.com/invite/yermEKz6rc", icon: "/images/social/discord.svg" },
-  { label: "Telegram", href: "https://t.me/+5NZOk4DLnWE4ZjY1", icon: "/images/social/telegram.svg" },
+  { label: "Discord", href: COMMUNITY.discord, icon: "/images/social/discord.svg" },
+  { label: "Telegram", href: COMMUNITY.telegram, icon: "/images/social/telegram.svg" },
   { label: "LinkedIn", href: "https://www.linkedin.com/company/dexponent/", icon: "/images/social/linkedin.svg" },
   { label: "Reddit", href: "https://www.reddit.com/r/Dexponent_Official/", icon: "/images/social/reddit.svg" },
 ];
