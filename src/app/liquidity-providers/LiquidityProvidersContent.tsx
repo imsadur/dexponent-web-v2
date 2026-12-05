@@ -3,18 +3,19 @@
 import React from "react";
 import { HOW_IT_WORKS, LP_PAGE } from "../../lib/content";
 import { ChainLightField } from "../../components/effects/lazy";
-import { PageHero, Section, SectionIntro } from "../../components/page/PagePrimitives";
+import { PageHero, Section } from "../../components/page/PagePrimitives";
 import { SectionHeader } from "../../components/ui/SectionHeading";
 import Letter3DButton from "../../components/ui/Letter3DButton";
 import MarketAdaptCard from "../../components/sections/MarketAdaptCard";
 import SplitCopy from "../../components/ui/SplitCopy";
-import PillarGrid from "../../components/ui/PillarGrid";
+import { Icon } from "../../components/ui/PillarGrid";
+import FrostedCardSection from "../../components/sections/FrostedCardSection";
 import { LpPathCard } from "../../components/sections/HowItWorksSection";
 import NudgeBanner from "../../components/sections/NudgeBanner";
 import CapabilitiesBento from "../../components/sections/CapabilitiesBento";
 
 // Liquidity Providers page: the LP side of the homepage pitch. Hero with one CTA (Explore
-// DTFs), "Put your capital to work" (SplitCopy), the three benefit tiles, the Capabilities
+// DTFs), "Put your capital to work" (centred SplitCopy), the three benefits as frosted cards, the Capabilities
 // stack (moved here from the homepage: discover, deposit, launch, portfolio), the live DTF list
 // (server-rendered, passed in as `strategies`), "What happens when
 // you subscribe?" (copy left, an animated market/rebalance card right), How it works (title left,
@@ -36,14 +37,17 @@ export default function LiquidityProvidersContent({ strategies }: { strategies: 
 
       {/* Put your capital to work */}
       <Section>
-        <SplitCopy heading={capital.heading} subheading={capital.subheading} body={capital.body} />
+        <SplitCopy align="center" heading={capital.heading} subheading={capital.subheading} body={capital.body} />
       </Section>
 
-      {/* Their strategy. Your opportunity. */}
-      <Section className="!pt-0">
-        <SectionIntro heading={opportunity.heading} className="mb-10 lg:mb-[56px]" />
-        <PillarGrid pillars={opportunity.pillars} />
-      </Section>
+      {/* Their strategy. Your opportunity.: centred, frosted cards over the node-network pattern */}
+      <FrostedCardSection
+        id="opportunity-heading"
+        heading={opportunity.heading}
+        pattern="/images/lp/node-network.webp"
+        columns={3}
+        cards={opportunity.pillars.map((p) => ({ mark: <Icon name={p.icon} className="size-14 text-[#7dffae]" />, title: p.title, body: p.body }))}
+      />
 
       {/* Capabilities: the four product features as sticky stacked cards (from the homepage) */}
       <CapabilitiesBento />
@@ -58,7 +62,7 @@ export default function LiquidityProvidersContent({ strategies }: { strategies: 
 
       {/* LP steps: title left, the LP pitch + Explore DTFs right, then the How it works LP card
           (scene and steps only) */}
-      <Section className="!pt-0">
+      <Section>
         <SectionHeader
           mark={false}
           eyebrow={steps.eyebrow}

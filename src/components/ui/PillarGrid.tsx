@@ -1,12 +1,9 @@
 "use client";
 
 import React from "react";
-import { motion } from "framer-motion";
-import { EASE, VIEWPORT } from "./SectionHeading";
 
-// Three-up benefit tiles (icon, title, one line): homepage "Trade / Grow / Earn" and the LP
-// page's "Less time trading / More opportunities / New ways to earn". Surface contrast only,
-// no borders. Icons are drawn on Phosphor's 256 grid (regular weight).
+// Line icons for benefit and persona tiles (homepage personas bento, LP page cards), drawn on
+// Phosphor's 256 grid (regular weight).
 
 export type PillarIcon = "trade" | "grow" | "earn" | "time" | "compass" | "chart" | "network" | "code" | "pie" | "bulb";
 export type Pillar = { icon: PillarIcon; title: string; body: string };
@@ -93,11 +90,11 @@ const ICONS: Record<PillarIcon, React.ReactNode> = {
   ),
 };
 
-export const Icon = ({ name }: { name: PillarIcon }) => (
+export const Icon = ({ name, className = "size-[32px] text-[#3dc486]" }: { name: PillarIcon; className?: string }) => (
   <svg
     viewBox="0 0 256 256"
     aria-hidden
-    className="size-[32px] text-[#3dc486]"
+    className={className}
     fill="none"
     stroke="currentColor"
     strokeWidth={16}
@@ -107,39 +104,3 @@ export const Icon = ({ name }: { name: PillarIcon }) => (
     {ICONS[name]}
   </svg>
 );
-
-// columns: 3 = three across from sm (benefit rows); 3-wide = two across on tablets, three on
-// desktop (longer cards, e.g. the six personas).
-export default function PillarGrid({
-  pillars,
-  className = "",
-  layout = "row",
-}: {
-  pillars: readonly Pillar[];
-  className?: string;
-  layout?: "row" | "grid";
-}) {
-  const cols = layout === "row" ? "sm:grid-cols-3" : "md:grid-cols-2 lg:grid-cols-3";
-  return (
-    <ul className={`grid grid-cols-1 gap-4 lg:gap-6 ${cols} ${className}`}>
-      {pillars.map((p, i) => (
-        <motion.li
-          key={p.title}
-          initial={{ opacity: 0, y: 28 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={VIEWPORT}
-          transition={{ duration: 0.8, ease: EASE, delay: 0.1 + (i % 3) * 0.1 }}
-          className="flex flex-col gap-5 rounded-[16px] bg-[#151918] p-6 transition-colors duration-500 hover:bg-[#1a201e] lg:gap-6 lg:p-8"
-        >
-          <Icon name={p.icon} />
-          <div className="flex flex-col gap-2">
-            <h3 className="text-[22px] font-medium leading-[30px] tracking-normal text-white [font-family:inherit] [font-variation-settings:normal] sm:text-[24px]">
-              {p.title}
-            </h3>
-            <p className="text-[16px] font-light leading-[26px] text-white/75 sm:text-[17px] sm:leading-[28px]">{p.body}</p>
-          </div>
-        </motion.li>
-      ))}
-    </ul>
-  );
-}

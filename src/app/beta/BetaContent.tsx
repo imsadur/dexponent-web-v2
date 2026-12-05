@@ -7,6 +7,7 @@ import { DotWaveField } from "../../components/effects/lazy";
 import { DtfTypeScene } from "../../components/effects/lazy";
 import { PageHero, Section } from "../../components/page/PagePrimitives";
 import { EASE, fadeUp, RevealHeading, SectionEyebrow } from "../../components/ui/SectionHeading";
+import PillLink from "../../components/ui/PillLink";
 import DtfTypesShowcase from "./DtfTypesShowcase";
 import ParticipateBanner from "./ParticipateBanner";
 import RoadmapSection from "./RoadmapSection";
@@ -70,7 +71,7 @@ export default function BetaContent() {
               {D.paragraphs.map((p, i) => (
                 <motion.li key={i} {...fadeUp(0.1 + i * 0.08)}>
                   <div className="flex flex-col gap-1">
-                    <h3 className="text-[18px] font-semibold leading-[26px] tracking-normal text-white [font-family:inherit] [font-variation-settings:normal]">
+                    <h3 className="text-[20px] font-semibold leading-[28px] sm:text-[22px] sm:leading-[30px] tracking-normal text-white [font-family:inherit] [font-variation-settings:normal]">
                       {D.titles[i]}
                     </h3>
                     <p className="text-[16px] font-light leading-[26px] text-white/75">{p}</p>
@@ -80,18 +81,7 @@ export default function BetaContent() {
             </ul>
             <motion.div {...fadeUp(0.4)} className="mt-10 flex flex-wrap gap-3">
               {D.links.map((l) => (
-                <a
-                  key={l.label}
-                  href={l.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group/link flex items-center gap-2 rounded-full border border-white/15 px-4 py-2 text-[15px] text-white transition-colors duration-300 hover:border-[#3dc486]/60 hover:bg-[#3dc486]/10"
-                >
-                  {l.label}
-                  <svg viewBox="0 0 16 16" className="size-[14px] transition-transform duration-300 group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5" fill="none" aria-hidden>
-                    <path d="M5 11l6-6M6 5h5v5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
-                </a>
+                <PillLink key={l.label} href={l.href} label={l.label} />
               ))}
             </motion.div>
           </div>

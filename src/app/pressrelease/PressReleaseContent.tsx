@@ -57,7 +57,7 @@ function PostCard({ post, index }: { post: PressPost; index: number }) {
 
       <div className="mt-6 flex flex-1 flex-col px-3 pb-3 sm:mt-7">
         <h3
-          className={`${GEIST_HEADING} line-clamp-2 min-h-[60px] text-[22px] font-medium leading-[30px] text-white sm:min-h-[64px] sm:text-[24px] sm:leading-[32px]`}
+          className={`${GEIST_HEADING} line-clamp-2 min-h-[60px] text-[22px] font-medium leading-[30px] text-white sm:min-h-[60px]`}
         >
           {post.title}
         </h3>

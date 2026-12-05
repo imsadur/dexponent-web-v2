@@ -1,13 +1,15 @@
 // Every outbound URL lives here so a link change is a one-line edit.
 
-// Beta apps on beta1.dexponent.com: the LP dashboard at /dashboard (DTF list, "Explore") and
-// the fund manager dashboard under /manager ("Launch DTF").
+// Beta app on beta1.dexponent.com/dtf: the DTF Manager dashboard at /dtf/dashboard (every
+// "Launch DTF" / "Start a Fund" / "Become a DTF Manager" CTA) and the strategy explorer at
+// /dtf/dashboard/strategies (every "Explore DTFs" / "Launch App" CTA).
+const BETA_DTF = "https://beta1.dexponent.com/dtf";
 export const APP = {
-  explore: "https://beta1.dexponent.com/dashboard",
-  launch: "https://beta1.dexponent.com/manager/dashboard",
-  strategies: "https://beta1.dexponent.com/dashboard",
-  // Target of every "Launch DTF" CTA: the beta FM dashboard.
-  dashboard: "https://beta1.dexponent.com/manager/dashboard",
+  explore: `${BETA_DTF}/dashboard/strategies`,
+  launch: `${BETA_DTF}/dashboard`,
+  strategies: `${BETA_DTF}/dashboard/strategies`,
+  // Target of every "Launch DTF" CTA: the DTF Manager dashboard.
+  dashboard: `${BETA_DTF}/dashboard`,
 };
 
 // Live DTF data for the homepage strategy list: the same public client API gateway and app

@@ -113,10 +113,8 @@ export const LP_PAGE = {
     eyebrow: "Markets Move. Strategies Adapt.",
     heading: "What happens when you subscribe?",
     body: [
-      "Crypto markets are constantly evolving. New opportunities emerge, prices fluctuate and market conditions shift.",
-      "When you subscribe to a DTF, your capital is actively managed by a DTF Manager according to the fund's strategy.",
-      "From identifying new trading opportunities to reassessing market exposure and adjusting positions, the manager makes ongoing decisions in response to changing market conditions.",
-      "Your capital participates in the performance of these decisions, whether they result in gains or losses.",
+      "Crypto markets are constantly evolving. New opportunities emerge, prices fluctuate and market conditions shift. When you subscribe to a DTF, your capital is actively managed by a DTF Manager according to the fund's strategy.",
+      "From identifying new trading opportunities to reassessing market exposure and adjusting positions, the manager makes ongoing decisions in response to changing market conditions. Your capital participates in the performance of these decisions, whether they result in gains or losses.",
     ],
     tagline: "You choose the strategy. The manager navigates the market.",
   },

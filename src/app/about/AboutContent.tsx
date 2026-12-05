@@ -121,7 +121,7 @@ function CompanySection() {
   return (
     <section
       ref={ref}
-      className={`${GeistSans.className} relative flex min-h-[560px] items-center overflow-hidden bg-[#0d0f0f] py-20 lg:min-h-[700px] lg:py-28`}
+      className={`${GeistSans.className} relative flex min-h-[560px] items-center overflow-hidden bg-[#0d0f0f] section-y lg:min-h-[700px]`}
     >
       <motion.div aria-hidden style={{ y }} className="absolute inset-x-0 -inset-y-[16%]">
         <Image src="/images/about/office-city.jpg" alt="" fill sizes="100vw" className="object-cover object-center" />
@@ -140,11 +140,11 @@ function CompanySection() {
           </motion.div>
           <div className="flex w-full flex-col items-center gap-1">
             <p className="text-[16px] uppercase leading-[24px] text-[#3dc486] sm:text-[20px]">{ABOUT.company.eyebrow}</p>
-            <h2 className={`${GEIST_HEADING} text-[36px] font-semibold leading-[48px] text-white sm:text-[48px] sm:leading-[74px]`}>
+            <h2 className={`${GEIST_HEADING} text-[36px] font-medium leading-[44px] text-white sm:text-[48px] sm:leading-[58px]`}>
               {ABOUT.company.name}
             </h2>
-            <p className="text-[18px] leading-[28px] text-white [text-wrap:balance] sm:text-[24px] sm:leading-[32px]">{incorporated}</p>
-            <p className="mt-6 text-[16px] leading-[28px] text-white [text-wrap:balance] sm:mt-8 sm:text-[20px] sm:leading-[32px]">
+            <p className="text-[18px] leading-[28px] text-white [text-wrap:balance] sm:text-[22px] sm:leading-[30px]">{incorporated}</p>
+            <p className="mt-6 text-[16px] leading-[28px] text-white [text-wrap:balance] sm:mt-8 sm:text-[18px] sm:leading-[28px]">
               <span className="font-semibold">{office.label}</span>
               <br />
               {office.lines.map((l, k) => (
@@ -183,7 +183,7 @@ function MissionSection() {
   const paras = split > 0 ? [ABOUT.mission.body.slice(0, split).trim(), ABOUT.mission.body.slice(split)] : [ABOUT.mission.body];
 
   return (
-    <section className={`${GeistSans.className} relative overflow-hidden bg-[#0d0f0f] py-20 lg:py-[120px]`}>
+    <section className={`${GeistSans.className} relative overflow-hidden bg-[#0d0f0f] section-y`}>
       <img
         src="/images/about/hex-circuit.svg"
         alt=""
@@ -228,13 +228,13 @@ function MissionSection() {
                 className="flex flex-col gap-2 rounded-[12px] py-6"
               >
                 <h3
-                  className={`${GEIST_HEADING} text-[24px] font-semibold leading-[32px] transition-colors duration-500 sm:text-[28px] ${
+                  className={`${GEIST_HEADING} text-[24px] font-semibold leading-[30px] transition-colors duration-500 sm:text-[28px] sm:leading-[34px] ${
                     active === i ? "text-[#3dc486]" : "text-white"
                   }`}
                 >
                   {p.title}
                 </h3>
-                <p className="py-[10px] text-[18px] font-light leading-[30px] text-white/80 sm:text-[20px] sm:leading-[32px]">{p.body}</p>
+                <p className="py-[10px] text-[16px] font-light leading-[26px] text-white/80 sm:text-[18px] sm:leading-[28px]">{p.body}</p>
                 {"link" in p && p.link && (
                   <a
                     href={p.link.href}

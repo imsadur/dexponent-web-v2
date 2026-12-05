@@ -1,28 +1,14 @@
 "use client";
 
 import React, { useRef } from "react";
-import { motion, useInView, useReducedMotion, type Transition } from "framer-motion";
+import { motion, useInView, useReducedMotion } from "framer-motion";
+import { BLUE, CYAN, Chip, G, MINT, PINK, PURPLE, loopT } from "../../components/sections/graphicKit";
 import { PROTOCOL } from "../../lib/content";
 import { EASE } from "../../components/ui/SectionHeading";
 
-// "What a DTF gives you": four big cards in a 2×2 grid. Each card opens with an edge-to-edge
-// stage (dark green, faint grid, soft glow) holding an animated SVG graphic for its idea, then a
-// bold title and the copy. Graphics start when the card enters and loop gently; reduced motion
+// "What a DTF gives you": four alternating feature rows (copy | stage, then stage | copy, ...).
+// Each stage (dark green, faint grid, soft glow) holds an animated SVG graphic for its idea. Graphics start when the card enters and loop gently; reduced motion
 // shows their resting frame.
-
-const G = "#3dc486", MINT = "#80ffc7", PURPLE = "#c3a6ff", CYAN = "#6fd6e6", BLUE = "#5b8cff", PINK = "#ff8fb1";
-const loopT = (duration: number, extra: Transition = {}): Transition => ({ duration, repeat: Infinity, ease: "easeInOut", ...extra });
-
-function Chip({ x, y, text, color, w = 70 }: { x: number; y: number; text: string; color: string; w?: number }) {
-  return (
-    <g transform={`translate(${x - w / 2} ${y - 11})`}>
-      <rect width={w} height="22" rx="11" fill="rgba(6,16,13,.9)" stroke={color} strokeOpacity="0.7" />
-      <text x={w / 2} y="15" textAnchor="middle" fontSize="11" fontWeight="600" fill="#e4f6ec">
-        {text}
-      </text>
-    </g>
-  );
-}
 
 // 1 · Composability: strategy layers that breathe apart and back together.
 function StackGraphic({ play }: { play: boolean }) {
@@ -33,6 +19,7 @@ function StackGraphic({ play }: { play: boolean }) {
   ];
   return (
     <svg viewBox="0 0 400 220" className="size-full">
+      <g transform="translate(-36 0)">
       {layers.map((l, i) => (
         <motion.g key={l.label} animate={play ? { y: [0, l.dy, 0] } : undefined} transition={loopT(3.6, { delay: 0.2 })}>
           <path d={`M95 ${l.y} L200 ${l.y - 32} L305 ${l.y} L200 ${l.y + 32} Z`} fill={`${l.c}22`} stroke={l.c} strokeWidth="1.5" />
@@ -48,6 +35,7 @@ function StackGraphic({ play }: { play: boolean }) {
           <Chip x={345} y={l.y} text={l.label} color={l.c} w={62} />
         </motion.g>
       ))}
+      </g>
     </svg>
   );
 }
@@ -109,7 +97,7 @@ function NetworkGraphic({ play }: { play: boolean }) {
         <circle cx="250" cy="130" r="3" fill={CYAN} />
       </motion.g>
       <circle cx="290" cy="130" r="26" fill={`${CYAN}22`} stroke={CYAN} strokeWidth="1.6" />
-      <text x="290" y="134" textAnchor="middle" fontSize="10.5" fontWeight="600" fill="#e4f6ec">Hyperliquid</text>
+      <text x="290" y="134" textAnchor="middle" fontSize="9" fontWeight="600" fill="#e4f6ec">Hyperliquid</text>
       <text x="290" y="190" textAnchor="middle" fontSize="11" fill="#8fb3a2">Perp settlement</text>
       {/* pulse */}
       <motion.circle r="5" fill={MINT} animate={play ? { cx: xs, cy: ys, opacity: [0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0] } : { opacity: 0 }} transition={loopT(2.4, { ease: "easeInOut", repeatDelay: 0.6 })} style={{ filter: `drop-shadow(0 0 6px ${MINT})` }} />
@@ -153,46 +141,63 @@ const GRAPHICS: Record<string, (p: { play: boolean }) => React.ReactElement> = {
   shield: ControlsGraphic,
 };
 
-function ValueCard({ item, index }: { item: (typeof PROTOCOL.valueProps)[number]; index: number }) {
+// One feature row: copy on one side, the animated stage on the other. Rows alternate (copy left
+// on odd rows, stage left on even rows); on phones the copy always comes first.
+function ValueRow({ item, index }: { item: (typeof PROTOCOL.valueProps)[number]; index: number }) {
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { margin: "-80px" });
   const reduce = useReducedMotion();
   const Graphic = GRAPHICS[item.icon] ?? StackGraphic;
+  const flip = index % 2 === 1;
   return (
-    <motion.article
-      ref={ref}
-      initial={{ opacity: 0, y: 32 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-60px" }}
-      transition={{ duration: 0.85, ease: EASE, delay: 0.08 * (index % 2) }}
-      className="group/value flex h-full flex-col overflow-hidden rounded-[16px] bg-[#161719] transition-colors duration-500 hover:bg-[#1a1c1e]"
-    >
-      <div className="relative h-[220px] overflow-hidden bg-[#041a11] sm:h-[260px]">
-        <div aria-hidden className="pointer-events-none absolute inset-0" style={{ background: "radial-gradient(ellipse 55% 65% at 50% 50%, rgba(61,196,134,0.18), transparent 72%)" }} />
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_70%_75%_at_50%_50%,#000_20%,transparent_80%)] [-webkit-mask-image:radial-gradient(ellipse_70%_75%_at_50%_50%,#000_20%,transparent_80%)]"
-          style={{ backgroundImage: "linear-gradient(rgba(61,196,134,0.10) 1px, transparent 1px), linear-gradient(90deg, rgba(61,196,134,0.10) 1px, transparent 1px)", backgroundSize: "24px 24px", backgroundPosition: "center" }}
-        />
-        <div aria-hidden className="relative mx-auto h-full max-w-[520px] px-4 transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/value:scale-[1.04]">
-          <Graphic play={inView && !reduce} />
-        </div>
-      </div>
-      <div className="flex flex-col gap-3 p-6 sm:p-8">
-        <h3 className="text-[28px] font-semibold leading-[34px] tracking-normal text-white [font-family:inherit] [font-variation-settings:normal] lg:text-[32px] lg:leading-[38px]">
+    <article ref={ref} className="grid grid-cols-1 items-center gap-8 lg:grid-cols-2 lg:gap-20">
+      <motion.div
+        initial={{ opacity: 0, y: 24 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, margin: "-60px" }}
+        transition={{ duration: 0.85, ease: EASE }}
+        className={`flex flex-col gap-4 ${flip ? "lg:order-2" : ""}`}
+      >
+        <p className="text-[14px] uppercase tracking-[0.24em] text-white/60">Feature {String(index + 1).padStart(2, "0")}</p>
+        <h3 className="text-[34px] font-medium leading-[40px] tracking-normal text-white [font-family:inherit] [font-variation-settings:normal] sm:text-[44px] sm:leading-[50px]">
           {item.title}
         </h3>
-        <p className="text-[16px] font-light leading-[26px] text-white/75 lg:text-[18px] lg:leading-[28px]">{item.body}</p>
-      </div>
-    </motion.article>
+        <p className="max-w-[480px] text-pretty text-[16px] font-light leading-[26px] text-white/75 sm:text-[18px] sm:leading-[28px]">{item.body}</p>
+      </motion.div>
+
+      <motion.div
+        initial={{ opacity: 0, y: 32, scale: 0.98 }}
+        whileInView={{ opacity: 1, y: 0, scale: 1 }}
+        viewport={{ once: true, margin: "-60px" }}
+        transition={{ duration: 0.95, ease: EASE, delay: 0.1 }}
+        className={`group/value relative aspect-[5/4] overflow-hidden rounded-[24px] bg-[linear-gradient(180deg,#0c2219_0%,#07140e_100%)] ${flip ? "lg:order-1" : ""}`}
+      >
+        <span aria-hidden className="pointer-events-none absolute left-6 top-5 z-10 text-[14px] tabular-nums text-white/40">
+          {String(index + 1).padStart(2, "0")}
+        </span>
+        {/* One soft, blurred glow behind the graphic (no hard radial edge), and a faint grid that
+            fades out evenly toward the corners */}
+        <div aria-hidden className="pointer-events-none absolute left-1/2 top-1/2 h-[60%] w-[70%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#3dc486] opacity-[0.13] blur-[80px]" />
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_85%_85%_at_50%_50%,#000_35%,transparent_100%)] [-webkit-mask-image:radial-gradient(ellipse_85%_85%_at_50%_50%,#000_35%,transparent_100%)]"
+          style={{ backgroundImage: "linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px)", backgroundSize: "32px 32px", backgroundPosition: "center" }}
+        />
+        <div aria-hidden className="relative flex size-full items-center justify-center px-6 transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/value:scale-[1.04]">
+          <div className="aspect-[400/220] w-full max-w-[560px]">
+            <Graphic play={inView && !reduce} />
+          </div>
+        </div>
+      </motion.div>
+    </article>
   );
 }
 
 export default function ValueCards() {
   return (
-    <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:gap-8">
+    <div className="mx-auto flex max-w-[1152px] flex-col gap-20 lg:gap-[120px]">
       {PROTOCOL.valueProps.map((item, i) => (
-        <ValueCard key={item.title} item={item} index={i} />
+        <ValueRow key={item.title} item={item} index={i} />
       ))}
     </div>
   );

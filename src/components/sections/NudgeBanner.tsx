@@ -19,9 +19,15 @@ const fadeUp = (delay: number) => ({
 type Banner = typeof NUDGE_BANNER & { eyebrow?: string };
 
 // Copy defaults to the homepage banner; a page can pass its own (e.g. the LP page).
-export default function NudgeBanner({ content = NUDGE_BANNER }: { content?: Banner }) {
+export default function NudgeBanner({
+  content = NUDGE_BANNER,
+  pad = "section-y",
+}: {
+  content?: Banner;
+  pad?: string; // vertical padding classes (default: the site-wide section rhythm)
+}) {
   return (
-    <section className={`${GeistSans.className} relative py-20 lg:py-[120px]`}>
+    <section className={`${GeistSans.className} relative ${pad}`}>
 
       <div className="page-container">
         <motion.div
@@ -46,7 +52,7 @@ export default function NudgeBanner({ content = NUDGE_BANNER }: { content?: Bann
               )}
               <motion.h2
                 {...fadeUp(0.25)}
-                className="text-[36px] font-medium leading-[44px] tracking-normal text-white [font-family:inherit] [font-variation-settings:normal] sm:text-[48px] sm:leading-[74px] lg:whitespace-nowrap"
+                className="text-[36px] font-medium leading-[44px] tracking-normal text-white [font-family:inherit] [font-variation-settings:normal] sm:text-[48px] sm:leading-[58px] lg:whitespace-nowrap"
               >
                 {content.heading}
               </motion.h2>

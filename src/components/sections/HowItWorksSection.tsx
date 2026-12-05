@@ -9,7 +9,7 @@ import Letter3DButton from "../ui/Letter3DButton";
 import { HowItWorksStage } from "../effects/lazy";
 import { STEP_DURATION, type StageKind } from "../effects/sceneConfig";
 import { SectionHeader } from "../ui/SectionHeading";
-import StepTimeline, { HorizontalStepTimeline } from "../ui/StepTimeline";
+import StepTimeline, { HorizontalStepTimeline, type TimelineTone } from "../ui/StepTimeline";
 import StackedCards from "../ui/StackedCards";
 
 // Two path cards (managers: 5 steps, LPs: 4 steps) as a sticky stack (StackedCards, same as
@@ -21,6 +21,29 @@ import StackedCards from "../ui/StackedCards";
 // WebGL the steps advance on a timer over a plain panel.
 
 type Path = typeof HOW_IT_WORKS.managers | typeof HOW_IT_WORKS.lps;
+
+// Card surfaces: dark = deep green (#01563E, white text, as the Ecosystem dark card) for both
+// homepage path cards; default = the neutral panel (LP page).
+const CARD_TONE: Record<TimelineTone, { card: string; eyebrow: string; heading: string; body: string; link: string; foot: string; button: { icon: string; className: string; textClassName: string } }> = {
+  default: {
+    card: "bg-[#161719] shadow-[0_-8px_30px_rgba(0,0,0,0.5)]",
+    eyebrow: "text-[#3dc486]",
+    heading: "text-white",
+    body: "text-white/75",
+    link: "text-[#3dc486] hover:text-[#5fd8a0] focus-visible:outline-[#3dc486]",
+    foot: "text-white/55",
+    button: { icon: "/images/hero/arrow-up-right-ink.svg", className: "bg-[#3dc486]", textClassName: "text-[#0d0f0f]" },
+  },
+  dark: {
+    card: "bg-[#01563e] shadow-[0_-8px_30px_rgba(0,0,0,0.5)]",
+    eyebrow: "text-[#7dffae]",
+    heading: "text-white",
+    body: "text-white/80",
+    link: "text-[#7dffae] hover:text-white focus-visible:outline-[#7dffae]",
+    foot: "text-white/60",
+    button: { icon: "/images/nudge/arrow-right-dark.svg", className: "bg-white", textClassName: "text-[#0d0f0f] opacity-80" },
+  },
+};
 
 const Visual = ({
   kind,
@@ -69,16 +92,17 @@ const Visual = ({
 const PathCard = ({
   path,
   kind,
-  primary,
   showDetails = true,
   bare = false,
+  tone = "default",
 }: {
   path: Path;
   kind: StageKind;
-  primary: boolean;
   showDetails?: boolean; // false on the page the details link points to
   bare?: boolean; // no title row (eyebrow, heading, body, CTA): the page header carries them
+  tone?: TimelineTone;
 }) => {
+  const t = CARD_TONE[tone];
   const details = showDetails && "details" in path ? path.details : null;
   const ref = useRef<HTMLElement>(null);
   const inView = useInView(ref, { once: true, margin: "-120px" });
@@ -96,23 +120,13 @@ const PathCard = ({
     return () => window.clearInterval(id);
   }, [noGL, inView, hold, reduceMotion, next]);
 
-  const button = primary ? (
+  const button = (
     <Letter3DButton
       href={path.cta.href}
       text={path.cta.text}
-      icon="/images/hero/arrow-up-right-ink.svg"
-      className="bg-[#3dc486]"
-      textClassName="text-[#0d0f0f]"
-      sizeClassName="h-[48px] px-[24px] sm:w-[212px]"
-      iconClassName="size-[24px]"
-    />
-  ) : (
-    <Letter3DButton
-      href={path.cta.href}
-      text={path.cta.text}
-      icon="/images/nudge/arrow-right-dark.svg"
-      className="bg-white"
-      textClassName="text-[#0d0f0f] opacity-80"
+      icon={t.button.icon}
+      className={t.button.className}
+      textClassName={t.button.textClassName}
       sizeClassName="h-[48px] px-[24px] sm:w-[212px]"
       iconClassName="size-[24px]"
     />
@@ -127,26 +141,27 @@ const PathCard = ({
       setActive(i);
     },
     onRelease: () => setHold(false),
+    tone,
   };
 
   return (
     <article
       ref={ref}
-      className={`group/path flex flex-col gap-6 overflow-hidden rounded-[16px] border border-white/[0.06] bg-[#161719] pb-6 shadow-[0_-8px_30px_rgba(0,0,0,0.5)] sm:pb-8 lg:gap-7 lg:px-8 ${bare ? "pt-5 sm:pt-8" : ""}`}
+      className={`group/path flex flex-col gap-6 overflow-hidden rounded-[16px] pb-6 sm:pb-8 ${t.card} lg:gap-7 lg:px-8 ${bare ? "pt-5 sm:pt-8" : ""}`}
     >
       {/* Title row: who this path is for, with its CTA on the right (below on phones). */}
       {!bare && (
-        <div className="flex flex-col gap-4 px-5 pt-6 sm:px-8 sm:pt-8 lg:flex-row lg:items-end lg:justify-between lg:px-0">
+        <div className="flex flex-col gap-4 px-5 pt-6 sm:px-8 sm:pt-8 lg:flex-row lg:items-start lg:justify-between lg:px-0">
           <div className="flex max-w-[720px] flex-col gap-2">
-            <span className="text-[14px] uppercase leading-[20px] tracking-[0.04em] text-[#3dc486]">{path.eyebrow}</span>
-            <h3 className="text-[24px] font-semibold leading-[30px] tracking-normal text-white [font-family:inherit] [font-variation-settings:normal] lg:text-[28px] lg:leading-[34px]">
+            <span className={`text-[14px] font-medium uppercase leading-[20px] tracking-[0.04em] ${t.eyebrow}`}>{path.eyebrow}</span>
+            <h3 className={`text-[24px] font-semibold leading-[30px] tracking-normal ${t.heading} [font-family:inherit] [font-variation-settings:normal] lg:text-[28px] lg:leading-[34px]`}>
               {path.heading}
             </h3>
-            <p className="text-pretty text-[15px] font-light leading-[24px] text-white/75 sm:text-[17px] sm:leading-[27px]">{path.body}</p>
+            <p className={`text-pretty text-[15px] font-light leading-[24px] ${t.body} sm:text-[16px] sm:leading-[26px]`}>{path.body}</p>
             {details && (
               <Link
                 href={details.href}
-                className="group/details mt-1 inline-flex w-fit items-center gap-1.5 rounded-sm text-[15px] font-medium leading-[24px] text-[#3dc486] transition-colors hover:text-[#5fd8a0] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#3dc486] sm:text-[16px]"
+                className={`group/details mt-1 inline-flex w-fit items-center gap-1.5 rounded-sm text-[15px] font-medium leading-[24px] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 sm:text-[16px] ${t.link}`}
               >
                 {details.text}
                 <svg
@@ -165,9 +180,9 @@ const PathCard = ({
               </Link>
             )}
           </div>
-          <div className="flex shrink-0 flex-col gap-3 sm:flex-row sm:items-center sm:gap-6 lg:flex-row-reverse">
+          <div className="flex shrink-0 flex-col gap-3 sm:items-start lg:items-end">
             <div className="flex">{button}</div>
-            <p className="text-[13px] uppercase leading-[18px] tracking-[0.06em] text-white/55">{path.footnote.join(" · ")}</p>
+            <p className={`text-[13px] uppercase leading-[18px] tracking-[0.06em] ${t.foot}`}>{path.footnote.join(" · ")}</p>
           </div>
         </div>
       )}
@@ -190,8 +205,8 @@ const PathCard = ({
 export function HowItWorksCards() {
   return (
     <StackedCards>
-      <PathCard path={HOW_IT_WORKS.managers} kind="managers" primary />
-      <PathCard path={HOW_IT_WORKS.lps} kind="lps" primary={false} />
+      <PathCard path={HOW_IT_WORKS.managers} kind="managers" tone="dark" />
+      <PathCard path={HOW_IT_WORKS.lps} kind="lps" tone="dark" />
     </StackedCards>
   );
 }
@@ -199,12 +214,12 @@ export function HowItWorksCards() {
 // The LP path card alone (Liquidity Providers page): just the scene and steps; the page's
 // section header carries the copy and the CTA.
 export function LpPathCard() {
-  return <PathCard path={HOW_IT_WORKS.lps} kind="lps" primary showDetails={false} bare />;
+  return <PathCard path={HOW_IT_WORKS.lps} kind="lps" showDetails={false} bare />;
 }
 
 export default function HowItWorksSection() {
   return (
-    <section id="how-it-works" aria-labelledby="how-it-works-heading" className={`${GeistSans.className} relative bg-[#0d0f0f] py-20 lg:py-[120px]`}>
+    <section id="how-it-works" aria-labelledby="how-it-works-heading" className={`${GeistSans.className} relative bg-[#0d0f0f] section-y`}>
       <div className="page-container">
         <SectionHeader mark={false} id="how-it-works-heading" eyebrow={HOW_IT_WORKS.eyebrow} headingLines={HOW_IT_WORKS.headingLines} />
 

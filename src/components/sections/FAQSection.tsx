@@ -21,7 +21,7 @@ const RevealHeading = ({ lines }: { lines: string[] }) => (
     viewport={VIEWPORT}
     variants={{ visible: { transition: { staggerChildren: 0.12, delayChildren: 0.1 } } }}
     // Opt out of the global h1-h4 display font so the heading stays in Geist like the rest of the section.
-    className="text-[40px] font-medium leading-[50px] tracking-normal text-white [font-family:inherit] [font-variation-settings:normal] sm:text-[48px] sm:leading-[60px]"
+    className="text-[40px] font-medium leading-[50px] tracking-normal text-white [font-family:inherit] [font-variation-settings:normal] sm:text-[48px] sm:leading-[58px]"
   >
     {lines.map((line, li) => (
       <span key={li} className="block overflow-hidden pb-[0.08em]">
@@ -131,6 +131,9 @@ export default function FAQSection({
   items = FAQ,
   schema = true,
   mark = false,
+  // The Q&A list keeps 16px above and 64px below of its own (room for its scroll fade), so the
+  // section pads 64 / 16 on desktop to land on the 80px rhythm; the height fits five questions.
+  pad = "section-y lg:h-[min(596px,100svh)] lg:min-h-[560px] lg:pb-4 lg:pt-16",
 }: {
   eyebrow?: string;
   headingLines?: string[];
@@ -138,12 +141,13 @@ export default function FAQSection({
   items?: QA[];
   schema?: boolean;
   mark?: boolean;
+  pad?: string; // vertical padding/height classes (default: the site-wide section rhythm)
 } = {}) {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
   return (
     <section
-      className={`${GeistSans.className} relative overflow-hidden bg-[#202222] py-16 lg:h-[min(760px,100svh)] lg:min-h-[600px] lg:py-[88px]`}
+      className={`${GeistSans.className} relative overflow-hidden bg-[#202222] ${pad}`}
     >
       {/* Background: mirrored coin-stack render, flush bottom-left, fading out toward the top right. */}
       <div aria-hidden className="pointer-events-none absolute inset-0 select-none">

@@ -30,10 +30,11 @@ const rise = (i: number) => ({
 });
 
 // Scene filling its parent; without WebGL a green radial stands in.
-function Scene({ scene, frame, target }: { scene: FeatureSceneName; frame: Frame; target: React.RefObject<HTMLElement | null> }) {
+// `className` lets a coloured card blend the scene in (e.g. mix-blend-screen drops its dark field).
+function Scene({ scene, frame, target, className = "" }: { scene: FeatureSceneName; frame: Frame; target: React.RefObject<HTMLElement | null>; className?: string }) {
   const [noGL, setNoGL] = useState(false);
   return (
-    <div className="absolute inset-0 transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/tile:scale-[1.03]">
+    <div className={`absolute inset-0 transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/tile:scale-[1.03] ${className}`}>
       {noGL ? (
         <div className="absolute inset-0" style={{ background: "radial-gradient(70% 60% at 50% 50%, rgba(61,196,134,0.32), #04100b 75%)" }} />
       ) : (
@@ -127,26 +128,28 @@ export function TextTile({ eyebrow, title, caption, cta, i }: { eyebrow: string;
 
 export const btn = { sizeClassName: "h-[48px] px-[24px]", iconClassName: "size-[24px]" };
 
-// Stack card: copy on the left, the scene on the right (stacked on phones).
+// Stack card: copy on the left, the scene on the right (stacked on phones). Deep green card, the
+// same surface as the homepage Ecosystem "Earn Through Strategies" card; the scene is screened
+// onto it so its dark field drops out and only the glowing graphic remains.
 function StackCard({ scene, frame, eyebrow, title, caption }: { scene: FeatureSceneName; frame: Frame; eyebrow: string; title: string; caption: string }) {
   const ref = useRef<HTMLDivElement>(null);
   return (
     <div
       ref={ref}
-      className={`${TILE} grid grid-cols-1 bg-[#04100b] shadow-[0_-12px_40px_rgba(0,0,0,0.45)] md:grid-cols-[1fr_1.15fr]`}
+      className={`${TILE} isolate grid grid-cols-1 bg-[#01563e] shadow-[0_-12px_40px_rgba(0,0,0,0.45)] md:grid-cols-[1fr_1.15fr]`}
     >
       <div className="relative z-[1] flex flex-col justify-center gap-4 p-6 sm:p-8 lg:gap-5 lg:p-10">
-        <p className="text-[15px] uppercase tracking-[0.06em] text-[#3dc486] sm:text-[16px]">{eyebrow}</p>
+        <p className="text-[15px] uppercase tracking-[0.06em] text-[#7dffae] sm:text-[16px]">{eyebrow}</p>
         <h3 className={`${GEIST_HEADING} max-w-[460px] text-[32px] font-medium leading-[38px] text-white sm:text-[38px] sm:leading-[44px] xl:text-[44px] xl:leading-[50px]`}>
           {title}
         </h3>
-        <p className="max-w-[440px] text-[17px] font-light leading-[28px] text-white/80 sm:text-[19px] sm:leading-[30px]">{caption}</p>
+        <p className="max-w-[440px] text-[16px] font-light leading-[26px] text-white/80 sm:text-[18px] sm:leading-[28px]">{caption}</p>
       </div>
       <div className="relative h-[255px] sm:h-[289px] md:h-[340px] xl:h-[374px]">
-        <Scene scene={scene} frame={frame} target={ref} />
+        <Scene scene={scene} frame={frame} target={ref} className="mix-blend-screen" />
         {/* Melts the scene's left edge into the copy panel. */}
-        <div aria-hidden className="pointer-events-none absolute inset-0 hidden bg-[linear-gradient(90deg,#04100b_0%,rgba(4,16,11,0)_22%)] md:block" />
-        <div aria-hidden className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,#04100b_0%,rgba(4,16,11,0)_18%)] md:hidden" />
+        <div aria-hidden className="pointer-events-none absolute inset-0 hidden bg-[linear-gradient(90deg,#01563e_0%,rgba(1,86,62,0)_22%)] md:block" />
+        <div aria-hidden className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,#01563e_0%,rgba(1,86,62,0)_18%)] md:hidden" />
       </div>
     </div>
   );
@@ -163,12 +166,12 @@ export default function CapabilitiesBento() {
   ];
 
   return (
-    <section aria-labelledby="capabilities-heading" className={`${GeistSans.className} relative bg-[#0d0f0f] py-20 lg:py-[120px]`}>
+    <section aria-labelledby="capabilities-heading" className={`${GeistSans.className} relative bg-[#0d0f0f] section-y`}>
       {/* Header */}
       {/* Header, centred: eyebrow, heading, then the aside as a lead. */}
       <div className="page-container relative mb-10 lg:mb-[64px]">
         <div className="mx-auto flex max-w-[760px] flex-col items-center gap-[12px] text-center">
-          <SectionEyebrow>{CAPABILITIES.eyebrow}</SectionEyebrow>
+          <SectionEyebrow mark={false}>{CAPABILITIES.eyebrow}</SectionEyebrow>
           <RevealHeading id="capabilities-heading" lines={CAPABILITIES.headingLines} />
           <motion.p {...fadeUp(0.4)} className="mt-3 max-w-[560px] text-[16px] font-light leading-[26px] text-white/80 sm:text-[18px] sm:leading-[28px]">
             {CAPABILITIES.aside}

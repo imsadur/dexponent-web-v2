@@ -231,7 +231,7 @@ function RoadmapCard({
               {item.status}
             </span>
           )}
-          <h3 className="text-[20px] font-semibold leading-[26px] tracking-normal text-[#0d0f0f] [font-family:inherit] [font-variation-settings:normal] sm:text-[22px] sm:leading-[28px]">
+          <h3 className="text-[20px] font-semibold leading-[26px] tracking-normal text-[#0d0f0f] [font-family:inherit] [font-variation-settings:normal] sm:text-[22px] sm:leading-[30px]">
             {item.label}
           </h3>
           <p className="text-[14px] leading-[21px] text-[#0d0f0f]/75 sm:text-[15px] sm:leading-[22px]">{item.body}</p>
@@ -402,7 +402,7 @@ function RoadmapCylinder({ items }: { items: readonly Item[] }) {
 export default function RoadmapSection() {
   const R = BETA_PAGE.roadmap;
   return (
-    <section className={`${GeistSans.className} relative overflow-hidden bg-[#071e14] py-20 lg:py-[120px]`}>
+    <section className={`${GeistSans.className} relative overflow-hidden bg-[#071e14] section-y`}>
       <div className="page-container">
         <SectionHeader mark={false} eyebrow={R.eyebrow} headingLines={[R.heading]} aside={R.body} />
       </div>

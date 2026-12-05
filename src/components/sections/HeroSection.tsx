@@ -77,7 +77,7 @@ export default function HeroSection() {
 
       <motion.div
         style={{ y: contentY, opacity: contentOpacity }}
-        className="page-container pointer-events-none relative z-10 flex h-full flex-col justify-end pb-[100px] lg:pb-[140px]"
+        className="page-container pointer-events-none relative z-10 flex h-full flex-col justify-start pb-[100px] pt-[112px] sm:justify-end sm:pt-0 lg:pb-[140px]"
       >
         <div className="pointer-events-auto flex flex-col gap-10 lg:flex-row lg:items-end lg:justify-between">
           {/* Title */}
@@ -94,7 +94,7 @@ export default function HeroSection() {
                 initial="hidden"
                 animate={state}
                 variants={{ visible: { transition: { staggerChildren: 0.12, delayChildren: 0.15 } } }}
-                className="text-[44px] font-medium leading-[48px] tracking-normal text-white [font-family:inherit] [font-variation-settings:normal] sm:text-[60px] sm:leading-[66px] lg:text-[80px] lg:leading-[87px]"
+                className="text-[38px] font-medium leading-[42px] min-[375px]:text-[44px] min-[375px]:leading-[48px] tracking-normal text-white [font-family:inherit] [font-variation-settings:normal] sm:text-[60px] sm:leading-[66px] lg:text-[80px] lg:leading-[87px]"
               >
                 {HERO.titleLines.map((line) => (
                   <span key={line} className="block overflow-hidden pb-[0.06em]">

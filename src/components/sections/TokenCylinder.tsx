@@ -142,7 +142,7 @@ export default function TokenCylinder() {
   return (
     <section
       aria-label={TOKEN_CYLINDER.label}
-      className={`${GeistSans.className} relative w-full overflow-hidden bg-slate-950 py-20 lg:py-[120px]`}
+      className={`${GeistSans.className} relative w-full overflow-hidden bg-slate-950 section-y`}
     >
       <motion.p
         initial={{ opacity: 0, y: 12 }}

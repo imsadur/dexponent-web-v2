@@ -80,7 +80,7 @@ function Panel({ index, dir, desktop }: PanelArgs) {
           <motion.h3
             variants={line}
             id={`dtf-type-${type.id}`}
-            className="text-[28px] font-semibold leading-[32px] tracking-normal text-white [font-family:inherit] [font-variation-settings:normal] lg:text-[32px]"
+            className="text-[24px] font-semibold leading-[30px] tracking-normal text-white [font-family:inherit] [font-variation-settings:normal] lg:text-[28px] lg:leading-[34px]"
           >
             {type.name}
           </motion.h3>

@@ -116,7 +116,7 @@ export default function LegalDocument({ doc, eyebrow = "Legal", current }: { doc
         </nav>
       </PageHero>
 
-      <section className={`${GeistSans.className} relative bg-[#0d0f0f] py-20 lg:py-[120px]`}>
+      <section className={`${GeistSans.className} relative bg-[#0d0f0f] section-y`}>
         <div className="page-container grid grid-cols-1 gap-12 lg:grid-cols-[280px_1fr] lg:gap-16">
           {toc.length > 1 && (
             <aside className="hidden lg:block">

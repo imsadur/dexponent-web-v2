@@ -124,7 +124,7 @@ export default function CommunitySupport({
             <div aria-hidden className="pointer-events-none absolute inset-0" style={{ background: "radial-gradient(70% 60% at 85% 0%, rgba(61,196,134,0.28), transparent 70%)" }} />
             <div className="relative flex flex-col gap-3">
               <span className="text-[14px] uppercase tracking-[0.06em] text-[#3dc486]">Community</span>
-              <h3 className="text-[28px] font-semibold leading-[34px] tracking-normal text-white [font-family:inherit] [font-variation-settings:normal] lg:text-[32px] lg:leading-[38px]">
+              <h3 className="text-[28px] font-semibold leading-[34px] tracking-normal text-white [font-family:inherit] [font-variation-settings:normal]">
                 Talk to LPs, managers and the team.
               </h3>
               <p className="text-[16px] font-light leading-[26px] text-white/75">{CONTACT.community.lead} Pick your channel.</p>

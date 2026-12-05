@@ -36,7 +36,7 @@ export function Section({
   id?: string;
 }) {
   return (
-    <section id={id} className={`${GeistSans.className} relative bg-[#0d0f0f] py-20 lg:py-[120px] ${className}`}>
+    <section id={id} className={`${GeistSans.className} relative bg-[#0d0f0f] section-y ${className}`}>
       <div className="page-container">{children}</div>
     </section>
   );
@@ -189,7 +189,7 @@ export function PageHero({
   });
 
   return (
-    <section className={`${GeistSans.className} relative overflow-hidden bg-[#05070b] pb-20 pt-[150px] lg:pb-[120px] lg:pt-[200px]`}>
+    <section className={`${GeistSans.className} relative overflow-hidden bg-[#05070b] section-b pt-[150px] lg:pt-[200px]`}>
       {backdrop ? (
         <>
           {backdrop}

@@ -180,13 +180,13 @@ function Panel({ index, dir, desktop }: PanelArgs) {
           <motion.h3
             variants={line}
             id={`role-${index}`}
-            className="text-[26px] font-semibold leading-[32px] tracking-normal text-white [font-family:inherit] [font-variation-settings:normal] lg:text-[30px] lg:leading-[36px]"
+            className="text-[24px] font-semibold leading-[30px] tracking-normal text-white [font-family:inherit] [font-variation-settings:normal] lg:text-[28px] lg:leading-[34px]"
           >
             {role.title}
           </motion.h3>
         </div>
         {role.paragraphs.map((p) => (
-          <motion.p key={p} variants={line} className="text-[16px] leading-[26px] text-white/80 lg:text-[17px] lg:leading-[27px]">
+          <motion.p key={p} variants={line} className="text-[16px] leading-[26px] text-white/80">
             {p}
           </motion.p>
         ))}

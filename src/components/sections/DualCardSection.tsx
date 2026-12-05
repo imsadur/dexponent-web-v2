@@ -104,7 +104,7 @@ function Card({ card, i, size }: { card: DualCard; i: number; size: keyof typeof
 
       <div className="relative flex flex-col gap-3">
         <p className={`text-[14px] uppercase tracking-[0.04em] ${t.eyebrow}`}>{card.tag}</p>
-        <h3 className={`${GEIST_HEADING} text-balance text-[30px] font-medium leading-[36px] sm:text-[40px] sm:leading-[46px] ${t.title}`}>{card.title}</h3>
+        <h3 className={`${GEIST_HEADING} text-balance text-[30px] font-medium leading-[36px] sm:text-[44px] sm:leading-[50px] ${t.title}`}>{card.title}</h3>
       </div>
 
       {card.visual ? (
@@ -144,6 +144,7 @@ export default function DualCardSection({
   footnote,
   fadeFrom = "#0d0f0f",
   fadeTo = "#0d0f0f",
+  pad = "section-y",
 }: {
   id: string; // heading id
   eyebrow: string;
@@ -154,9 +155,10 @@ export default function DualCardSection({
   footnote?: string;
   fadeFrom?: string; // colour of the section above
   fadeTo?: string; // colour of the section below
+  pad?: string; // vertical padding classes (default: the site-wide section rhythm)
 }) {
   return (
-    <section className={`${GeistSans.className} relative overflow-hidden bg-[#04140d] py-20 lg:py-[120px]`} aria-labelledby={id}>
+    <section className={`${GeistSans.className} relative overflow-hidden bg-[#04140d] ${pad}`} aria-labelledby={id}>
       <div aria-hidden className="pointer-events-none absolute inset-0">
         <DotWaveField />
       </div>

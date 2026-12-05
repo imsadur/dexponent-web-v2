@@ -15,7 +15,7 @@ export const AnimatedAnswer = ({ text }: { text: string }) => (
     animate="visible"
     exit="hidden"
     variants={{ visible: { transition: { staggerChildren: 0.012, delayChildren: 0.08 } } }}
-    className="text-[16px] font-light leading-[24px] text-white/80 sm:text-[18px] sm:leading-[26px]"
+    className="text-[16px] font-light leading-[24px] text-white/80 sm:text-[18px] sm:leading-[28px]"
   >
     {text.split(" ").map((word, i) => (
       <motion.span
