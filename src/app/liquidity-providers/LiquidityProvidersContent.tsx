@@ -1,11 +1,10 @@
 "use client";
 
 import React from "react";
-import { HOW_IT_WORKS, LP_PAGE } from "../../lib/content";
+import { LP_PAGE } from "../../lib/content";
 import { ChainLightField } from "../../components/effects/lazy";
 import { PageHero, Section } from "../../components/page/PagePrimitives";
 import { SectionHeader } from "../../components/ui/SectionHeading";
-import Letter3DButton from "../../components/ui/Letter3DButton";
 import MarketAdaptCard from "../../components/sections/MarketAdaptCard";
 import SplitCopy from "../../components/ui/SplitCopy";
 import { Icon } from "../../components/ui/PillarGrid";
@@ -23,7 +22,6 @@ import CapabilitiesBento from "../../components/sections/CapabilitiesBento";
 
 export default function LiquidityProvidersContent({ strategies }: { strategies: React.ReactNode }) {
   const { hero, capital, subscribe, opportunity, steps, banner } = LP_PAGE;
-  const lpPath = HOW_IT_WORKS.lps;
 
   return (
     <>
@@ -60,26 +58,9 @@ export default function LiquidityProvidersContent({ strategies }: { strategies: 
         <SplitCopy eyebrow={subscribe.eyebrow} heading={subscribe.heading} body={subscribe.body} tagline={subscribe.tagline} visual={<MarketAdaptCard />} />
       </Section>
 
-      {/* LP steps: title left, the LP pitch + Explore DTFs right, then the How it works LP card
-          (scene and steps only) */}
+      {/* LP steps: section title, then the How it works LP card, same as on the homepage */}
       <Section>
-        <SectionHeader
-          mark={false}
-          eyebrow={steps.eyebrow}
-          headingLines={[steps.heading]}
-          aside={lpPath.body}
-          cta={
-            <Letter3DButton
-              href={lpPath.cta.href}
-              text={lpPath.cta.text}
-              icon="/images/hero/arrow-up-right-ink.svg"
-              className="bg-[#3dc486]"
-              textClassName="text-[#0d0f0f]"
-              sizeClassName="h-[48px] px-[24px] sm:w-[212px]"
-              iconClassName="size-[24px]"
-            />
-          }
-        />
+        <SectionHeader mark={false} eyebrow={steps.eyebrow} headingLines={[steps.heading]} />
         <LpPathCard />
       </Section>
 

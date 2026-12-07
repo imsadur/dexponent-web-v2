@@ -93,13 +93,11 @@ const PathCard = ({
   path,
   kind,
   showDetails = true,
-  bare = false,
   tone = "default",
 }: {
   path: Path;
   kind: StageKind;
   showDetails?: boolean; // false on the page the details link points to
-  bare?: boolean; // no title row (eyebrow, heading, body, CTA): the page header carries them
   tone?: TimelineTone;
 }) => {
   const t = CARD_TONE[tone];
@@ -147,45 +145,43 @@ const PathCard = ({
   return (
     <article
       ref={ref}
-      className={`group/path flex flex-col gap-6 overflow-hidden rounded-[16px] pb-6 sm:pb-8 ${t.card} lg:gap-7 lg:px-8 ${bare ? "pt-5 sm:pt-8" : ""}`}
+      className={`group/path flex flex-col gap-6 overflow-hidden rounded-[16px] pb-6 sm:pb-8 ${t.card} lg:gap-7 lg:px-8`}
     >
       {/* Title row: who this path is for, with its CTA on the right (below on phones). */}
-      {!bare && (
-        <div className="flex flex-col gap-4 px-5 pt-6 sm:px-8 sm:pt-8 lg:flex-row lg:items-start lg:justify-between lg:px-0">
-          <div className="flex max-w-[720px] flex-col gap-2">
-            <span className={`text-[14px] font-medium uppercase leading-[20px] tracking-[0.04em] ${t.eyebrow}`}>{path.eyebrow}</span>
-            <h3 className={`text-[24px] font-semibold leading-[30px] tracking-normal ${t.heading} [font-family:inherit] [font-variation-settings:normal] lg:text-[28px] lg:leading-[34px]`}>
-              {path.heading}
-            </h3>
-            <p className={`text-pretty text-[15px] font-light leading-[24px] ${t.body} sm:text-[16px] sm:leading-[26px]`}>{path.body}</p>
-            {details && (
-              <Link
-                href={details.href}
-                className={`group/details mt-1 inline-flex w-fit items-center gap-1.5 rounded-sm text-[15px] font-medium leading-[24px] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 sm:text-[16px] ${t.link}`}
+      <div className="flex flex-col gap-4 px-5 pt-6 sm:px-8 sm:pt-8 lg:flex-row lg:items-start lg:justify-between lg:px-0">
+        <div className="flex max-w-[720px] flex-col gap-2">
+          <span className={`text-[14px] font-medium uppercase leading-[20px] tracking-[0.04em] ${t.eyebrow}`}>{path.eyebrow}</span>
+          <h3 className={`text-[24px] font-semibold leading-[30px] tracking-normal ${t.heading} [font-family:inherit] [font-variation-settings:normal] lg:text-[28px] lg:leading-[34px]`}>
+            {path.heading}
+          </h3>
+          <p className={`text-pretty text-[15px] font-light leading-[24px] ${t.body} sm:text-[16px] sm:leading-[26px]`}>{path.body}</p>
+          {details && (
+            <Link
+              href={details.href}
+              className={`group/details mt-1 inline-flex w-fit items-center gap-1.5 rounded-sm text-[15px] font-medium leading-[24px] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 sm:text-[16px] ${t.link}`}
+            >
+              {details.text}
+              <svg
+                viewBox="0 0 256 256"
+                aria-hidden
+                className="size-4 transition-transform duration-300 group-hover/details:translate-x-0.5"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth={20}
+                strokeLinecap="round"
+                strokeLinejoin="round"
               >
-                {details.text}
-                <svg
-                  viewBox="0 0 256 256"
-                  aria-hidden
-                  className="size-4 transition-transform duration-300 group-hover/details:translate-x-0.5"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth={20}
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                >
-                  <line x1="40" y1="128" x2="216" y2="128" />
-                  <polyline points="144 56 216 128 144 200" />
-                </svg>
-              </Link>
-            )}
-          </div>
-          <div className="flex shrink-0 flex-col gap-3 sm:items-start lg:items-end">
-            <div className="flex">{button}</div>
-            <p className={`text-[13px] uppercase leading-[18px] tracking-[0.06em] ${t.foot}`}>{path.footnote.join(" · ")}</p>
-          </div>
+                <line x1="40" y1="128" x2="216" y2="128" />
+                <polyline points="144 56 216 128 144 200" />
+              </svg>
+            </Link>
+          )}
         </div>
-      )}
+        <div className="flex shrink-0 flex-col gap-3 sm:items-start lg:items-end">
+          <div className="flex">{button}</div>
+          <p className={`text-[13px] uppercase leading-[18px] tracking-[0.06em] ${t.foot}`}>{path.footnote.join(" · ")}</p>
+        </div>
+      </div>
 
       {/* Scene left, steps right (desktop); scene then a sideways row of steps (phones). */}
       <div className="flex flex-col gap-6 lg:grid lg:grid-cols-[1.25fr_1fr] lg:items-stretch lg:gap-10">
@@ -211,10 +207,10 @@ export function HowItWorksCards() {
   );
 }
 
-// The LP path card alone (Liquidity Providers page): just the scene and steps; the page's
-// section header carries the copy and the CTA.
+// The LP path card alone (Liquidity Providers page): identical to the homepage LP card (dark
+// tone, title row with copy, CTA and footnote), minus the details link that points to that page.
 export function LpPathCard() {
-  return <PathCard path={HOW_IT_WORKS.lps} kind="lps" showDetails={false} bare />;
+  return <PathCard path={HOW_IT_WORKS.lps} kind="lps" tone="dark" showDetails={false} />;
 }
 
 export default function HowItWorksSection() {
