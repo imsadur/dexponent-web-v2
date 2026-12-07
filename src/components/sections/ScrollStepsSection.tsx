@@ -22,7 +22,7 @@ function StepCard({ step }: { step: ScrollStep }) {
   const reduce = useReducedMotion();
   const { Graphic } = step;
   return (
-    <div ref={ref} className="flex flex-col gap-6 rounded-[20px] bg-[#0f2a1e]/55 p-6 backdrop-blur-[30px] sm:p-8 [@media(pointer:coarse)]:bg-[#0d241a]/[0.92] [@media(pointer:coarse)]:backdrop-blur-none">
+    <div ref={ref} className="flex flex-col gap-6 rounded-[20px] bg-[#0f2a1e]/55 px-6 py-[29px] backdrop-blur-[30px] sm:px-8 sm:py-[38px] [@media(pointer:coarse)]:bg-[#0d241a]/[0.92] [@media(pointer:coarse)]:backdrop-blur-none">
       <div className="flex flex-col gap-2">
         <h3 className="text-[24px] font-semibold leading-[30px] tracking-normal text-white [font-family:inherit] [font-variation-settings:normal] lg:text-[28px] lg:leading-[34px]">
           {step.title}

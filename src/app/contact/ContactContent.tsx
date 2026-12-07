@@ -62,7 +62,7 @@ export default function ContactContent() {
               <motion.li key={l.href} {...fadeUp(0.1 + i * 0.08)} className="flex">
                 <Link
                   href={l.href}
-                  className="group flex min-h-[220px] w-full flex-col justify-between gap-8 rounded-[16px] bg-[#021F17] p-6 transition-[transform,background-color] duration-500 hover:-translate-y-0.5 hover:bg-[#04291f] sm:p-8"
+                  className="group flex min-h-[220px] w-full flex-col justify-between gap-8 rounded-[16px] bg-[#021F17] px-6 py-[29px] transition-[transform,background-color] duration-500 hover:-translate-y-0.5 hover:bg-[#04291f] sm:px-8 sm:py-[38px]"
                 >
                   <span
                     aria-hidden

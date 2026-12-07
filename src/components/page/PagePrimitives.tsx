@@ -259,7 +259,7 @@ export function PageHero({
 // lightens to #1A1C1E on hover.
 export function Card({ children, className = "" }: { children: ReactNode; className?: string }) {
   return (
-    <div className={`h-full rounded-[16px] bg-[#161719] p-6 transition-colors duration-500 hover:bg-[#1a1c1e] sm:p-8 ${className}`}>
+    <div className={`h-full rounded-[16px] bg-[#161719] px-6 py-[29px] transition-colors duration-500 hover:bg-[#1a1c1e] sm:px-8 sm:py-[38px] ${className}`}>
       {children}
     </div>
   );

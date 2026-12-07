@@ -89,7 +89,7 @@ export function SceneTextTile({
     <motion.div
       ref={ref}
       {...rise(i)}
-      className={`${TILE} flex flex-col justify-between gap-8 bg-[#04100b] p-6 sm:p-8 ${compact ? "min-h-[560px] xl:min-h-[640px] xl:p-7" : "min-h-[560px] lg:min-h-0"}`}
+      className={`${TILE} flex flex-col justify-between gap-8 bg-[#04100b] px-6 py-[29px] sm:px-8 sm:py-[38px] ${compact ? "min-h-[560px] xl:min-h-[640px] xl:px-7 xl:py-[34px]" : "min-h-[560px] lg:min-h-0"}`}
     >
       <Scene scene={scene} frame={frame} target={ref} />
       <div
@@ -113,7 +113,7 @@ export function SceneTextTile({
 // Text-only card.
 export function TextTile({ eyebrow, title, caption, cta, i }: { eyebrow: string; title: string; caption: string; cta?: React.ReactNode; i: number }) {
   return (
-    <motion.div {...rise(i)} className={`${TILE} flex flex-col justify-between gap-10 bg-[#161719] p-6 hover:bg-[#1a1c1e] sm:p-8`}>
+    <motion.div {...rise(i)} className={`${TILE} flex flex-col justify-between gap-10 bg-[#161719] px-6 py-[29px] hover:bg-[#1a1c1e] sm:px-8 sm:py-[38px]`}>
       <div className="flex flex-col gap-5">
         <Eyebrow>{eyebrow}</Eyebrow>
         <Title>{title}</Title>
@@ -138,7 +138,7 @@ function StackCard({ scene, frame, eyebrow, title, caption }: { scene: FeatureSc
       ref={ref}
       className={`${TILE} isolate grid grid-cols-1 bg-[#01563e] shadow-[0_-12px_40px_rgba(0,0,0,0.45)] md:grid-cols-[1fr_1.15fr]`}
     >
-      <div className="relative z-[1] flex flex-col justify-center gap-4 p-6 sm:p-8 lg:gap-5 lg:p-10">
+      <div className="relative z-[1] flex flex-col justify-center gap-4 px-6 py-[29px] sm:px-8 sm:py-[38px] lg:gap-5 lg:px-10 lg:py-12">
         <p className="text-[15px] uppercase tracking-[0.06em] text-[#7dffae] sm:text-[16px]">{eyebrow}</p>
         <h3 className={`${GEIST_HEADING} max-w-[460px] text-[32px] font-medium leading-[38px] text-white sm:text-[38px] sm:leading-[44px] xl:text-[44px] xl:leading-[50px]`}>
           {title}

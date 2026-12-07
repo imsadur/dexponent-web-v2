@@ -215,7 +215,7 @@ function RoadmapCard({
       {/* Solid card in the asset's colour, dark copy; no border or shadow. Only the live
           asset carries a tag. */}
       <div
-        className="flex size-full cursor-grab flex-col justify-between rounded-[20px] p-5 transition-[filter] duration-500 hover:brightness-[1.06] active:cursor-grabbing sm:p-6"
+        className="flex size-full cursor-grab flex-col justify-between rounded-[20px] px-5 py-6 transition-[filter] duration-500 hover:brightness-[1.06] active:cursor-grabbing sm:px-6 sm:py-[29px]"
         style={{ backgroundColor: color }}
       >
         <div className="flex items-start justify-between">

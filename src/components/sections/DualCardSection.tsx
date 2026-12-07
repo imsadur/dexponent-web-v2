@@ -57,10 +57,10 @@ const TONE = {
 } as const;
 
 const SIZE = {
-  lg: { grid: "max-w-[1152px]", card: "min-h-[520px] sm:min-h-[641px] sm:p-12", header: "mb-10 lg:mb-[64px]" },
-  md: { grid: "max-w-[928px]", card: "min-h-[440px] sm:min-h-[487px] sm:p-10", header: "mb-8 lg:mb-[48px]" },
+  lg: { grid: "max-w-[1152px]", card: "min-h-[520px] sm:min-h-[641px] sm:px-12 sm:py-[58px]", header: "mb-10 lg:mb-[64px]" },
+  md: { grid: "max-w-[928px]", card: "min-h-[440px] sm:min-h-[487px] sm:px-10 sm:py-12", header: "mb-8 lg:mb-[48px]" },
   // wide and short: full content width, height set by the content (no minimum)
-  wide: { grid: "max-w-[1152px]", card: "sm:p-10", header: "mb-8 lg:mb-[48px]" },
+  wide: { grid: "max-w-[1152px]", card: "sm:px-10 sm:py-12", header: "mb-8 lg:mb-[48px]" },
 } as const;
 
 const isExternal = (href: string) => /^https?:\/\//.test(href);
@@ -85,7 +85,7 @@ function Card({ card, i, size }: { card: DualCard; i: number; size: keyof typeof
       whileInView={{ opacity: 1, y: 0 }}
       viewport={VIEWPORT}
       transition={{ duration: 0.8, ease: EASE, delay: 0.1 * i }}
-      className={`group/dual relative isolate flex flex-col justify-between overflow-hidden rounded-[24px] p-6 ${SIZE[size].card} ${t.card}`}
+      className={`group/dual relative isolate flex flex-col justify-between overflow-hidden rounded-[24px] px-6 py-[29px] ${SIZE[size].card} ${t.card}`}
     >
       {card.scene && (
         <>

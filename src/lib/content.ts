@@ -58,8 +58,8 @@ export const HERO = {
 export const TRADE_FOR_OTHERS = {
   heading: "Why trade only for yourself?",
   body: [
-    "Thousands of people research markets, discover opportunities, develop strategies to actively trade crypto. However, most of them only have the opportunity to trade from their own capital.",
-    "Dexponent introduces another possibility. Turn your investment strategy into a Decentralised Token Fund (DTF), allow others to participate in your strategy and create additional income opportunity around your trading skills.",
+    "Thousands of traders research markets, spot opportunities and build strategies, yet most only trade with their own capital.",
+    "With Dexponent, turn your strategy into a Decentralised Token Fund (DTF), let others subscribe to it and unlock a new way to earn from your trading skills.",
   ],
   cta: { text: "Learn more", href: LINKS.DOCS.home },
   pillars: [

@@ -75,7 +75,7 @@ export default function MarketAdaptCard() {
   return (
     <div
       ref={ref}
-      className="relative flex min-h-[460px] flex-col justify-between gap-8 overflow-hidden rounded-[24px] bg-[#01563e] p-6 sm:p-8 lg:min-h-[560px] lg:p-10"
+      className="relative flex min-h-[460px] flex-col justify-between gap-8 overflow-hidden rounded-[24px] bg-[#01563e] px-6 py-[29px] sm:px-8 sm:py-[38px] lg:min-h-[560px] lg:px-10 lg:py-12"
     >
       {/* faint grid */}
       <div

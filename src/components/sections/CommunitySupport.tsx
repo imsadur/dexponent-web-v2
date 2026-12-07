@@ -32,7 +32,7 @@ const Arrow = ({ external = true }: { external?: boolean }) => (
 );
 
 function CardLink({ href, className = "", children }: { href: string; className?: string; children: React.ReactNode }) {
-  const cls = `group flex h-full flex-col gap-3 rounded-[16px] bg-[#161719] p-6 transition-[transform,background-color] duration-500 hover:-translate-y-1 hover:bg-[#1a1c1e] sm:p-8 ${className}`;
+  const cls = `group flex h-full flex-col gap-3 rounded-[16px] bg-[#161719] px-6 py-[29px] transition-[transform,background-color] duration-500 hover:-translate-y-1 hover:bg-[#1a1c1e] sm:px-8 sm:py-[38px] ${className}`;
   return isExternal(href) ? (
     <a href={href} {...(href.startsWith("mailto:") ? {} : { target: "_blank", rel: "noopener noreferrer" })} className={cls}>
       {children}
@@ -123,7 +123,7 @@ export default function CommunitySupport({
         {/* Featured: community */}
         <motion.div {...rise(0)} className="md:col-span-2 lg:row-span-2">
           {/* Same deep green as the How it works path cards */}
-          <div className="relative flex h-full flex-col gap-8 overflow-hidden rounded-[16px] bg-[#01563e] p-6 sm:p-8">
+          <div className="relative flex h-full flex-col gap-8 overflow-hidden rounded-[16px] bg-[#01563e] px-6 py-[29px] sm:px-8 sm:py-[38px]">
             <div className="relative flex flex-col gap-3">
               <span className="text-[14px] uppercase tracking-[0.06em] text-[#7dffae]">Community</span>
               <h3 className="text-[28px] font-semibold leading-[34px] tracking-normal text-white [font-family:inherit] [font-variation-settings:normal]">

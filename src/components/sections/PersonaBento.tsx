@@ -82,7 +82,7 @@ function Featured({ p }: { p: Pillar }) {
   const seen = useInView(ref, { once: true, margin: "-80px" });
   const reduce = useReducedMotion();
   return (
-    <motion.li ref={ref} {...reveal(0)} className="relative flex flex-1 flex-col gap-6 overflow-hidden rounded-[20px] bg-[#151918] p-6 sm:p-8">
+    <motion.li ref={ref} {...reveal(0)} className="relative flex flex-1 flex-col gap-6 overflow-hidden rounded-[20px] bg-[#151918] px-6 py-[29px] sm:px-8 sm:py-[38px]">
       <div aria-hidden className="pointer-events-none absolute -right-24 -top-24 size-[320px] rounded-full bg-[#3dc486] opacity-[0.08] blur-[90px]" />
       <span className="relative flex size-12 items-center justify-center rounded-[12px] bg-[#3dc486]/10">
         <Icon name={p.icon} className="size-6 text-[#3dc486]" />
@@ -104,7 +104,7 @@ function Card({ p, i, wide = false }: { p: Pillar; i: number; wide?: boolean }) 
   return (
     <motion.li
       {...reveal(i)}
-      className={`group/persona flex rounded-[20px] bg-[#151918] p-6 transition-colors duration-500 hover:bg-[#1a201e] lg:p-8 ${
+      className={`group/persona flex rounded-[20px] bg-[#151918] px-6 py-[29px] transition-colors duration-500 hover:bg-[#1a201e] lg:px-8 lg:py-[38px] ${
         wide ? "flex-col gap-5 sm:flex-row sm:items-start sm:gap-6" : "flex-col gap-5 lg:gap-6"
       }`}
     >

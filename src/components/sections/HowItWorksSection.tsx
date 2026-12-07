@@ -147,11 +147,11 @@ const PathCard = ({
   return (
     <article
       ref={ref}
-      className={`group/path flex flex-col gap-6 overflow-hidden rounded-[16px] pb-6 sm:pb-8 ${t.card} lg:gap-7 lg:px-8 ${bare ? "pt-5 sm:pt-8" : ""}`}
+      className={`group/path flex flex-col gap-6 overflow-hidden rounded-[16px] pb-[29px] sm:pb-[38px] ${t.card} lg:gap-7 lg:px-8 ${bare ? "pt-6 sm:pt-[38px]" : ""}`}
     >
       {/* Title row: who this path is for, with its CTA on the right (below on phones). */}
       {!bare && (
-        <div className="flex flex-col gap-4 px-5 pt-6 sm:px-8 sm:pt-8 lg:flex-row lg:items-start lg:justify-between lg:px-0">
+        <div className="flex flex-col gap-4 px-5 pt-[29px] sm:px-8 sm:pt-[38px] lg:flex-row lg:items-start lg:justify-between lg:px-0">
           <div className="flex max-w-[720px] flex-col gap-2">
             <span className={`text-[14px] font-medium uppercase leading-[20px] tracking-[0.04em] ${t.eyebrow}`}>{path.eyebrow}</span>
             <h3 className={`text-[24px] font-semibold leading-[30px] tracking-normal ${t.heading} [font-family:inherit] [font-variation-settings:normal] lg:text-[28px] lg:leading-[34px]`}>

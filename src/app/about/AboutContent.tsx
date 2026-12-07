@@ -225,7 +225,7 @@ function MissionSection() {
                 onMouseEnter={() => setHover(i)}
                 onFocus={() => setHover(i)}
                 onBlur={() => setHover(null)}
-                className="flex flex-col gap-2 rounded-[12px] py-6"
+                className="flex flex-col gap-2 rounded-[12px] py-[29px]"
               >
                 <h3
                   className={`${GEIST_HEADING} text-[24px] font-semibold leading-[30px] transition-colors duration-500 sm:text-[28px] sm:leading-[34px] ${

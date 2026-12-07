@@ -63,7 +63,7 @@ export default function FrostedCardSection({
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-60px" }}
               transition={{ duration: 0.85, ease: EASE, delay: 0.08 * i }}
-              className="group/frost relative isolate flex min-h-[320px] flex-col justify-between gap-10 overflow-hidden rounded-[16px] bg-[#01563e]/80 p-6 backdrop-blur-xl transition-colors [@media(pointer:coarse)]:bg-[#01563e]/[0.95] [@media(pointer:coarse)]:backdrop-blur-none duration-500 hover:bg-[#01563e]/90 sm:min-h-[400px] lg:p-8"
+              className="group/frost relative isolate flex min-h-[320px] flex-col justify-between gap-10 overflow-hidden rounded-[16px] bg-[#01563e]/80 px-6 py-[29px] backdrop-blur-xl transition-colors [@media(pointer:coarse)]:bg-[#01563e]/[0.95] [@media(pointer:coarse)]:backdrop-blur-none duration-500 hover:bg-[#01563e]/90 sm:min-h-[400px] lg:px-8 lg:py-[38px]"
             >
               <span
                 aria-hidden
