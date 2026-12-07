@@ -70,7 +70,7 @@ export const RevealHeading = ({ lines, id }: { lines: string[]; id?: string }) =
 );
 
 // Two-column title block from Capabilities / How it works: eyebrow, heading and lead on the
-// left; an optional aside (and CTA) on the right, right-aligned on lg. Stacks below lg.
+// left; an optional aside (and CTA) on the right, right-aligned and top-aligned on lg. Stacks below lg.
 export const SectionHeader = ({
   eyebrow,
   headingLines,
@@ -90,7 +90,7 @@ export const SectionHeader = ({
   mark?: boolean; // false hides the Dex mark in the eyebrow
   className?: string;
 }) => (
-  <div className={`flex flex-col gap-6 lg:flex-row lg:items-end lg:gap-[12px] ${className}`}>
+  <div className={`flex flex-col gap-6 lg:flex-row lg:items-start lg:gap-[12px] ${className}`}>
     <div className="flex flex-1 flex-col items-start gap-[12px]">
       {eyebrow && <SectionEyebrow mark={mark}>{eyebrow}</SectionEyebrow>}
       <RevealHeading id={id} lines={headingLines} />

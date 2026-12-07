@@ -8,7 +8,8 @@ import { accentItalic } from "../../lib/accentFont";
 // Heading block (optional eyebrow, heading, optional green subheading) and paragraphs ending in
 // an optional tagline and CTA. The subheading and tagline are punch lines, set in the accent
 // italic.
-// Without `visual`: heading on the left, paragraphs on the right. With `visual`: heading and
+// Without `visual`: heading on the left, paragraphs on the right, as one block centred in the
+// container. With `visual`: heading and
 // paragraphs stacked on the left, the visual on the right. Stacks below lg.
 // Used by the LP page's copy sections.
 export default function SplitCopy({
@@ -33,7 +34,7 @@ export default function SplitCopy({
   className?: string;
 }) {
   const head = (
-    <div className="flex flex-col items-start gap-3 lg:max-w-[520px]">
+    <div className="flex flex-col items-start gap-3 lg:w-[480px] lg:shrink-0">
       {eyebrow && <SectionEyebrow mark={false}>{eyebrow}</SectionEyebrow>}
       <RevealHeading id={id} lines={[heading]} />
       {subheading && (
@@ -74,7 +75,7 @@ export default function SplitCopy({
     );
   }
   return (
-    <div className={`flex flex-col gap-8 lg:flex-row lg:items-start lg:justify-between lg:gap-12 ${className}`}>
+    <div className={`flex flex-col gap-8 lg:flex-row lg:items-start lg:justify-center lg:gap-20 ${className}`}>
       {head}
       {copy}
     </div>
