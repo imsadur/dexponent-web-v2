@@ -1,7 +1,6 @@
 import React from "react";
 import type { Metadata } from "next";
 import LiquidityProvidersContent from "./LiquidityProvidersContent";
-import StrategySection from "../../components/sections/StrategySection";
 
 export const metadata: Metadata = {
   title: "Dexponent | Liquidity Providers",
@@ -18,7 +17,5 @@ export const metadata: Metadata = {
 };
 
 export default function LiquidityProvidersPage() {
-  // The live DTF list is a server component (fetches the client API), so it is rendered here
-  // and handed to the client content as a slot.
-  return <LiquidityProvidersContent strategies={<StrategySection />} />;
+  return <LiquidityProvidersContent />;
 }

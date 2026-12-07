@@ -9,7 +9,7 @@ import { EASE, fadeUp, RevealHeading, SectionEyebrow } from "../ui/SectionHeadin
 // row of tall frosted cards: blurred glass over the pattern, no borders, a soft light in the top
 // corner that drifts on hover. Each card has a large mark top-left (a number or an icon) and the
 // uppercase title plus copy at the bottom. Used by the Protocol "Computational DeFi Trust"
-// pillars (4 across) and the LP page's "Their strategy. Your opportunity." (3 across).
+// pillars (4 across; 3 across is also supported).
 
 export type FrostedCard = { mark: React.ReactNode; title: string; body: string };
 

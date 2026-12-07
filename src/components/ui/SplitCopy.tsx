@@ -3,11 +3,10 @@
 import React from "react";
 import { motion } from "framer-motion";
 import { RevealHeading, SectionEyebrow, fadeUp } from "./SectionHeading";
-import { accentItalic } from "../../lib/accentFont";
+import { GeistSans } from "geist/font/sans";
 
 // Heading block (optional eyebrow, heading, optional green subheading) and paragraphs ending in
-// an optional tagline and CTA. The subheading and tagline are punch lines, set in the accent
-// italic.
+// an optional tagline and CTA. The subheading and tagline are punch lines, in green Geist.
 // Without `visual`: heading on the left, paragraphs on the right, as one block centred in the
 // container. With `visual`: heading and
 // paragraphs stacked on the left, the visual on the right. Stacks below lg.
@@ -38,7 +37,7 @@ export default function SplitCopy({
       {eyebrow && <SectionEyebrow mark={false}>{eyebrow}</SectionEyebrow>}
       <RevealHeading id={id} lines={[heading]} />
       {subheading && (
-        <motion.p {...fadeUp(0.2)} className={`${accentItalic.className} mt-1 text-balance text-[28px] leading-[34px] text-[#3dc486] sm:text-[34px] sm:leading-[40px]`}>
+        <motion.p {...fadeUp(0.2)} className={`${GeistSans.className} mt-1 text-balance text-[24px] font-medium leading-[30px] text-[#3dc486] sm:text-[28px] sm:leading-[34px]`}>
           {subheading}
         </motion.p>
       )}
@@ -54,7 +53,7 @@ export default function SplitCopy({
       {tagline && (
         <motion.p
           {...fadeUp(0.2 + body.length * 0.08)}
-          className={`${accentItalic.className} text-balance text-[28px] leading-[34px] text-[#3dc486] sm:text-[34px] sm:leading-[40px]`}
+          className={`${GeistSans.className} text-balance text-[24px] font-medium leading-[30px] text-[#3dc486] sm:text-[28px] sm:leading-[34px]`}
         >
           {tagline}
         </motion.p>

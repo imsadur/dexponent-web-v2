@@ -6,7 +6,7 @@ const EASE = [0.22, 1, 0.36, 1] as const;
 
 // Shared Q&A accordion (homepage FAQ, DTF guide). See DESIGN.md §8.8: rows start collapsed,
 // one open at a time (the parent owns `isOpen`), the panel height animates open and the
-// answer then appears word by word. Question numbers use Georgia (an allowed exception).
+// answer then appears word by word. Question numbers are large light Geist figures.
 
 // Answer copy drifts in word by word with a soft blur so opening feels fluid.
 export const AnimatedAnswer = ({ text }: { text: string }) => (
@@ -61,8 +61,7 @@ export const AccordionItem = ({
         className="group flex w-full items-center gap-[18px] text-left"
       >
         <span
-          style={{ fontFamily: "Georgia, 'Times New Roman', serif" }}
-          className="h-[38px] w-[21px] shrink-0 text-[38px] leading-[40px] text-white opacity-20 [text-box-edge:cap_alphabetic] [text-box-trim:trim-both]">
+          className="h-[38px] w-[24px] shrink-0 text-[38px] font-light tabular-nums leading-[40px] text-white opacity-20 [text-box-edge:cap_alphabetic] [text-box-trim:trim-both]">
           {index + 1}
         </span>
         <span className="min-w-0 flex-1 text-[16px] font-semibold leading-[24px] text-white transition-opacity duration-300 group-hover:opacity-80 sm:text-[18px]">

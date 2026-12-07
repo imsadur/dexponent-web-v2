@@ -117,15 +117,7 @@ export const LP_PAGE = {
     ],
     tagline: "You choose the strategy. The manager navigates the market.",
   },
-  opportunity: {
-    heading: "Their strategy. Your opportunity.",
-    pillars: [
-      { icon: "time", title: "Less time trading", body: "Participate in strategies without constantly watching the markets." },
-      { icon: "compass", title: "More opportunities", body: "Explore different trading styles and investment approaches." },
-      { icon: "earn", title: "New ways to earn", body: "Participate in strategies with the potential to generate additional income." },
-    ],
-  },
-  steps: { eyebrow: "How it works", heading: "From wallet to strategy in four steps." },
+  steps: { eyebrow: "How it works", heading: "Their strategy. Your opportunity." },
   banner: {
     heading: "Their strategy. Your capital.",
     body: "Explore DTFs from independent traders and deposit into the ones that fit your goals.",

@@ -8,23 +8,18 @@ import { SectionHeader } from "../../components/ui/SectionHeading";
 import Letter3DButton from "../../components/ui/Letter3DButton";
 import MarketAdaptCard from "../../components/sections/MarketAdaptCard";
 import SplitCopy from "../../components/ui/SplitCopy";
-import { Icon } from "../../components/ui/PillarGrid";
-import FrostedCardSection from "../../components/sections/FrostedCardSection";
 import { LpPathCard } from "../../components/sections/HowItWorksSection";
 import NudgeBanner from "../../components/sections/NudgeBanner";
 import EcosystemSection from "../../components/sections/EcosystemSection";
-import CapabilitiesBento from "../../components/sections/CapabilitiesBento";
 
 // Liquidity Providers page: the LP side of the homepage pitch. Hero with one CTA (Explore
-// DTFs), "Put your capital to work" (SplitCopy), the three benefits as frosted cards, How it works
-// (title left, the LP pitch and Explore DTFs right, then the LP path card), the Ecosystem
-// (managers and LPs, moved here from the homepage), the Capabilities stack (discover, deposit,
-// launch, portfolio), the live DTF list (server-rendered, passed in as `strategies`), "What
-// happens when you subscribe?" (copy left, an animated market/rebalance card right) and a closing
-// banner with LP copy.
+// DTFs), "Put your capital to work" (SplitCopy), the Ecosystem (managers and LPs, moved here
+// from the homepage), How it works ("Their strategy. Your opportunity.": title left, the LP pitch
+// and Explore DTFs right, then the LP path card), "What happens when you subscribe?" (copy left,
+// an animated market/rebalance card right) and a closing banner with LP copy.
 
-export default function LiquidityProvidersContent({ strategies }: { strategies: React.ReactNode }) {
-  const { hero, capital, subscribe, opportunity, steps, banner } = LP_PAGE;
+export default function LiquidityProvidersContent() {
+  const { hero, capital, subscribe, steps, banner } = LP_PAGE;
   const lpPath = HOW_IT_WORKS.lps;
 
   return (
@@ -42,14 +37,8 @@ export default function LiquidityProvidersContent({ strategies }: { strategies: 
         <SplitCopy heading={capital.heading} subheading={capital.subheading} body={capital.body} />
       </Section>
 
-      {/* Their strategy. Your opportunity.: centred, frosted cards over the node-network pattern */}
-      <FrostedCardSection
-        id="opportunity-heading"
-        heading={opportunity.heading}
-        pattern="/images/lp/node-network.webp"
-        columns={3}
-        cards={opportunity.pillars.map((p) => ({ mark: <Icon name={p.icon} className="size-14 text-[#7dffae]" />, title: p.title, body: p.body }))}
-      />
+      {/* Two ways to earn: managers and LPs (moved here from the homepage) */}
+      <EcosystemSection />
 
       {/* LP steps: title left, the LP pitch + Explore DTFs right, then the How it works LP card
           (scene and steps only) */}
@@ -73,15 +62,6 @@ export default function LiquidityProvidersContent({ strategies }: { strategies: 
         />
         <LpPathCard />
       </Section>
-
-      {/* Two ways to earn: managers and LPs (moved here from the homepage) */}
-      <EcosystemSection />
-
-      {/* Capabilities: the four product features as sticky stacked cards (from the homepage) */}
-      <CapabilitiesBento />
-
-      {/* Live DTFs ("Automated Alpha Strategies"), moved here from the homepage */}
-      {strategies}
 
       {/* What happens when you subscribe */}
       <Section>
