@@ -75,8 +75,7 @@ export const TRADE_FOR_OTHERS = {
 export const PERSONAS = {
   heading: "Built for people like you",
   body: [
-    "You don't need to work at a hedge fund, have a finance degree or run a large investment firm to have an interesting investment strategy.",
-    "If you can identify yourself from the below, Dexponent gives you a way to turn that knowledge into a fund.",
+    "You don't need a finance degree or a professional background to run a fund. If you have an investment strategy, Dexponent gives you a way to share it with others.",
   ],
   tagline: "Start with what you know. Build from there.",
   cta: { text: "Start a Fund", href: LINKS.APP.dashboard },
