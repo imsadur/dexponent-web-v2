@@ -4,13 +4,13 @@ import { motion } from "framer-motion";
 import { GeistSans } from "geist/font/sans";
 import { PERSONAS } from "../../lib/content";
 import Letter3DButton from "../ui/Letter3DButton";
-import PersonaBento from "./PersonaBento";
+import PersonaTabs from "./PersonaTabs";
 import { accentItalic } from "../../lib/accentFont";
 import { RevealHeading, fadeUp } from "../ui/SectionHeading";
 
 // "Built for people like you": who can become a DTF Manager. Split header: big heading with the
 // green tagline under it on the left, the lead paragraphs and CTA on the right (stacked on
-// phones), then the six personas as a bento (PersonaBento). Solid background: it slides over the sticky hero like the section
+// phones), then the six personas as selectable tabs with one changing description (PersonaTabs). Solid background: it slides over the sticky hero like the section
 // before it.
 export default function PersonasSection() {
   const { heading, body, tagline, cta, items } = PERSONAS;
@@ -42,7 +42,7 @@ export default function PersonasSection() {
             </motion.div>
           </div>
         </div>
-        <PersonaBento items={items} />
+        <PersonaTabs items={items} />
       </div>
     </section>
   );
