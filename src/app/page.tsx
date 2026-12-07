@@ -4,7 +4,6 @@ import TradeForOthers from "../components/sections/TradeForOthers";
 import PersonasSection from "../components/sections/PersonasSection";
 import HowItWorksSection from "../components/sections/HowItWorksSection";
 import FAQSection from "../components/sections/FAQSection";
-import EcosystemSection from "../components/sections/EcosystemSection";
 import NudgeBanner from "../components/sections/NudgeBanner";
 
 export default function HomePage() {
@@ -24,9 +23,6 @@ export default function HomePage() {
 
       {/* FAQ */}
       <FAQSection />
-
-      {/* Two ways to earn: managers and LPs */}
-      <EcosystemSection />
 
       {/* Join nudge banner */}
       <NudgeBanner />

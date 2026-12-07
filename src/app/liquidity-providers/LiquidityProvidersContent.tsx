@@ -12,6 +12,7 @@ import { Icon } from "../../components/ui/PillarGrid";
 import FrostedCardSection from "../../components/sections/FrostedCardSection";
 import { LpPathCard } from "../../components/sections/HowItWorksSection";
 import NudgeBanner from "../../components/sections/NudgeBanner";
+import EcosystemSection from "../../components/sections/EcosystemSection";
 import CapabilitiesBento from "../../components/sections/CapabilitiesBento";
 
 // Liquidity Providers page: the LP side of the homepage pitch. Hero with one CTA (Explore
@@ -19,7 +20,8 @@ import CapabilitiesBento from "../../components/sections/CapabilitiesBento";
 // stack (moved here from the homepage: discover, deposit, launch, portfolio), the live DTF list
 // (server-rendered, passed in as `strategies`), "What happens when
 // you subscribe?" (copy left, an animated market/rebalance card right), How it works (title left,
-// the LP pitch and Explore DTFs right, then the LP path card), and a closing banner with LP copy.
+// the LP pitch and Explore DTFs right, then the LP path card), the Ecosystem (managers and LPs,
+// moved here from the homepage) and a closing banner with LP copy.
 
 export default function LiquidityProvidersContent({ strategies }: { strategies: React.ReactNode }) {
   const { hero, capital, subscribe, opportunity, steps, banner } = LP_PAGE;
@@ -82,6 +84,9 @@ export default function LiquidityProvidersContent({ strategies }: { strategies: 
         />
         <LpPathCard />
       </Section>
+
+      {/* Two ways to earn: managers and LPs (moved here from the homepage) */}
+      <EcosystemSection />
 
       <NudgeBanner content={banner} />
     </>
