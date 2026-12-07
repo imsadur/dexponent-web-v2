@@ -22,11 +22,13 @@ function StackItem({
   index,
   last,
   next,
+  top,
 }: {
   children: React.ReactNode;
   index: number;
   last: boolean;
   next: React.RefObject<HTMLDivElement | null>;
+  top?: number;
 }) {
   const reduce = useReducedMotion();
   const [stack, setStack] = useState(false);
@@ -38,8 +40,9 @@ function StackItem({
     return () => mq.removeEventListener("change", update);
   }, []);
   const still = last || !!reduce || !stack;
-  // 0 when the next card enters from the bottom of the viewport, 1 when it reaches the top.
-  const { scrollYProgress } = useScroll({ target: next, offset: ["start end", "start start"] });
+  // 0 when the next card enters from the bottom of the viewport, 1 when it reaches the top (or,
+  // under a pinned header, the line the cards stick at).
+  const { scrollYProgress } = useScroll({ target: next, offset: ["start end", top ? `start ${top}px` : "start start"] });
   const scale = useTransform(scrollYProgress, (v) => 1 - Math.min(1, v) * 0.06);
   const dim = useTransform(scrollYProgress, (v) => Math.min(1, v) * 0.55);
   // Fully covered once the next card has reached the top: pause this card's scene.
@@ -61,7 +64,15 @@ function StackItem({
   );
 }
 
-export default function StackedCards({ children, className = "" }: { children: React.ReactNode; className?: string }) {
+export default function StackedCards({
+  children,
+  className = "",
+  top,
+}: {
+  children: React.ReactNode;
+  className?: string;
+  top?: number; // px from the viewport top where cards stick (desktop), e.g. below a pinned header
+}) {
   const items = React.Children.toArray(children);
   const rootRef = useRef<HTMLDivElement>(null);
   // markers[i] sits in normal flow right before card i (none before the first card).
@@ -69,12 +80,16 @@ export default function StackedCards({ children, className = "" }: { children: R
   if (markers.current.length !== items.length) markers.current = items.map(() => React.createRef<HTMLDivElement>());
 
   return (
-    <div ref={rootRef} className={`flex flex-col gap-6 [--stack-top:88px] lg:gap-10 lg:[--stack-top:124px] ${className}`}>
+    <div
+      ref={rootRef}
+      style={top ? ({ "--stack-top": `${top}px` } as React.CSSProperties) : undefined}
+      className={`flex flex-col gap-6 [--stack-top:88px] lg:gap-10 lg:[--stack-top:124px] ${className}`}
+    >
       {items.map((child, i) => (
         <React.Fragment key={i}>
           {/* Zero-height marker; it pulls itself back by one gap so the spacing stays the same. */}
           {i > 0 && <div ref={markers.current[i]} aria-hidden className="-mt-6 h-0 lg:-mt-10" />}
-          <StackItem index={i} last={i === items.length - 1} next={i < items.length - 1 ? markers.current[i + 1] : rootRef}>
+          <StackItem index={i} last={i === items.length - 1} next={i < items.length - 1 ? markers.current[i + 1] : rootRef} top={top}>
             {child}
           </StackItem>
         </React.Fragment>

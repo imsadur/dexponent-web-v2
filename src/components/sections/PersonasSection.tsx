@@ -5,13 +5,12 @@ import { GeistSans } from "geist/font/sans";
 import { PERSONAS } from "../../lib/content";
 import Letter3DButton from "../ui/Letter3DButton";
 import PersonaTabs from "./PersonaTabs";
-import { accentItalic } from "../../lib/accentFont";
 import { RevealHeading, fadeUp } from "../ui/SectionHeading";
 
 // "Built for people like you": who can become a DTF Manager. Split header: big heading with the
-// green tagline under it on the left, the lead paragraphs and CTA on the right (stacked on
-// phones), then the six personas as selectable tabs with one changing description (PersonaTabs). Solid background: it slides over the sticky hero like the section
-// before it.
+// green tagline (Geist) under it on the left, the lead and CTA on the right (stacked on phones),
+// then the six personas as selectable tabs with one changing description (PersonaTabs). Solid
+// background: it slides over the sticky hero like the section before it.
 export default function PersonasSection() {
   const { heading, body, tagline, cta, items } = PERSONAS;
   return (
@@ -20,7 +19,7 @@ export default function PersonasSection() {
         <div className="mb-10 grid grid-cols-1 gap-6 lg:mb-[64px] lg:grid-cols-2 lg:items-start lg:gap-20">
           <div className="flex flex-col gap-4">
             <RevealHeading id="personas-heading" lines={[heading]} />
-            <motion.p {...fadeUp(0.3)} className={`${accentItalic.className} max-w-[560px] text-balance text-[28px] leading-[34px] text-[#3dc486] sm:text-[34px] sm:leading-[40px]`}>
+            <motion.p {...fadeUp(0.3)} className="max-w-[560px] text-balance text-[24px] font-medium leading-[30px] text-[#3dc486] sm:text-[28px] sm:leading-[34px]">
               {tagline}
             </motion.p>
           </div>

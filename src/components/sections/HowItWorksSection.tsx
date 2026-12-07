@@ -22,8 +22,9 @@ import StackedCards from "../ui/StackedCards";
 
 type Path = typeof HOW_IT_WORKS.managers | typeof HOW_IT_WORKS.lps;
 
-// Card surfaces: dark = deep green (#01563E, white text, as the Ecosystem dark card) for both
-// homepage path cards; default = the neutral panel (LP page).
+// Card surfaces: dark = forest green (#0A2017, the colour the "Why trade only for yourself?"
+// Trade / Grow / Earn cards render at) for the homepage and LP path cards; default = the
+// neutral panel.
 const CARD_TONE: Record<TimelineTone, { card: string; eyebrow: string; heading: string; body: string; link: string; foot: string; button: { icon: string; className: string; textClassName: string } }> = {
   default: {
     card: "bg-[#161719] shadow-[0_-8px_30px_rgba(0,0,0,0.5)]",
@@ -35,7 +36,7 @@ const CARD_TONE: Record<TimelineTone, { card: string; eyebrow: string; heading: 
     button: { icon: "/images/hero/arrow-up-right-ink.svg", className: "bg-[#3dc486]", textClassName: "text-[#0d0f0f]" },
   },
   dark: {
-    card: "bg-[#01563e] shadow-[0_-8px_30px_rgba(0,0,0,0.5)]",
+    card: "bg-[#0a2017] shadow-[0_-8px_30px_rgba(0,0,0,0.5)]",
     eyebrow: "text-[#7dffae]",
     heading: "text-white",
     body: "text-white/80",
@@ -201,10 +202,11 @@ const PathCard = ({
   );
 };
 
-// The two path cards on their own, as a sticky stack.
-export function HowItWorksCards() {
+// The two path cards on their own, as a sticky stack. `top`: where the cards stick (px), when a
+// pinned header sits above them.
+export function HowItWorksCards({ top }: { top?: number }) {
   return (
-    <StackedCards>
+    <StackedCards top={top}>
       <PathCard path={HOW_IT_WORKS.managers} kind="managers" tone="dark" />
       <PathCard path={HOW_IT_WORKS.lps} kind="lps" tone="dark" />
     </StackedCards>
@@ -217,13 +219,40 @@ export function LpPathCard() {
   return <PathCard path={HOW_IT_WORKS.lps} kind="lps" tone="dark" showDetails={false} bare />;
 }
 
+// Desktop: the header is pinned (an opaque band from the top of the viewport, the floating nav
+// above it) while the cards stack under it; the cards stick right below the band, measured live.
+// The band carries the section's top padding so the layout is unchanged; it releases with the
+// section. Phones: no stacking, nothing pinned.
 export default function HowItWorksSection() {
-  return (
-    <section id="how-it-works" aria-labelledby="how-it-works-heading" className={`${GeistSans.className} relative bg-[#0d0f0f] section-y`}>
-      <div className="page-container">
-        <SectionHeader mark={false} id="how-it-works-heading" eyebrow={HOW_IT_WORKS.eyebrow} headingLines={HOW_IT_WORKS.headingLines} />
+  const headRef = useRef<HTMLDivElement>(null);
+  const [top, setTop] = useState<number>();
+  useEffect(() => {
+    const el = headRef.current;
+    if (!el) return;
+    const mq = window.matchMedia("(min-width: 1024px)");
+    const update = () => setTop(mq.matches ? Math.round(el.getBoundingClientRect().height) : undefined);
+    const ro = new ResizeObserver(update);
+    ro.observe(el);
+    mq.addEventListener("change", update);
+    return () => {
+      ro.disconnect();
+      mq.removeEventListener("change", update);
+    };
+  }, []);
 
-        <HowItWorksCards />
+  return (
+    <section id="how-it-works" aria-labelledby="how-it-works-heading" className={`${GeistSans.className} relative overflow-x-clip bg-[#0d0f0f] section-b`}>
+      <div className="page-container">
+        {/* The band's background runs the full window width so the cards (and their shadow) slide
+            fully under it. */}
+        <div
+          ref={headRef}
+          className="section-t pb-10 lg:sticky lg:top-0 lg:z-20 lg:isolate lg:pb-8 lg:before:absolute lg:before:inset-y-0 lg:before:left-1/2 lg:before:-z-10 lg:before:w-screen lg:before:-translate-x-1/2 lg:before:bg-[#0d0f0f] lg:before:content-['']"
+        >
+          <SectionHeader mark={false} id="how-it-works-heading" eyebrow={HOW_IT_WORKS.eyebrow} headingLines={HOW_IT_WORKS.headingLines} className="" />
+        </div>
+
+        <HowItWorksCards top={top} />
       </div>
     </section>
   );

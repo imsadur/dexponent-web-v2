@@ -16,12 +16,12 @@ import EcosystemSection from "../../components/sections/EcosystemSection";
 import CapabilitiesBento from "../../components/sections/CapabilitiesBento";
 
 // Liquidity Providers page: the LP side of the homepage pitch. Hero with one CTA (Explore
-// DTFs), "Put your capital to work" (centred SplitCopy), the three benefits as frosted cards, the Capabilities
-// stack (moved here from the homepage: discover, deposit, launch, portfolio), the live DTF list
-// (server-rendered, passed in as `strategies`), "What happens when
-// you subscribe?" (copy left, an animated market/rebalance card right), How it works (title left,
-// the LP pitch and Explore DTFs right, then the LP path card), the Ecosystem (managers and LPs,
-// moved here from the homepage) and a closing banner with LP copy.
+// DTFs), "Put your capital to work" (SplitCopy), the three benefits as frosted cards, How it works
+// (title left, the LP pitch and Explore DTFs right, then the LP path card), the Ecosystem
+// (managers and LPs, moved here from the homepage), the Capabilities stack (discover, deposit,
+// launch, portfolio), the live DTF list (server-rendered, passed in as `strategies`), "What
+// happens when you subscribe?" (copy left, an animated market/rebalance card right) and a closing
+// banner with LP copy.
 
 export default function LiquidityProvidersContent({ strategies }: { strategies: React.ReactNode }) {
   const { hero, capital, subscribe, opportunity, steps, banner } = LP_PAGE;
@@ -51,17 +51,6 @@ export default function LiquidityProvidersContent({ strategies }: { strategies: 
         cards={opportunity.pillars.map((p) => ({ mark: <Icon name={p.icon} className="size-14 text-[#7dffae]" />, title: p.title, body: p.body }))}
       />
 
-      {/* Capabilities: the four product features as sticky stacked cards (from the homepage) */}
-      <CapabilitiesBento />
-
-      {/* Live DTFs ("Automated Alpha Strategies"), moved here from the homepage */}
-      {strategies}
-
-      {/* What happens when you subscribe */}
-      <Section>
-        <SplitCopy eyebrow={subscribe.eyebrow} heading={subscribe.heading} body={subscribe.body} tagline={subscribe.tagline} visual={<MarketAdaptCard />} />
-      </Section>
-
       {/* LP steps: title left, the LP pitch + Explore DTFs right, then the How it works LP card
           (scene and steps only) */}
       <Section>
@@ -87,6 +76,17 @@ export default function LiquidityProvidersContent({ strategies }: { strategies: 
 
       {/* Two ways to earn: managers and LPs (moved here from the homepage) */}
       <EcosystemSection />
+
+      {/* Capabilities: the four product features as sticky stacked cards (from the homepage) */}
+      <CapabilitiesBento />
+
+      {/* Live DTFs ("Automated Alpha Strategies"), moved here from the homepage */}
+      {strategies}
+
+      {/* What happens when you subscribe */}
+      <Section>
+        <SplitCopy eyebrow={subscribe.eyebrow} heading={subscribe.heading} body={subscribe.body} tagline={subscribe.tagline} visual={<MarketAdaptCard />} />
+      </Section>
 
       <NudgeBanner content={banner} />
     </>
