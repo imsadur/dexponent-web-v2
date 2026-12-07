@@ -77,7 +77,7 @@ export default function HeroSection() {
 
       <motion.div
         style={{ y: contentY, opacity: contentOpacity }}
-        className="page-container pointer-events-none relative z-10 flex h-full flex-col justify-start pb-[100px] pt-[112px] sm:justify-end sm:pt-0 lg:pb-[140px]"
+        className="page-container pointer-events-none relative z-10 flex h-full flex-col justify-start pb-[160px] pt-[112px] sm:justify-end sm:pt-0"
       >
         <div className="pointer-events-auto flex flex-col gap-10 lg:flex-row lg:items-end lg:justify-between">
           {/* Title */}

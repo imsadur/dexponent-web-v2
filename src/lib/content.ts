@@ -28,7 +28,7 @@ export const HERO = {
   titleLines: ["Where Strategy", "meets Capital."],
   subtitle: "Turn your trading skills into an income opportunity.",
   blurb:
-    "Already trading in Crypto? Turn your strategy into a Decentralized Token Fund, let others subscribe to it and unlock a new way to earn from what you already do.",
+    "Already trading crypto? Turn your strategy into a Decentralised Token Fund (DTF), gain subscribers and explore a new way to earn.",
   proof: ["Verifiable onchain", "Non-custodial", "USDC in and out"],
   // Managers are the hero's audience now: Become DTF Manager is the primary (green) action.
   primary: { text: "Become DTF Manager", href: LINKS.APP.dashboard },
@@ -112,8 +112,7 @@ export const LP_PAGE = {
     eyebrow: "Markets Move. Strategies Adapt.",
     heading: "What happens when you subscribe?",
     body: [
-      "Crypto markets are constantly evolving. New opportunities emerge, prices fluctuate and market conditions shift. When you subscribe to a DTF, your capital is actively managed by a DTF Manager according to the fund's strategy.",
-      "From identifying new trading opportunities to reassessing market exposure and adjusting positions, the manager makes ongoing decisions in response to changing market conditions. Your capital participates in the performance of these decisions, whether they result in gains or losses.",
+      "Crypto markets never stand still. When you subscribe to a DTF, the manager actively manages your capital, identifying opportunities and adjusting positions as markets evolve. Your investment reflects the performance of the fund's strategy, through both market ups and downs.",
     ],
     tagline: "You choose the strategy. The manager navigates the market.",
   },
@@ -447,6 +446,11 @@ export const HOW_IT_WORKS = {
         number: "04",
         title: "Reinvest or withdraw",
         body: "Let returns compound, or redeem your shares for the underlying tokens once the lock-in period ends.",
+      },
+      {
+        number: "05",
+        title: "Track and manage your portfolio",
+        body: "See all your assets, positions, and performance in one place. Monitor, manage, and make decisions from a single, clean dashboard.",
       },
     ],
     cta: { text: "Explore DTFs", href: LINKS.APP.explore },
@@ -827,9 +831,9 @@ export const FOOTER = {
     product: [
       { label: "Explore DTFs", href: LINKS.APP.explore },
       { label: "Launch a DTF", href: LINKS.APP.dashboard },
+      { label: "Liquidity Providers", href: LINKS.SITE.liquidityProviders },
     ],
     learn: [
-      { label: "Liquidity Providers", href: LINKS.SITE.liquidityProviders },
       { label: "Protocol", href: "/protocol" },
       { label: "Beta Guide", href: "/beta" },
       { label: "Docs", href: LINKS.DOCS.home },

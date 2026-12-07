@@ -1,7 +1,7 @@
 "use client";
 
-import React, { useId, type ReactNode } from "react";
-import { motion } from "framer-motion";
+import React, { useEffect, useId, useRef, useState, type ReactNode } from "react";
+import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { GeistSans } from "geist/font/sans";
 import { useLoaderDone } from "../../lib/loader";
 import Letter3DButton from "../ui/Letter3DButton";
@@ -179,6 +179,39 @@ export function PageHero({
   const ready = useLoaderDone();
   const state = ready ? "visible" : "hidden";
   const center = align === "center";
+  const reduce = useReducedMotion();
+
+  // Scroll hand-off (as on the homepage): the hero is sticky at the back and the next section
+  // slides up over it. It scrolls normally until its bottom is in view (top = viewport - hero
+  // height when taller than the screen), then stays pinned for `pin` px while it is covered.
+  // The wrapper is hero + pin tall (an explicit height: sticky is bounded by the parent's content
+  // box, so padding would not count) and pulls the next section back up by `pin`, so the layout
+  // does not move. While covered, the copy drifts up and fades and the hero dims, so the overlap reads
+  // as depth. Heroes always open the page, so progress comes straight from the page scroll.
+  const heroRef = useRef<HTMLElement>(null);
+  const [geo, setGeo] = useState({ h: 0, top: 0, start: 0, pin: 0 });
+  useEffect(() => {
+    const el = heroRef.current;
+    if (!el) return;
+    const update = () => {
+      const h = el.offsetHeight, vh = window.innerHeight;
+      setGeo({ h, top: Math.min(0, vh - h), start: Math.max(0, h - vh), pin: Math.min(h, vh) });
+    };
+    const ro = new ResizeObserver(update);
+    ro.observe(el);
+    window.addEventListener("resize", update);
+    update();
+    return () => {
+      ro.disconnect();
+      window.removeEventListener("resize", update);
+    };
+  }, []);
+  const { scrollY } = useScroll();
+  // Function transforms on purpose (see HeroSection: avoids the native ScrollTimeline path).
+  const cover = useTransform(scrollY, (y) => (geo.pin ? Math.min(1, Math.max(0, (y - geo.start) / geo.pin)) : 0));
+  const copyY = useTransform(cover, (v) => (reduce ? 0 : v * -120));
+  const copyOpacity = useTransform(cover, (v) => (reduce ? 1 : Math.max(0, 1 - v / 0.6)));
+  const dim = useTransform(cover, (v) => v * 0.6);
   const fade = (delay: number) => ({
     initial: "hidden",
     animate: state,
@@ -189,7 +222,12 @@ export function PageHero({
   });
 
   return (
-    <section className={`${GeistSans.className} relative overflow-hidden bg-[#05070b] section-b pt-[150px] lg:pt-[200px]`}>
+    <div className="relative" style={geo.h ? { height: geo.h + geo.pin, marginBottom: -geo.pin } : undefined}>
+    <section
+      ref={heroRef}
+      style={{ top: geo.top }}
+      className={`${GeistSans.className} sticky z-0 overflow-hidden bg-[#05070b] pb-[128px] pt-[240px] lg:pb-[256px] lg:pt-[318px]`}
+    >
       {backdrop ? (
         <>
           {backdrop}
@@ -218,7 +256,10 @@ export function PageHero({
           }}
         />
       )}
-      <div className={`page-container relative flex flex-col gap-[24px] ${center ? "items-center text-center" : ""}`}>
+      <motion.div
+        style={{ y: copyY, opacity: copyOpacity }}
+        className={`page-container relative flex flex-col gap-[24px] ${center ? "items-center text-center" : ""}`}
+      >
         {(badge || eyebrow) && (
           <motion.div {...fade(0.05)} className={`flex flex-col gap-4 ${center ? "items-center" : "items-start"}`}>
             {badge && <LiveBadge>{badge}</LiveBadge>}
@@ -250,8 +291,11 @@ export function PageHero({
           </motion.div>
         )}
         {children && <motion.div {...fade(0.7)}>{children}</motion.div>}
-      </div>
+      </motion.div>
+      {/* Dims the hero as the next section covers it. */}
+      <motion.div aria-hidden style={{ opacity: dim }} className="pointer-events-none absolute inset-0 z-[1] bg-black" />
     </section>
+    </div>
   );
 }
 

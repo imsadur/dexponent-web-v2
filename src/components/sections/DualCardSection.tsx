@@ -24,7 +24,7 @@ import { EASE, RevealHeading, SectionEyebrow, VIEWPORT, fadeUp } from "../ui/Sec
 
 type Frame = [number, number, number];
 export type DualCard = {
-  tone: "light" | "dark";
+  tone: "light" | "dark" | "mint";
   tag: string;
   title: string;
   body: string;
@@ -37,6 +37,17 @@ const TONE = {
   light: {
     card: "bg-[#04ff64]",
     rgb: "4,255,100",
+    wash: "bg-white/[0.12]",
+    blend: "mix-blend-multiply [filter:invert(1)_hue-rotate(180deg)]",
+    eyebrow: "text-[#0d0f0f]",
+    title: "text-[#0d0f0f]",
+    body: "text-[#0d0f0f]/80",
+    button: { className: "bg-[#0d0f0f] !flex-none", textClassName: "text-white", icon: "/images/nudge/arrow-up-right-light.svg" },
+  },
+  // the logo's light green, dark copy
+  mint: {
+    card: "bg-[#42fba6]",
+    rgb: "66,251,166",
     wash: "bg-white/[0.12]",
     blend: "mix-blend-multiply [filter:invert(1)_hue-rotate(180deg)]",
     eyebrow: "text-[#0d0f0f]",
@@ -69,7 +80,7 @@ function CardScene({ name, frame, target, blend }: { name: FeatureSceneName; fra
   const [failed, setFailed] = useState(false);
   if (failed) return null; // the card colour alone
   return (
-    <div aria-hidden className={`pointer-events-none absolute inset-0 transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/dual:scale-[1.03] ${blend}`}>
+    <div aria-hidden className={`pointer-events-none absolute inset-0 overflow-hidden rounded-[inherit] transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/dual:scale-[1.03] ${blend}`}>
       <FeatureScene scene={name} frame={frame} pointerTarget={target} onFail={() => setFailed(true)} />
     </div>
   );
@@ -85,7 +96,7 @@ function Card({ card, i, size }: { card: DualCard; i: number; size: keyof typeof
       whileInView={{ opacity: 1, y: 0 }}
       viewport={VIEWPORT}
       transition={{ duration: 0.8, ease: EASE, delay: 0.1 * i }}
-      className={`group/dual relative isolate flex flex-col justify-between overflow-hidden rounded-[24px] px-6 py-[29px] ${SIZE[size].card} ${t.card}`}
+      className={`group/dual relative isolate flex flex-col justify-between overflow-hidden rounded-[24px] [transform:translateZ(0)] [-webkit-mask-image:-webkit-radial-gradient(white,black)] px-6 py-[29px] ${SIZE[size].card} ${t.card}`}
     >
       {card.scene && (
         <>
@@ -93,7 +104,7 @@ function Card({ card, i, size }: { card: DualCard; i: number; size: keyof typeof
           {/* Card-coloured shades keep the copy readable over the scene */}
           <div
             aria-hidden
-            className="pointer-events-none absolute inset-0"
+            className="pointer-events-none absolute inset-0 rounded-[inherit]"
             style={{
               background: `linear-gradient(180deg, rgba(${t.rgb},0.9) 0%, rgba(${t.rgb},0) 30%, rgba(${t.rgb},0) 62%, rgba(${t.rgb},0.92) 100%)`,
             }}

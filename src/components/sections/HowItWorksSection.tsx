@@ -12,7 +12,7 @@ import { SectionHeader } from "../ui/SectionHeading";
 import StepTimeline, { HorizontalStepTimeline, type TimelineTone } from "../ui/StepTimeline";
 import StackedCards from "../ui/StackedCards";
 
-// Two path cards (managers: 5 steps, LPs: 4 steps) as a sticky stack (StackedCards, same as
+// Two path cards (managers and LPs: 5 steps each) as a sticky stack (StackedCards, same as
 // Capabilities): the investor card slides up over the manager card while scrolling. Each card: title + CTA on top, then
 // two columns, the animated scene (HowItWorksStage, one scene per step) on the left and the
 // steps on the right. On phones the steps sit under the scene in a sideways row so the card
@@ -148,11 +148,11 @@ const PathCard = ({
   return (
     <article
       ref={ref}
-      className={`group/path flex flex-col gap-6 overflow-hidden rounded-[16px] pb-[29px] sm:pb-[38px] ${t.card} lg:gap-7 lg:px-8 ${bare ? "pt-6 sm:pt-[38px]" : ""}`}
+      className={`group/path flex flex-col gap-6 overflow-hidden rounded-[16px] pb-[44px] sm:pb-[57px] ${t.card} lg:gap-7 lg:px-8 ${bare ? "pt-9 sm:pt-[57px]" : ""}`}
     >
       {/* Title row: who this path is for, with its CTA on the right (below on phones). */}
       {!bare && (
-        <div className="flex flex-col gap-4 px-5 pt-[29px] sm:px-8 sm:pt-[38px] lg:flex-row lg:items-start lg:justify-between lg:px-0">
+        <div className="flex flex-col gap-4 px-5 pt-[44px] sm:px-8 sm:pt-[57px] lg:flex-row lg:items-start lg:justify-between lg:px-0">
           <div className="flex max-w-[720px] flex-col gap-2">
             <span className={`text-[14px] font-medium uppercase leading-[20px] tracking-[0.04em] ${t.eyebrow}`}>{path.eyebrow}</span>
             <h3 className={`text-[24px] font-semibold leading-[30px] tracking-normal ${t.heading} [font-family:inherit] [font-variation-settings:normal] lg:text-[28px] lg:leading-[34px]`}>
@@ -247,7 +247,7 @@ export default function HowItWorksSection() {
             fully under it. */}
         <div
           ref={headRef}
-          className="section-t pb-10 lg:sticky lg:top-0 lg:z-20 lg:isolate lg:pb-8 lg:before:absolute lg:before:inset-y-0 lg:before:left-1/2 lg:before:-z-10 lg:before:w-screen lg:before:-translate-x-1/2 lg:before:bg-[#0d0f0f] lg:before:content-['']"
+          className="section-t pb-[60px] lg:sticky lg:top-0 lg:z-20 lg:isolate lg:pb-12 lg:before:absolute lg:before:inset-y-0 lg:before:left-1/2 lg:before:-z-10 lg:before:w-screen lg:before:-translate-x-1/2 lg:before:bg-[#0d0f0f] lg:before:content-['']"
         >
           <SectionHeader mark={false} id="how-it-works-heading" eyebrow={HOW_IT_WORKS.eyebrow} headingLines={HOW_IT_WORKS.headingLines} className="" />
         </div>

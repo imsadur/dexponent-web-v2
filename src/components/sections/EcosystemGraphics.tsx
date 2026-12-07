@@ -13,12 +13,14 @@ import { EASE, VIEWPORT } from "../ui/SectionHeading";
 //   position line follows that strategy's line.
 // No figures: they illustrate the flow, not performance. Reduced motion: no loops.
 
-type Tone = "light" | "dark";
+type Tone = "light" | "dark" | "mint";
 
 const PALETTE = {
   // on the bright green card
   light: { ink: "#0d0f0f", sub: "rgba(13,15,15,0.62)", surface: "rgba(13,15,15,0.07)", raised: "#0d0f0f", onRaised: "#04ff64", line: "#01563e", soft: "rgba(13,15,15,0.14)", card: "#04ff64" },
   // on the deep green card
+  // on the logo-light-green card
+  mint: { ink: "#0d0f0f", sub: "rgba(13,15,15,0.62)", surface: "rgba(13,15,15,0.07)", raised: "#0d0f0f", onRaised: "#42fba6", line: "#01563e", soft: "rgba(13,15,15,0.14)", card: "#42fba6" },
   dark: { ink: "#ffffff", sub: "rgba(255,255,255,0.62)", surface: "rgba(255,255,255,0.07)", raised: "#04ff64", onRaised: "#0d0f0f", line: "#7dffae", soft: "rgba(255,255,255,0.16)", card: "#01563e" },
 } as const;
 
@@ -118,7 +120,7 @@ export function ManagerFundGraphic({ tone = "light" }: { tone?: Tone }) {
                   exit={{ scale: 0, opacity: 0 }}
                   transition={{ duration: 0.45, ease: EASE }}
                   className="flex size-7 items-center justify-center rounded-full text-[11px] font-semibold"
-                  style={{ backgroundColor: c.line, color: tone === "light" ? "#ffffff" : "#0d0f0f", boxShadow: `0 0 0 2px ${c.card}` }}
+                  style={{ backgroundColor: c.line, color: tone !== "dark" ? "#ffffff" : "#0d0f0f", boxShadow: `0 0 0 2px ${c.card}` }}
                 >
                   {s}
                 </motion.span>

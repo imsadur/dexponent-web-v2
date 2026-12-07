@@ -20,7 +20,7 @@ export default function ParticipateBanner() {
       size="md"
       fadeTo="#071e14" // the roadmap band below
       cards={[
-        { tone: "light", tag: lp.tag, title: lp.title, body: lp.body, cta: { text: lp.cta, href: explore.href }, scene: { name: "deposit", frame: [-0.04, 0.1, 0.42] } },
+        { tone: "mint", tag: lp.tag, title: lp.title, body: lp.body, cta: { text: lp.cta, href: explore.href }, scene: { name: "deposit", frame: [-0.04, 0.1, 0.42] } },
         { tone: "dark", tag: manager.tag, title: manager.title, body: manager.body, cta: { text: manager.cta, href: launch.href }, scene: { name: "launch", frame: [0, 0.1, 0.42] } },
       ]}
     />

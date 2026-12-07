@@ -1,7 +1,8 @@
 "use client";
 
 // Port of "How it works — animated flows.html": one animated three.js scene per step.
-// Investors: pick a DTF, deposit, NAV grows, reinvest/withdraw after lock-in.
+// Investors: pick a DTF, deposit, NAV grows, reinvest/withdraw after lock-in, track and manage
+// the portfolio (our addition, in the same style).
 // Managers: verify, pick a template, configure, launch (rocket), manage.
 // Scenes are kept as authored; our changes: brand green #3DC486 for the accent (surfaces keep
 // the file's green-tinted greys), Geist only (the file's Geist Mono labels are Geist with
@@ -294,6 +295,88 @@ function makeKit(reduced: boolean) {
     };
   }
 
+  /* 5 — track & manage: one portfolio view. Total value counts up, the allocation donut draws in,
+     the three positions slide in with their sparklines, then the cursor opens one position and
+     its actions (top up / withdraw) appear. Illustrative figures only. */
+  function lp5() {
+    const g = new THREE.Group(), W = 8.4, H = 4.7;
+    const toW = (cx, cy) => [cx - W / 2, H / 2 - cy];
+    const POS = [
+      { n: "Index DTF", tag: "BLUE-CHIP BASKET", v: "$5,616", d: "+9.2%", share: 0.45, col: C.green, k: 0.8 },
+      { n: "Spot DTF", tag: "MOMENTUM SPOT", v: "$4,368", d: "+18.4%", share: 0.35, col: C.teal, k: 1.5 },
+      { n: "Perp DTF", tag: "DELTA-NEUTRAL", v: "$2,496", d: "+12.7%", share: 0.2, col: C.lime, k: 1.1 },
+    ];
+    const SEL = 1;
+    const card = plane(W, H, (p) => {
+      cardBg(p, W, H); p.t("Portfolio", 0.34, 0.5, { size: 0.26, weight: 600 });
+      p.c(0.42, 0.87, 0.05, C.green); p.t("LIVE · 3 POSITIONS · BASE", 0.56, 0.88, { font: MONO, size: 0.12, color: C.muted });
+      p.t("ALLOCATION", 1.9, 1.42, { font: MONO, size: 0.11, color: C.muted, align: "center" });
+    });
+    const total = plane(3.4, 1.0, () => {}); total.position.set(W / 2 - 0.32 - 1.7, H / 2 - 0.62, 0.02);
+
+    // Allocation donut, redrawn as it fills (quantised so it redraws a few dozen times at most).
+    const DS = 2.6, DCX = 1.9, DCY = 2.95;
+    const donut = plane(DS, DS, () => {});
+    { const [x, y] = toW(DCX, DCY); donut.position.set(x, y, 0.02); }
+    const dGlow = glow(3.2, C.green, 0.25); { const [x, y] = toW(DCX, DCY); dGlow.position.set(x, y, -0.02); }
+    const drawDonut = (f: number) => donut.redraw((pp, w, h) => {
+      const cx = w / 2, cy = h / 2, r = 0.98;
+      pp.arc(cx, cy, r, 0, Math.PI * 2, "rgba(255,255,255,.06)", 0.24);
+      let a = -Math.PI / 2;
+      POS.forEach((o) => { const len = Math.PI * 2 * o.share * f; if (len > 0.001) pp.arc(cx, cy, r, a + 0.03, a + Math.max(0.031, len - 0.03), o.col, 0.24); a += Math.PI * 2 * o.share; });
+      pp.t("3", cx, cy - 0.1, { size: 0.46, weight: 600, align: "center" });
+      pp.t("DTFs", cx, cy + 0.26, { font: MONO, size: 0.12, color: C.muted, align: "center" });
+    });
+
+    // Position rows on the right.
+    const RX = 3.7, RW = W - RX - 0.34, RH = 0.82, RY = [1.3, 2.24, 3.18];
+    const rows = POS.map((o, i) => {
+      const r = plane(RW, RH, (p) => {
+        p.rr(0.01, 0.01, RW - 0.02, RH - 0.02, 0.14, C.card2, C.line, 0.01);
+        p.c(0.3, RH / 2, 0.08, o.col);
+        p.t(o.n, 0.5, RH / 2 - 0.13, { size: 0.19, weight: 600 });
+        p.t(o.tag, 0.5, RH / 2 + 0.16, { font: MONO, size: 0.1, color: C.muted });
+        const sx0 = 2.05, sx1 = 2.95, pts: number[][] = [];
+        for (let j = 0; j <= 24; j++) { const u = j / 24; pts.push([sx0 + u * (sx1 - sx0), RH / 2 + 0.16 - (u * o.k * 0.18 + Math.sin(j * 0.7 + i * 2) * 0.04)]); }
+        p.poly(pts, o.col, 0.022);
+        p.t(o.v, RW - 0.24, RH / 2 - 0.13, { size: 0.19, weight: 600, align: "right" });
+        p.t(o.d, RW - 0.24, RH / 2 + 0.16, { size: 0.13, weight: 600, color: C.green, align: "right" });
+      });
+      const ov = plane(RW, RH, (p) => p.rr(0.015, 0.015, RW - 0.03, RH - 0.03, 0.14, `rgba(${G},.08)`, C.green, 0.026));
+      const [x, y] = toW(RX + RW / 2, RY[i] + RH / 2); r.position.set(x, y, 0.02); ov.position.set(x, y, 0.03);
+      return { r, ov, x, y };
+    });
+
+    // Actions for the opened position.
+    const up = pill("+ TOP UP"), wd = pill("↗ WITHDRAW", { color: C.text, bg: "rgba(255,255,255,.05)", border: C.line });
+    { const [x, y] = toW(W - 0.34, 4.38); const ww = (wd.geometry as THREE.PlaneGeometry).parameters.width, uw = (up.geometry as THREE.PlaneGeometry).parameters.width;
+      wd.position.set(x - ww / 2, y, 0.04); up.position.set(x - ww - 0.14 - uw / 2, y, 0.04); }
+    const cu = makeCursor();
+    g.add(card, dGlow, donut, total, ...rows.flatMap((o) => [o.r, o.ov]), up, wd, cu.rip, cu.cur);
+
+    let lastD = -1, lastT = "";
+    return {
+      group: g, update(p) {
+        const intro = eo(seg(p, 0, 0.12));
+        card.userData.alpha = total.userData.alpha = donut.userData.alpha = intro; g.position.y = lerp(-0.3, 0, intro);
+        const f = Math.round(eio(seg(p, 0.1, 0.42)) * 48) / 48;
+        if (f !== lastD) { lastD = f; drawDonut(f); }
+        dGlow.userData.alpha = intro * f;
+        const tv = 12480 * eio(seg(p, 0.1, 0.5)), ts = "$" + Math.round(tv).toLocaleString("en-US");
+        if (ts !== lastT) { lastT = ts; total.redraw((pp) => { pp.t(ts, 3.4, 0.35, { size: 0.36, weight: 600, align: "right" }); pp.t("+12.6% all time", 3.4, 0.78, { size: 0.14, color: C.green, align: "right" }); }); }
+        const open = eio(seg(p, 0.62, 0.7));
+        rows.forEach((o, i) => {
+          const a = eo(seg(p, 0.16 + i * 0.07, 0.34 + i * 0.07));
+          o.r.position.x = o.x + (1 - a) * 0.8; o.r.userData.alpha = a * (i === SEL ? 1 : 1 - open * 0.45);
+          o.ov.position.x = o.r.position.x; o.ov.userData.alpha = i === SEL ? open : 0;
+        });
+        [up, wd].forEach((m, k) => { const a = seg(p, 0.7 + k * 0.04, 0.8 + k * 0.04); m.userData.alpha = a; m.scale.setScalar(Math.max(0.001, 0.8 + 0.2 * eback(a))); });
+        const mv = eio(seg(p, 0.44, 0.6)), tgt = rows[SEL];
+        cu.set(lerp(4.6, tgt.x + 0.9, mv), lerp(-2.8, tgt.y - 0.1, mv), seg(p, 0.6, 0.66), seg(p, 0.4, 0.46) * (1 - seg(p, 0.86, 0.94)), seg(p, 0.62, 0.86));
+      },
+    };
+  }
+
   /* ================= MANAGER STEPS ================= */
   /* 1 — verify */
   function m1() {
@@ -513,7 +596,7 @@ function makeKit(reduced: boolean) {
     };
   }
 
-  return { builders: { lps: [lp1, lp2, lp3, lp4], managers: [m1, m2, m3, m4, m5] }, textures, M };
+  return { builders: { lps: [lp1, lp2, lp3, lp4, lp5], managers: [m1, m2, m3, m4, m5] }, textures, M };
 }
 
 function applyAlpha(o: THREE.Object3D, inh: number) {

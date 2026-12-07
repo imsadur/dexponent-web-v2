@@ -10,11 +10,11 @@ import { RevealHeading, fadeUp } from "../ui/SectionHeading";
 // "Built for people like you": who can become a DTF Manager. Split header: big heading with the
 // green tagline (Geist) under it on the left, the lead and CTA on the right (stacked on phones),
 // then the six personas as selectable tabs with one changing description (PersonaTabs). Solid
-// background: it slides over the sticky hero like the section before it.
+// background (the FAQ grey): it slides over the sticky hero like the section before it.
 export default function PersonasSection() {
   const { heading, body, tagline, cta, items } = PERSONAS;
   return (
-    <section aria-labelledby="personas-heading" className={`${GeistSans.className} relative bg-[#0d0f0f] section-y`}>
+    <section aria-labelledby="personas-heading" className={`${GeistSans.className} relative bg-[#202222] section-y`}>
       <div className="page-container mx-auto max-w-[1440px]">
         <div className="mb-10 grid grid-cols-1 gap-6 lg:mb-[64px] lg:grid-cols-2 lg:items-start lg:gap-20">
           <div className="flex flex-col gap-4">

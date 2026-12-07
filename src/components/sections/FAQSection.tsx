@@ -132,8 +132,8 @@ export default function FAQSection({
   schema = true,
   mark = false,
   // The Q&A list keeps 16px above and 64px below of its own (room for its scroll fade), so the
-  // section pads 64 / 16 on desktop to land on the 80px rhythm; the height fits five questions.
-  pad = "section-y lg:h-[min(596px,100svh)] lg:min-h-[560px] lg:pb-4 lg:pt-16",
+  // section pads 144 / 96 on desktop to land on the 160px rhythm; the height fits five questions.
+  pad = "section-y lg:h-[calc(min(596px,100svh)+160px)] lg:min-h-[720px] lg:pb-24 lg:pt-36",
 }: {
   eyebrow?: string;
   headingLines?: string[];

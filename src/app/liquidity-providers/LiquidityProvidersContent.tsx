@@ -44,6 +44,7 @@ export default function LiquidityProvidersContent() {
           (scene and steps only) */}
       <Section>
         <SectionHeader
+          className="mb-[60px] lg:mb-[84px]" // 50% more space under the heading than the default
           mark={false}
           eyebrow={steps.eyebrow}
           headingLines={[steps.heading]}

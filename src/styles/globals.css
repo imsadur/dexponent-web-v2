@@ -12,7 +12,7 @@
   }
 
   /* Section rhythm, the same on every page: each section keeps --section-y above and below its
-     content, so consecutive sections sit 2 x --section-y apart (96px on phones, 160px from
+     content, so consecutive sections sit 2 x --section-y apart (96px on phones, 320px from
      1024px up). Use these instead of per-section py-* values; a utility (pt-0, !pb-0) still
      overrides them where a section must butt against the next one. */
   .section-y {
@@ -31,7 +31,7 @@
 }
 @media (min-width: 1024px) {
   :root {
-    --section-y: 80px;
+    --section-y: 160px;
   }
 }
 

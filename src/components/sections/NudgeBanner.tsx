@@ -35,7 +35,7 @@ export default function NudgeBanner({
           whileInView={{ opacity: 1, y: 0 }}
           viewport={VIEWPORT}
           transition={{ duration: 0.9, ease: EASE }}
-          className={`relative flex min-h-[485px] w-full items-center justify-center overflow-hidden rounded-[12px] bg-[#040216] px-4 py-16 sm:px-6`}
+          className={`relative flex min-h-[606px] w-full items-center justify-center overflow-hidden rounded-[12px] bg-[#040216] px-4 py-16 sm:px-6`}
         >
           {/* Gradient bars background (21st.dev reference) on the #040216 base. */}
           <GradientBars />
