@@ -122,14 +122,14 @@ export default function CommunitySupport({
       <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-4 lg:gap-6">
         {/* Featured: community */}
         <motion.div {...rise(0)} className="md:col-span-2 lg:row-span-2">
-          <div className="relative flex h-full flex-col gap-8 overflow-hidden rounded-[16px] bg-[#071e14] p-6 sm:p-8">
-            <div aria-hidden className="pointer-events-none absolute inset-0" style={{ background: "radial-gradient(70% 60% at 85% 0%, rgba(61,196,134,0.28), transparent 70%)" }} />
+          {/* Same deep green as the How it works path cards */}
+          <div className="relative flex h-full flex-col gap-8 overflow-hidden rounded-[16px] bg-[#01563e] p-6 sm:p-8">
             <div className="relative flex flex-col gap-3">
-              <span className="text-[14px] uppercase tracking-[0.06em] text-[#3dc486]">Community</span>
+              <span className="text-[14px] uppercase tracking-[0.06em] text-[#7dffae]">Community</span>
               <h3 className="text-[28px] font-semibold leading-[34px] tracking-normal text-white [font-family:inherit] [font-variation-settings:normal]">
                 Talk to LPs, managers and the team.
               </h3>
-              <p className="text-[16px] font-light leading-[26px] text-white/75">{CONTACT.community.lead} Pick your channel.</p>
+              <p className="text-[16px] font-light leading-[26px] text-white/80">{CONTACT.community.lead} Pick your channel.</p>
             </div>
             <div className="relative">
               <ChatThread />
@@ -140,8 +140,8 @@ export default function CommunitySupport({
                 <Letter3DButton
                   href={C.ctas.primary.href}
                   text={C.ctas.primary.text}
-                  icon="/images/hero/arrow-up-right-ink.svg"
-                  className="bg-[#3dc486] !flex-none"
+                  icon="/images/nudge/arrow-up-right-dark.svg"
+                  className="bg-white !flex-none"
                   textClassName="text-[#0d0f0f]"
                   sizeClassName="h-[48px] px-[24px] w-auto"
                   iconClassName="size-[22px]"
@@ -149,9 +149,9 @@ export default function CommunitySupport({
                 <Letter3DButton
                   href={C.ctas.secondary.href}
                   text={C.ctas.secondary.text}
-                  icon="/images/nudge/arrow-up-right-dark.svg"
-                  className="bg-white !flex-none"
-                  textClassName="text-[#0d0f0f] opacity-80"
+                  icon="/images/nudge/arrow-up-right-light.svg"
+                  className="bg-[#0d0f0f] !flex-none"
+                  textClassName="text-white"
                   sizeClassName="h-[48px] px-[24px] w-auto"
                   iconClassName="size-[22px]"
                 />

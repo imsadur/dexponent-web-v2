@@ -63,7 +63,7 @@ export default function FrostedCardSection({
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-60px" }}
               transition={{ duration: 0.85, ease: EASE, delay: 0.08 * i }}
-              className="group/frost relative isolate flex min-h-[320px] flex-col justify-between gap-10 overflow-hidden rounded-[16px] bg-white/[0.05] p-6 backdrop-blur-xl transition-colors [@media(pointer:coarse)]:bg-[#1a1d1d]/[0.92] [@media(pointer:coarse)]:backdrop-blur-none duration-500 hover:bg-white/[0.08] sm:min-h-[400px] lg:p-8"
+              className="group/frost relative isolate flex min-h-[320px] flex-col justify-between gap-10 overflow-hidden rounded-[16px] bg-[#01563e]/80 p-6 backdrop-blur-xl transition-colors [@media(pointer:coarse)]:bg-[#01563e]/[0.95] [@media(pointer:coarse)]:backdrop-blur-none duration-500 hover:bg-[#01563e]/90 sm:min-h-[400px] lg:p-8"
             >
               <span
                 aria-hidden
@@ -72,7 +72,7 @@ export default function FrostedCardSection({
               <div className="text-[64px] font-light leading-none tabular-nums text-white lg:text-[72px]">{card.mark}</div>
               <div className="flex flex-col gap-3">
                 <h3 className="text-[20px] font-medium uppercase leading-[26px] tracking-[0.02em] text-white lg:text-[22px] lg:leading-[30px]">{card.title}</h3>
-                <p className="text-[15px] font-light leading-[24px] text-white/65">{card.body}</p>
+                <p className="text-[15px] font-light leading-[24px] text-white/80">{card.body}</p>
               </div>
             </motion.li>
           ))}
