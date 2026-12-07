@@ -16,6 +16,7 @@ import { CoveredContext } from "../../lib/covered";
 // element reports its stuck position, which would freeze the progress.
 
 const STEP_PX = 14; // each card sticks a little lower than the one before, so their edges peek out
+const BOTTOM_GAP = 24; // room kept under a stuck card
 
 function StackItem({
   children,
@@ -23,12 +24,14 @@ function StackItem({
   last,
   next,
   top,
+  maxLift = 0,
 }: {
   children: React.ReactNode;
   index: number;
   last: boolean;
   next: React.RefObject<HTMLDivElement | null>;
   top?: number;
+  maxLift?: number;
 }) {
   const reduce = useReducedMotion();
   const [stack, setStack] = useState(false);
@@ -40,6 +43,26 @@ function StackItem({
     return () => mq.removeEventListener("change", update);
   }, []);
   const still = last || !!reduce || !stack;
+  // A card taller than the room under the stick line sticks up to maxLift px higher (only its
+  // own top padding slides under the pinned header), so its bottom stays on screen.
+  const self = useRef<HTMLDivElement>(null);
+  const [lift, setLift] = useState(0);
+  useEffect(() => {
+    const el = self.current;
+    if (!el || !maxLift) return;
+    const update = () => {
+      const base = (top ?? 124) + index * STEP_PX;
+      setLift(Math.max(0, Math.min(maxLift, base + el.offsetHeight + BOTTOM_GAP - window.innerHeight)));
+    };
+    update();
+    const ro = new ResizeObserver(update);
+    ro.observe(el);
+    window.addEventListener("resize", update);
+    return () => {
+      ro.disconnect();
+      window.removeEventListener("resize", update);
+    };
+  }, [top, index, maxLift]);
   // 0 when the next card enters from the bottom of the viewport, 1 when it reaches the top (or,
   // under a pinned header, the line the cards stick at).
   const { scrollYProgress } = useScroll({ target: next, offset: ["start end", top ? `start ${top}px` : "start start"] });
@@ -52,7 +75,8 @@ function StackItem({
 
   return (
     <motion.div
-      style={{ top: `calc(var(--stack-top) + ${index * STEP_PX}px)`, scale: still ? 1 : scale, transformOrigin: "50% 0%" }}
+      ref={self}
+      style={{ top: `calc(var(--stack-top) + ${index * STEP_PX - lift}px)`, scale: still ? 1 : scale, transformOrigin: "50% 0%" }}
       className="relative lg:sticky"
     >
       <CoveredContext.Provider value={!still && covered}>{children}</CoveredContext.Provider>
@@ -68,10 +92,12 @@ export default function StackedCards({
   children,
   className = "",
   top,
+  maxLift,
 }: {
   children: React.ReactNode;
   className?: string;
   top?: number; // px from the viewport top where cards stick (desktop), e.g. below a pinned header
+  maxLift?: number; // how far a too-tall card may stick above that line (keep ≤ its top padding)
 }) {
   const items = React.Children.toArray(children);
   const rootRef = useRef<HTMLDivElement>(null);
@@ -89,7 +115,7 @@ export default function StackedCards({
         <React.Fragment key={i}>
           {/* Zero-height marker; it pulls itself back by one gap so the spacing stays the same. */}
           {i > 0 && <div ref={markers.current[i]} aria-hidden className="-mt-6 h-0 lg:-mt-10" />}
-          <StackItem index={i} last={i === items.length - 1} next={i < items.length - 1 ? markers.current[i + 1] : rootRef} top={top}>
+          <StackItem index={i} last={i === items.length - 1} next={i < items.length - 1 ? markers.current[i + 1] : rootRef} top={top} maxLift={maxLift}>
             {child}
           </StackItem>
         </React.Fragment>

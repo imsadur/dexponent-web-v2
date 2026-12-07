@@ -94,7 +94,7 @@ function RecordFeed() {
   }, [reduce]);
   const rows = [0, 1, 2].map((o) => ({ n: head - o, ...FEED[(((head - o) % FEED.length) + FEED.length) % FEED.length] }));
   return (
-    <div className="absolute inset-0 flex flex-col justify-center gap-3 p-4 sm:p-6">
+    <div className="absolute inset-0 flex flex-col justify-center gap-3 p-4 sm:p-6 [@container(max-height:230px)]:gap-2 [@container(max-height:230px)]:py-3">
       <div className="flex items-center justify-between text-[12px] uppercase tracking-[0.08em] text-white/50">
         <span className="flex items-center gap-2">
           <span className="live-dot text-[9px] text-[#3dc486]" aria-hidden>●</span> Onchain record
@@ -111,7 +111,8 @@ function RecordFeed() {
               animate={{ opacity: 1 - i * 0.25, y: 0, filter: "blur(0px)" }}
               exit={{ opacity: 0, y: 12 }}
               transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-              className="flex items-center justify-between gap-4 rounded-[10px] border border-white/[0.07] bg-[#071a12]/80 px-4 py-[10px] font-mono text-[12px] sm:text-[14px]"
+              // a short stage (the pinned desktop panel on smaller screens) shows two rows
+              className={`flex items-center justify-between gap-4 rounded-[10px] border border-white/[0.07] bg-[#071a12]/80 px-4 py-[10px] font-mono text-[12px] sm:text-[14px] ${i === 2 ? "[@container(max-height:230px)]:hidden" : ""}`}
             >
               <span className="flex items-center gap-3 text-white/85">
                 <span className="size-2 shrink-0 rounded-full" style={{ backgroundColor: r.c, boxShadow: `0 0 8px ${r.c}` }} />
@@ -160,13 +161,14 @@ function Panel({ index, dir, desktop }: PanelArgs) {
       exit="exit"
       id={`roles-panel-${index}`}
       aria-labelledby={`role-${index}`}
-      className="flex w-full flex-col gap-6 [grid-area:1/1]"
+      className="flex w-full flex-col gap-6 [grid-area:1/1] lg:h-full"
     >
       <motion.div
         variants={visual}
-        className="relative w-full"
-        // 25% taller than the first cut: 1.25 × clamp(190px, 100svh − 590px, 330px)
-        style={desktop ? { height: "clamp(238px, calc(125svh - 737px), 412px)", maxWidth: "100%" } : { aspectRatio: "32 / 25" }}
+        // Desktop: fills the stage height left after the copy (the pinned section keeps 160px
+        // padding above and below), between 150px and 412px.
+        className={`relative w-full ${desktop ? "max-h-[412px] min-h-[150px] flex-1" : ""}`}
+        style={desktop ? undefined : { aspectRatio: "32 / 25" }}
       >
         <motion.div variants={zoom} className="size-full">
           <Stage index={index} />
@@ -191,11 +193,11 @@ function Panel({ index, dir, desktop }: PanelArgs) {
           </motion.p>
         ))}
         {role.items && (
-          <ul className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+          <ul className="flex flex-col">
             {role.items.map((it) => (
-              <motion.li key={it.title} variants={line} className="flex flex-col gap-1 border-t border-white/[0.1] pt-3">
-                <span className="text-[15px] font-semibold leading-[20px] text-white">{it.title}</span>
-                <span className="text-[14px] font-light leading-[20px] text-white/70">{it.body}</span>
+              <motion.li key={it.title} variants={line} className="grid grid-cols-1 gap-1 border-t border-white/[0.1] py-3 last:pb-0 sm:grid-cols-[200px_minmax(0,1fr)] sm:gap-4">
+                <span className="text-[16px] font-semibold leading-[26px] text-white">{it.title}</span>
+                <span className="text-[16px] leading-[26px] text-white/80">{it.body}</span>
               </motion.li>
             ))}
           </ul>

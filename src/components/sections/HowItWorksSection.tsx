@@ -148,6 +148,7 @@ const PathCard = ({
   return (
     <article
       ref={ref}
+      data-path-card
       className={`group/path flex flex-col gap-6 overflow-hidden rounded-[16px] pb-[44px] sm:pb-[57px] ${t.card} lg:gap-7 lg:px-8 ${bare ? "pt-9 sm:pt-[57px]" : ""}`}
     >
       {/* Title row: who this path is for, with its CTA on the right (below on phones). */}
@@ -189,7 +190,7 @@ const PathCard = ({
       )}
 
       {/* Scene left, steps right (desktop); scene then a sideways row of steps (phones). */}
-      <div className="flex flex-col gap-6 lg:grid lg:grid-cols-[1.25fr_1fr] lg:items-stretch lg:gap-10">
+      <div className="flex flex-col gap-6 lg:grid lg:grid-cols-[1.1fr_1fr] lg:items-stretch lg:gap-10">
         <Visual kind={kind} step={active} play={inView} hold={hold || !!reduceMotion} onStepEnd={next} noGL={noGL} onFail={() => setNoGL(true)} />
         <div className="px-5 sm:px-8 lg:hidden">
           <HorizontalStepTimeline {...timeline} />
@@ -206,7 +207,9 @@ const PathCard = ({
 // pinned header sits above them.
 export function HowItWorksCards({ top }: { top?: number }) {
   return (
-    <StackedCards top={top}>
+    // maxLift: a card too tall for the screen may tuck up to 56px of its 57px top padding under
+    // the pinned header, so its bottom stays visible.
+    <StackedCards top={top} maxLift={56}>
       <PathCard path={HOW_IT_WORKS.managers} kind="managers" tone="dark" />
       <PathCard path={HOW_IT_WORKS.lps} kind="lps" tone="dark" />
     </StackedCards>
@@ -221,18 +224,45 @@ export function LpPathCard() {
 
 // Desktop: the header is pinned (an opaque band from the top of the viewport, the floating nav
 // above it) while the cards stack under it; the cards stick right below the band, measured live.
-// The band carries the section's top padding so the layout is unchanged; it releases with the
-// section. Phones: no stacking, nothing pinned.
+// The band carries the section's 160px top padding in flow, but once stuck it slides up so only
+// STUCK_GAP of it stays above the eyebrow, leaving the cards as much of the screen as possible.
+// It releases the moment the second card reaches its place (the band sticks inside a rail that
+// ends just above that card), so from there the header and the last card scroll up together
+// instead of the card sliding under the band. Phones: no stacking, nothing pinned.
+const STUCK_GAP = 72; // keep in sync with lg:top-[calc(72px-var(--section-y))] below
+const STACK_STEP = 14; // StackedCards: each card sticks this much lower than the one before
 export default function HowItWorksSection() {
+  const boxRef = useRef<HTMLDivElement>(null);
   const headRef = useRef<HTMLDivElement>(null);
   const [top, setTop] = useState<number>();
+  // Desktop: rail = how far down the band may stay pinned (to just above the last card's stick
+  // line); head = the band's in-flow height, kept by a spacer while the band sits in the rail.
+  const [rail, setRail] = useState<{ h: number; head: number } | null>(null);
   useEffect(() => {
-    const el = headRef.current;
-    if (!el) return;
+    const box = boxRef.current;
+    const head = headRef.current;
+    if (!box || !head) return;
     const mq = window.matchMedia("(min-width: 1024px)");
-    const update = () => setTop(mq.matches ? Math.round(el.getBoundingClientRect().height) : undefined);
+    const update = () => {
+      if (!mq.matches) {
+        setTop(undefined);
+        setRail(null);
+        return;
+      }
+      const h = head.offsetHeight;
+      // Stuck, the band slides up by its top padding less STUCK_GAP; the cards stick right under
+      // what stays visible of it.
+      setTop(Math.round(h - (parseFloat(getComputedStyle(head).paddingTop) - STUCK_GAP)));
+      // The last card never sticks, so its box is its in-flow position.
+      const cards = box.querySelectorAll("[data-path-card]");
+      const last = cards[cards.length - 1]?.parentElement;
+      if (!last) return;
+      setRail({ h: Math.round(last.getBoundingClientRect().top - box.getBoundingClientRect().top - STACK_STEP), head: h });
+    };
+    update();
     const ro = new ResizeObserver(update);
-    ro.observe(el);
+    ro.observe(box);
+    ro.observe(head);
     mq.addEventListener("change", update);
     return () => {
       ro.disconnect();
@@ -242,15 +272,20 @@ export default function HowItWorksSection() {
 
   return (
     <section id="how-it-works" aria-labelledby="how-it-works-heading" className={`${GeistSans.className} relative overflow-x-clip bg-[#0d0f0f] section-b`}>
-      <div className="page-container">
-        {/* The band's background runs the full window width so the cards (and their shadow) slide
-            fully under it. */}
-        <div
-          ref={headRef}
-          className="section-t pb-[60px] lg:sticky lg:top-0 lg:z-20 lg:isolate lg:pb-12 lg:before:absolute lg:before:inset-y-0 lg:before:left-1/2 lg:before:-z-10 lg:before:w-screen lg:before:-translate-x-1/2 lg:before:bg-[#0d0f0f] lg:before:content-['']"
-        >
-          <SectionHeader mark={false} id="how-it-works-heading" eyebrow={HOW_IT_WORKS.eyebrow} headingLines={HOW_IT_WORKS.headingLines} className="" />
+      <div ref={boxRef} className="page-container relative">
+        {/* Rail (desktop): spans the top of the section down to just above the last card, so the
+            pinned band lets go as that card arrives. Click-through except for the band. */}
+        <div className="pointer-events-none lg:absolute lg:inset-x-6 lg:top-0" style={rail ? { height: rail.h } : undefined}>
+          {/* The band's background runs the full window width so the cards (and their shadow)
+              slide fully under it. */}
+          <div
+            ref={headRef}
+            className="pointer-events-auto section-t pb-[60px] lg:sticky lg:top-[calc(72px-var(--section-y))] lg:z-20 lg:isolate lg:pb-12 lg:before:absolute lg:before:inset-y-0 lg:before:left-1/2 lg:before:-z-10 lg:before:w-screen lg:before:-translate-x-1/2 lg:before:bg-[#0d0f0f] lg:before:content-['']"
+          >
+            <SectionHeader mark={false} id="how-it-works-heading" eyebrow={HOW_IT_WORKS.eyebrow} headingLines={HOW_IT_WORKS.headingLines} className="" />
+          </div>
         </div>
+        {rail && <div aria-hidden style={{ height: rail.head }} />}
 
         <HowItWorksCards top={top} />
       </div>

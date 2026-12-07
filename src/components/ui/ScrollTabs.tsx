@@ -60,7 +60,7 @@ type Props = {
   eyebrow: string;
   labels: string[];
   accents: string[];
-  renderPanel: (a: PanelArgs) => React.ReactNode; // must render a motion element with initial/animate/exit = "initial"/"enter"/"exit" and [grid-area:1/1]
+  renderPanel: (a: PanelArgs) => React.ReactNode; // must render a motion element with initial/animate/exit = "initial"/"enter"/"exit" and [grid-area:1/1]; on desktop it gets the full stage height (h-full) to fill
   panelMaxWidth?: number;
   // Desktop: list and panel as one block centred on the page (max 1152px, panel at its right
   // edge) instead of two halves of the full-width container.
@@ -111,7 +111,7 @@ function NameList({ id, labels, accents, active, onSelect, lg }: { id: string; l
 
 function PanelStack({ active, dir, desktop, accent, renderPanel }: { active: number; dir: number; desktop: boolean; accent: string; renderPanel: Props["renderPanel"] }) {
   return (
-    <div className="relative">
+    <div className="relative h-full">
       {/* Accent glow behind the panel; its colour eases between items. */}
       <div
         aria-hidden
@@ -119,7 +119,7 @@ function PanelStack({ active, dir, desktop, accent, renderPanel }: { active: num
         style={{ backgroundColor: accent }}
       />
       {/* Entering and exiting panels share one grid cell so the swap never jumps. */}
-      <div className="relative grid">
+      <div className="relative grid h-full grid-rows-[minmax(0,1fr)]">
         <AnimatePresence initial={false}>
           <React.Fragment key={active}>{renderPanel({ index: active, dir, desktop })}</React.Fragment>
         </AnimatePresence>
@@ -166,12 +166,14 @@ function Pinned(p: Props) {
   return (
     <div ref={trackRef} className="relative" style={{ height: `calc(100svh + ${n * (p.segmentVh ?? 85)}svh)` }}>
       <div className="sticky top-0 h-svh overflow-hidden">
-        <div className="page-container flex h-full items-center pb-[90px] pt-[100px]">
+        {/* The site's 160px section padding above and below (less on short screens, so the content
+            still fits); the panel fills the height between, its visual taking up the slack. */}
+        <div className="page-container flex h-full items-stretch py-[clamp(64px,calc((100svh-560px)/2),var(--section-y))]">
           <div
             className={
               p.centered
-                ? "mx-auto grid w-full max-w-[1152px] grid-cols-[minmax(0,1fr)_auto] items-start gap-16"
-                : "grid w-full grid-cols-2 items-start"
+                ? "mx-auto grid w-full max-w-[1152px] grid-cols-[minmax(0,1fr)_auto] items-stretch gap-16"
+                : "grid w-full grid-cols-2 items-stretch"
             }
           >
             <div className={`flex flex-col gap-[72px] ${p.centered ? "" : "pr-10"}`}>

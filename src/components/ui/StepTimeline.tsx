@@ -143,7 +143,7 @@ export default function StepTimeline({
   return (
     <ol className="relative flex flex-col" onMouseLeave={onRelease}>
       {/* Rail: faint track plus a green fill that follows the active step. Runs node centre to node centre. */}
-      <span aria-hidden className={`absolute left-[15px] w-px ${t.rail} ${compact ? "bottom-[28px] top-[28px]" : "bottom-[34px] top-[34px]"}`}>
+      <span aria-hidden className={`absolute left-[15px] w-px ${t.rail} ${compact ? "bottom-[26px] top-[26px]" : "bottom-[34px] top-[34px]"}`}>
         <motion.span
           className={`absolute inset-x-0 top-0 block h-full origin-top bg-gradient-to-b ${t.fillV}`}
           initial={{ scaleY: 0 }}
@@ -168,7 +168,7 @@ export default function StepTimeline({
               onFocus={() => onSelect(i)}
               onBlur={onRelease}
               aria-current={current ? "step" : undefined}
-              className={`relative flex w-full items-start gap-4 rounded-[10px] ${compact ? "py-[12px]" : "py-[18px]"} pr-3 text-left outline-none transition-colors duration-300 focus-visible:ring-1 ${t.ring} ${
+              className={`relative flex w-full items-start gap-4 rounded-[10px] ${compact ? "py-[10px]" : "py-[18px]"} pr-3 text-left outline-none transition-colors duration-300 focus-visible:ring-1 ${t.ring} ${
                 current ? t.hover : ""
               }`}
             >

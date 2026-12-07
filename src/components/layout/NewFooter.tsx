@@ -128,7 +128,7 @@ const Footer = () => {
                     viewport={VIEWPORT}
                     transition={{ duration: 0.5, delay: col * 0.08 + (i + 1) * 0.06 }}
                   >
-                    <RollLink text={link.label} href={link.href} {...externalProps(link.href)} />
+                    <RollLink text={link.label} href={link.href} className="!opacity-100 transition-colors duration-300 hover:text-white" {...externalProps(link.href)} />
                   </motion.li>
                 ))}
               </ul>

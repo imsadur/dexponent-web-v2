@@ -60,12 +60,14 @@ function Panel({ index, dir, desktop }: PanelArgs) {
       exit="exit"
       id={`dtf-types-panel-${index}`}
       aria-labelledby={`dtf-type-${type.id}`}
-      className="flex w-full flex-col gap-6 [grid-area:1/1]"
+      className="flex w-full flex-col gap-6 [grid-area:1/1] lg:h-full"
     >
       <motion.div
         variants={visual}
-        className="relative w-full"
-        style={desktop ? { height: "clamp(240px, calc(100svh - 510px), 445px)" } : { aspectRatio: "515 / 445" }}
+        // Desktop: fills the stage height left after the copy (160px section padding above and
+        // below), between 180px and 445px.
+        className={`relative w-full ${desktop ? "max-h-[445px] min-h-[180px] flex-1" : ""}`}
+        style={desktop ? undefined : { aspectRatio: "515 / 445" }}
       >
         <motion.div variants={zoom} className="size-full">
           <Visual id={type.id} accent={meta.accent} />
@@ -85,7 +87,7 @@ function Panel({ index, dir, desktop }: PanelArgs) {
             {type.name}
           </motion.h3>
         </div>
-        <motion.p variants={line} className="text-[16px] leading-[26px] text-white/80 lg:min-h-[84px] lg:text-[18px] lg:leading-[28px]">
+        <motion.p variants={line} className="text-[16px] leading-[26px] text-white/80 lg:text-[18px] lg:leading-[28px]">
           {type.description}
         </motion.p>
         <ul className="flex flex-col gap-[6px]">
