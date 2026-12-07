@@ -5,9 +5,10 @@ import { motion } from "framer-motion";
 import { EASE } from "../ui/SectionHeading";
 import { Chip, CYAN, G, MINT, MUTED, PURPLE, TEXT, loopT } from "./graphicKit";
 
-// Animated graphics for the "Built for people like you" persona tabs (400 × 280 SVGs, one per
-// persona). They show the idea, never performance: no prices, returns or real figures, and the
-// charts are marked Illustrative. PersonaTabs mounts a graphic once the panel is on screen and
+// Animated graphics for the "Built for people like you" persona tabs, one per persona: drawn on a
+// 400 × 280 grid and shown cropped to the 360 × 240 frame, so the frame edge is the graphic edge.
+// They show the idea, never performance: no prices, returns or real figures, and the charts are
+// marked Illustrative. PersonaTabs mounts a graphic once the panel is on screen and
 // again on every tab switch, so the entrance plays each time; play = false (reduced motion) skips
 // the looping motion.
 
@@ -26,12 +27,12 @@ const draw = (delay: number, duration = 1.2) => ({
 });
 
 function Frame({ x = 20, y = 20, w = 360, h = 240 }: { x?: number; y?: number; w?: number; h?: number }) {
-  return <rect x={x} y={y} width={w} height={h} rx="16" fill="rgba(255,255,255,0.035)" />;
+  return <rect x={x} y={y} width={w} height={h} rx="11" fill="rgba(255,255,255,0.035)" />;
 }
 
 function Svg({ children, label }: { children: React.ReactNode; label: string }) {
   return (
-    <svg viewBox="0 0 400 280" className="size-full" role="img" aria-label={label}>
+    <svg viewBox="20 20 360 240" className="size-full" role="img" aria-label={label}>
       {children}
     </svg>
   );

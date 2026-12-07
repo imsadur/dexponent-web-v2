@@ -685,6 +685,37 @@ export const FAQ = [
   },
 ];
 
+// LP / investor FAQ (Liquidity Providers page): the questions people ask before putting money in a
+// strategy vault, answered from the Dexponent docs v0.99 (LP guide, fees and costs, beta scope and
+// risks, how the protocol works, getting started).
+export const LP_FAQ = [
+  {
+    question: "How do I deposit into a DTF?",
+    answer:
+      "Connect your wallet on Base mainnet and hold the DTF's accepted deposit asset plus a little ETH on Base for gas. Open the DTF in the app, enter an amount and review the estimated shares and costs. Approve the token spend if asked (an approval alone does not deposit), then confirm the deposit and wait for its confirmed status before checking your share balance.",
+  },
+  {
+    question: "What do I own after depositing, and how does my value change?",
+    answer:
+      "You receive DTF shares: proportional participation in that vault, not a fixed-value receipt. Their value follows the DTF's net asset value (NAV) per share, after trading results and costs. If a DTF's NAV rises from 10,000 to 11,000 USDC with 10,000 shares, each share moves from about 1.00 to 1.10 USDC; if NAV falls, so does your share value.",
+  },
+  {
+    question: "Can I withdraw at any time?",
+    answer:
+      "You can request a redemption of your shares for the available base asset, but the beta makes no instant-withdrawal promise. Spot and Index redemptions depend on liquidity and execution and may need a refreshed quote. Perpetual redemptions can create a pending USDC claim that settles in parts. Lock periods, pauses or a stale valuation can also block an action.",
+  },
+  {
+    question: "What fees will I pay?",
+    answer:
+      "Managers earn a performance fee on gains above the DTF's high-water mark, so a recovery to a previous peak is not charged twice. It is taken by minting fee shares, which dilutes existing holders rather than charging your wallet. You also pay network gas, trading fees and slippage, and for Perpetual DTFs funding. Rates are set per DTF: check its configuration before depositing.",
+  },
+  {
+    question: "Is my capital protected? What are the main risks?",
+    answer:
+      "No. There is no principal protection, insurance or guaranteed return, and a DTF can lose money. Key risks are market and strategy losses, smart contract and integration issues, manager and admin control during the beta, liquidity and slippage, stale valuations, and for Perpetual DTFs leverage, liquidation and funding. The beta uses real assets, so start with an amount you are comfortable testing.",
+  },
+];
+
 // ============================================================================
 // FINAL CTA
 // ============================================================================

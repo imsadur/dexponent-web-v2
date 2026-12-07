@@ -64,7 +64,7 @@ const Visual = ({
   onFail: () => void;
 }) => (
   <div
-    className="relative aspect-[4/3] w-full overflow-hidden [container-type:size] sm:aspect-[16/9] lg:aspect-auto lg:h-full lg:min-h-[400px] lg:rounded-[12px]"
+    className="relative aspect-[4/3] w-full overflow-hidden [container-type:size] sm:aspect-[16/9] lg:aspect-auto lg:h-full lg:min-h-[400px] lg:rounded-[var(--radius-graphic)]"
     // Stage green kept a step lighter than the #0D0F0F section so the edge-to-edge thumbnail
     // reads as its own panel instead of melting into the page.
     style={{

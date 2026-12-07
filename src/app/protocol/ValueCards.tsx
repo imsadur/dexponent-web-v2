@@ -170,7 +170,7 @@ function ValueRow({ item, index }: { item: (typeof PROTOCOL.valueProps)[number];
         whileInView={{ opacity: 1, y: 0, scale: 1 }}
         viewport={{ once: true, margin: "-60px" }}
         transition={{ duration: 0.95, ease: EASE, delay: 0.1 }}
-        className={`group/value relative aspect-[5/4] overflow-hidden rounded-[24px] bg-[linear-gradient(180deg,#0c2219_0%,#07140e_100%)] ${flip ? "lg:order-1" : ""}`}
+        className={`group/value radius-graphic relative aspect-[5/4] overflow-hidden bg-[linear-gradient(180deg,#0c2219_0%,#07140e_100%)] ${flip ? "lg:order-1" : ""}`}
       >
         <span aria-hidden className="pointer-events-none absolute left-6 top-5 z-10 text-[14px] tabular-nums text-white/40">
           {String(index + 1).padStart(2, "0")}

@@ -208,7 +208,7 @@ function MissionSection() {
           {/* Scene */}
           <motion.div
             {...fadeUp(0.15)}
-            className="relative mx-auto aspect-[430/580] w-full max-w-[430px] overflow-hidden rounded-[12px] bg-[#01f976] lg:aspect-auto lg:min-h-[520px] lg:max-w-none"
+            className="radius-graphic relative mx-auto aspect-[430/580] w-full max-w-[430px] overflow-hidden bg-[#01f976] lg:aspect-auto lg:min-h-[520px] lg:max-w-none"
           >
             {/* Figma "Neon Glass Security Stack" on its own bright green field (no border). The
                 static artwork is shown while the texture loads and without WebGL. */}

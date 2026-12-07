@@ -25,7 +25,7 @@ function Visual({ id, accent }: { id: string; accent: string }) {
   const [noGL, setNoGL] = useState(false);
   const src = DTF_TYPES_SHOWCASE.images[id];
   return (
-    <div className="relative size-full overflow-hidden rounded-[12px] bg-[#041a11] [container-type:size]">
+    <div className="radius-graphic relative size-full overflow-hidden bg-[#041a11] [container-type:size]">
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0"

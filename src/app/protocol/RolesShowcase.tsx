@@ -131,7 +131,7 @@ function RecordFeed() {
 function Stage({ index }: { index: number }) {
   return (
     <div
-      className="relative size-full overflow-hidden rounded-[12px] [container-type:size]"
+      className="radius-graphic relative size-full overflow-hidden [container-type:size]"
       style={{ background: "radial-gradient(ellipse 60% 75% at 50% 50%, #0a2a1e 0%, #06180f 55%, #04100b 100%)" }}
     >
       <div

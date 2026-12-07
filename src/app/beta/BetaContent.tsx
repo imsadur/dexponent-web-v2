@@ -21,7 +21,7 @@ function ReturnsVisual() {
   const [noGL, setNoGL] = useState(false);
   return (
     // Same surface as the LP page's MarketAdaptCard: deep green, 24px radius, faint grid, corner glow.
-    <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[24px] bg-[#01563e]">
+    <div className="radius-graphic relative aspect-[4/3] w-full overflow-hidden bg-[#01563e]">
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0 opacity-[0.07]"

@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { HOW_IT_WORKS, LP_PAGE } from "../../lib/content";
+import { HOW_IT_WORKS, LP_FAQ, LP_PAGE } from "../../lib/content";
 import { ChainLightField } from "../../components/effects/lazy";
 import { PageHero, Section } from "../../components/page/PagePrimitives";
 import { SectionHeader } from "../../components/ui/SectionHeading";
@@ -9,6 +9,7 @@ import Letter3DButton from "../../components/ui/Letter3DButton";
 import MarketAdaptCard from "../../components/sections/MarketAdaptCard";
 import SplitCopy from "../../components/ui/SplitCopy";
 import { LpPathCard } from "../../components/sections/HowItWorksSection";
+import FAQSection from "../../components/sections/FAQSection";
 import NudgeBanner from "../../components/sections/NudgeBanner";
 import EcosystemSection from "../../components/sections/EcosystemSection";
 
@@ -68,6 +69,14 @@ export default function LiquidityProvidersContent() {
       <Section>
         <SplitCopy eyebrow={subscribe.eyebrow} heading={subscribe.heading} body={subscribe.body} tagline={subscribe.tagline} visual={<MarketAdaptCard />} />
       </Section>
+
+      {/* Investor questions, answered from the docs (same section as the homepage FAQ) */}
+      <FAQSection
+        eyebrow="Before you deposit"
+        headingLines={["Know before", "you invest."]}
+        lead="Straight answers for LPs on depositing, withdrawing, fees and risk, from the Dexponent docs."
+        items={LP_FAQ}
+      />
 
       <NudgeBanner content={banner} />
     </>

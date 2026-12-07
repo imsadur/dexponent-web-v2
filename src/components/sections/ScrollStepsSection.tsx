@@ -29,7 +29,7 @@ function StepCard({ step }: { step: ScrollStep }) {
         </h3>
         <p className="text-[16px] font-light leading-[26px] text-white/75">{step.body}</p>
       </div>
-      <div className="relative h-[204px] overflow-hidden rounded-[14px] bg-[#041a11]/70 sm:h-[240px]" aria-hidden>
+      <div className="radius-graphic relative h-[204px] overflow-hidden bg-[#041a11]/70 sm:h-[240px]" aria-hidden>
         <div className="pointer-events-none absolute inset-0" style={{ background: "radial-gradient(ellipse 60% 70% at 50% 50%, rgba(61,196,134,0.16), transparent 72%)" }} />
         <div className="relative mx-auto h-full max-w-[520px] px-2">
           <Graphic play={inView && !reduce} />
