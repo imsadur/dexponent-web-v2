@@ -2,6 +2,10 @@
 
 import { useEffect, useRef, useState } from "react";
 import { markLoaderDone } from "../../lib/loader";
+import { MARK, fitMark } from "../../lib/brand";
+
+// The loader artwork places the mark in this box of its 94×94 frame.
+const MARK_FIT = fitMark({ x: 20, y: 13, w: 54, h: 68.709 });
 
 // Port of "Dex Loader.html": the Dexponent mark fills with liquid while green and gold
 // streaks orbit it, over the warm/blue/green ring glow. Shown from the first paint (it is
@@ -120,11 +124,8 @@ export default function PageLoader() {
 
         <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
           <defs>
-            {/* the Dexponent mark (from white-dex-icon.svg), unchanged */}
-            <path
-              id="dexl-mark"
-              d="M38.6768 13C49.9669 13 58.6767 16.0001 64.8057 22C70.9346 27.9354 73.999 36.4191 73.999 47.4512C73.999 58.4188 70.9668 66.8702 64.9023 72.8057C58.9024 78.741 50.3544 81.709 39.2578 81.709H21.29C20.5776 81.7088 20.0002 81.1313 20 80.4189V24.8545L40.1074 46.332L25.8066 61.3867H33.1689L43.5762 49.5713H43.7881L53.6289 61.3867H65.8057L50.7266 44.7119L64.1777 30.4189H57.2393L47.3994 41.5195H47.1865L20.6572 13.165C20.8441 13.0597 21.0602 13 21.29 13H38.6768Z"
-            />
+            {/* the Dexponent mark of the active logo version (lib/brand), fitted to the original 54×68.7 box */}
+            <path id="dexl-mark" transform={MARK_FIT} d={MARK.d} />
             <clipPath id="dexl-clip">
               <use href="#dexl-mark" />
             </clipPath>
@@ -139,9 +140,10 @@ export default function PageLoader() {
             <mask id="dexl-mask" maskUnits="userSpaceOnUse" x="20" y="13" width="54" height="69" style={{ maskType: "alpha" }}>
               <use href="#dexl-mark" fill="#fff" />
             </mask>
-            <linearGradient id="dexl-grad" x1="38.0862" y1="23.8244" x2="56.3412" y2="54.3257" gradientUnits="userSpaceOnUse">
-              <stop stopColor="#098C60" />
-              <stop offset="1" stopColor="#42FBA6" />
+            <linearGradient id="dexl-grad" x1={MARK.green.grad[0]} y1={MARK.green.grad[1]} x2={MARK.green.grad[2]} y2={MARK.green.grad[3]} gradientUnits="userSpaceOnUse">
+              {MARK.green.stops.map(([o, c]) => (
+                <stop key={o} offset={o} stopColor={String(c)} />
+              ))}
             </linearGradient>
           </defs>
 
@@ -170,7 +172,7 @@ export default function PageLoader() {
             <g className="reveal">
               <use href="#dexl-mark" fill="#3DC486" />
               <g mask="url(#dexl-mask)">
-                <path d="M18.3871 11.0647L75.8059 72.0318L74.8382 12.355L18.3871 11.0647Z" fill="url(#dexl-grad)" />
+                <path transform={MARK_FIT} d={MARK.overlay} fill="url(#dexl-grad)" />
               </g>
             </g>
           </g>

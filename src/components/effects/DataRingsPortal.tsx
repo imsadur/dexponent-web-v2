@@ -13,6 +13,7 @@
 import React, { useEffect, useRef } from "react";
 import { releaseWhenDetached } from "../../lib/webgl";
 import { capDpr } from "../../lib/perf";
+import { BRAND } from "../../lib/brand";
 
 const VS = `#version 300 es
 in vec2 p; void main(){ gl_Position = vec4(p, 0.0, 1.0); }`;
@@ -185,7 +186,7 @@ export default function DataRingsPortal({ className = "" }: { className?: string
             }}
           />
           <div className="absolute inset-[11%] rounded-full border border-white/[0.06]" />
-          <img src="/images/brand/dex_logo_icon_green.svg" alt="" className="absolute left-1/2 top-1/2 w-[46%] -translate-x-1/2 -translate-y-1/2 drop-shadow-[0_0_18px_rgba(61,196,134,0.55)]" />
+          <img src={BRAND.icon} alt="" className="absolute left-1/2 top-1/2 w-[46%] -translate-x-1/2 -translate-y-1/2 drop-shadow-[0_0_18px_rgba(61,196,134,0.55)]" />
           {/* lens-flare glint on the rim */}
           <div className="dex-portal-glint absolute right-[10%] top-[12%] size-[26%]">
             <div className="absolute left-1/2 top-1/2 size-[40%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-white blur-[3px]" />

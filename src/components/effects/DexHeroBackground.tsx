@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import type { MotionValue } from "framer-motion";
 import { releaseWhenDetached } from "../../lib/webgl";
 import { capDpr, isCoarsePointer, isLowPower } from "../../lib/perf";
+import { BRAND } from "../../lib/brand";
 import { attrib, buffer, compose, createProgram, getGL, icosphere, mat3Of, multiply, perspective, translation, uniforms } from "../../lib/gl";
 
 // Port of "Dex Hero Animation (no stripes).html", kept as authored: the warm/cool ring glow,
@@ -32,8 +33,6 @@ uniform mat3 normalMatrix;
 #define normal position
 `;
 
-const LOGO_SVG =
-  "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iOTQiIGhlaWdodD0iOTQiIHZpZXdCb3g9IjAgMCA5NCA5NCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZD0iTTM4LjY3NjggMTNDNDkuOTY2OSAxMyA1OC42NzY3IDE2LjAwMDEgNjQuODA1NyAyMkM3MC45MzQ2IDI3LjkzNTQgNzMuOTk5IDM2LjQxOTEgNzMuOTk5IDQ3LjQ1MTJDNzMuOTk5IDU4LjQxODggNzAuOTY2OCA2Ni44NzAyIDY0LjkwMjMgNzIuODA1N0M1OC45MDI0IDc4Ljc0MSA1MC4zNTQ0IDgxLjcwOSAzOS4yNTc4IDgxLjcwOUgyMS4yOUMyMC41Nzc2IDgxLjcwODggMjAuMDAwMiA4MS4xMzEzIDIwIDgwLjQxODlWMjQuODU0NUw0MC4xMDc0IDQ2LjMzMkwyNS44MDY2IDYxLjM4NjdIMzMuMTY4OUw0My41NzYyIDQ5LjU3MTNINDMuNzg4MUw1My42Mjg5IDYxLjM4NjdINjUuODA1N0w1MC43MjY2IDQ0LjcxMTlMNjQuMTc3NyAzMC40MTg5SDU3LjIzOTNMNDcuMzk5NCA0MS41MTk1SDQ3LjE4NjVMMjAuNjU3MiAxMy4xNjVDMjAuODQ0MSAxMy4wNTk3IDIxLjA2MDIgMTMgMjEuMjkgMTNIMzguNjc2OFoiIGZpbGw9IiNFQkVCRUIiLz4KPG1hc2sgaWQ9Im1hc2swXzEzN182ODAiIHN0eWxlPSJtYXNrLXR5cGU6YWxwaGEiIG1hc2tVbml0cz0idXNlclNwYWNlT25Vc2UiIHg9IjIwIiB5PSIxMyIgd2lkdGg9IjU0IiBoZWlnaHQ9IjY5Ij4KPHBhdGggZD0iTTM4LjY3NjggMTNDNDkuOTY2OSAxMyA1OC42NzY3IDE2LjAwMDEgNjQuODA1NyAyMkM3MC45MzQ2IDI3LjkzNTQgNzMuOTk5IDM2LjQxOTEgNzMuOTk5IDQ3LjQ1MTJDNzMuOTk5IDU4LjQxODggNzAuOTY2OCA2Ni44NzAyIDY0LjkwMjMgNzIuODA1N0M1OC45MDI0IDc4Ljc0MSA1MC4zNTQ0IDgxLjcwOSAzOS4yNTc4IDgxLjcwOUgyMS4yOUMyMC41Nzc2IDgxLjcwODggMjAuMDAwMiA4MS4xMzEzIDIwIDgwLjQxODlWMjQuODU0NUw0MC4xMDc0IDQ2LjMzMkwyNS44MDY2IDYxLjM4NjdIMzMuMTY4OUw0My41NzYyIDQ5LjU3MTNINDMuNzg4MUw1My42Mjg5IDYxLjM4NjdINjUuODA1N0w1MC43MjY2IDQ0LjcxMTlMNjQuMTc3NyAzMC40MTg5SDU3LjIzOTNMNDcuMzk5NCA0MS41MTk1SDQ3LjE4NjVMMjAuNjU3MiAxMy4xNjVDMjAuODQ0MSAxMy4wNTk3IDIxLjA2MDIgMTMgMjEuMjkgMTNIMzguNjc2OFoiIGZpbGw9IiMzNUE3NzMiLz4KPC9tYXNrPgo8ZyBtYXNrPSJ1cmwoI21hc2swXzEzN182ODApIj4KPHBhdGggZD0iTTE4LjM4NzEgMTEuMDY0N0w3NS44MDU5IDcyLjAzMThMNzQuODM4MiAxMi4zNTVMMTguMzg3MSAxMS4wNjQ3WiIgZmlsbD0idXJsKCNwYWludDBfbGluZWFyXzEzN182ODApIi8+CjwvZz4KPGRlZnM+CjxsaW5lYXJHcmFkaWVudCBpZD0icGFpbnQwX2xpbmVhcl8xMzdfNjgwIiB4MT0iMzguMDg2MiIgeTE9IjIzLjgyNDQiIHgyPSI1Ni4zNDEyIiB5Mj0iNTQuMzI1NyIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPgo8c3RvcCBzdG9wLWNvbG9yPSIjQ0FDQUNBIi8+CjxzdG9wIG9mZnNldD0iMC44ODk0MjMiIHN0b3AtY29sb3I9IndoaXRlIi8+CjwvbGluZWFyR3JhZGllbnQ+CjwvZGVmcz4KPC9zdmc+Cg==";
 
 const CSS = `
 .dexhero{
@@ -457,7 +456,7 @@ export default function DexHeroBackground({ zoom }: { zoom?: MotionValue<number>
       const posBuf = buffer(gl, positions);
       const count = positions.length / 3;
 
-      // Logo texture from the white SVG (embedded), drawn crisp at 512px (a power of two, so
+      // Logo texture from the white SVG of the active logo version (lib/brand), drawn crisp at 512px (a power of two, so
       // mipmaps work on WebGL 1 too). Flipped on upload like a three.js CanvasTexture.
       const tex = gl.createTexture();
       gl.bindTexture(gl.TEXTURE_2D, tex);
@@ -480,7 +479,7 @@ export default function DexHeroBackground({ zoom }: { zoom?: MotionValue<number>
         gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
         logoOn = 1;
       };
-      logoImg.src = LOGO_SVG;
+      logoImg.src = BRAND.heroWhite;
 
       const dpr = capDpr(2);
       let proj = perspective(FOV, 1, 0.1, 100);
@@ -599,7 +598,7 @@ export default function DexHeroBackground({ zoom }: { zoom?: MotionValue<number>
       <canvas ref={linesRef} className="dexhero-lines" />
       {/* CSS stand-in for the orb: shown until the WebGL orb draws, and kept if WebGL is missing. */}
       <div ref={fallbackRef} className="dexhero-orb-css">
-        <img src="/images/brand/dex-logo-shimmer.svg" alt="" />
+        <img src={BRAND.shimmer} alt="" />
       </div>
       <canvas ref={orbRef} />
     </div>

@@ -1,5 +1,6 @@
 import { SITE_NAME, SITE_URL, DEFAULT_DESCRIPTION } from "./seo";
 import { SOCIAL } from "./links";
+import { BRAND } from "./brand";
 
 // Site-wide structured data for Google: the Organization (logo, socials, support contact) and
 // the WebSite it publishes. FAQ pages add their own FAQPage block (FAQSection).
@@ -15,7 +16,7 @@ export function siteJsonLd() {
         name: SITE_NAME,
         legalName: "Dexponent Inc.",
         url: SITE_URL,
-        logo: { "@type": "ImageObject", url: `${SITE_URL}/icon-512.png`, width: 512, height: 512 },
+        logo: { "@type": "ImageObject", url: `${SITE_URL}${BRAND.icon512}`, width: 512, height: 512 },
         description: DEFAULT_DESCRIPTION,
         sameAs: SOCIAL.filter((s) => s.label !== "Telegram").map((s) => s.href),
         contactPoint: [{ "@type": "ContactPoint", contactType: "customer support", email: "support@dexponent.com", availableLanguage: ["English"] }],

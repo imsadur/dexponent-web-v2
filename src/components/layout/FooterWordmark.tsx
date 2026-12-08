@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { GeistSans } from "geist/font/sans";
+import { BRAND } from "../../lib/brand";
 
 // Static footer wordmark: the "DEXPONENT" outline at the same size, weight, spacing and
 // gradient stroke as the v1 liquid version, without the WebGL texture fill or flow effect.
@@ -110,7 +111,7 @@ export default function FooterWordmark({ markHref }: { markHref?: string }) {
           className="absolute"
           style={{ left: layout.mark.left, top: layout.mark.top, width: layout.mark.size, height: layout.mark.size }}
         >
-          <img src="/images/brand/dex-logo-shimmer.svg" alt="" className="block size-full max-w-none" />
+          <img src={BRAND.shimmer} alt="" className="block size-full max-w-none" />
         </Link>
       )}
       {layout && (

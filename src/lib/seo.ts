@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { BRAND } from "./brand";
 
 // Site-wide SEO: one place for the canonical origin, brand strings, share image and the
 // per-page metadata builder, so every page gets the same title / description / canonical /
@@ -13,7 +14,7 @@ export const DEFAULT_TITLE = "Dexponent: Launch & Invest in Onchain Trading Stra
 export const DEFAULT_DESCRIPTION =
   "Dexponent lets traders launch onchain funds (DTFs) and lets investors deposit into Index, Spot and Perpetual strategies on Base. Non-custodial, transparent, in beta.";
 
-export const OG_IMAGE = { url: "/og-image.png", width: 1200, height: 630, alt: "Dexponent: Where Strategy meets Capital" };
+export const OG_IMAGE = { url: BRAND.ogImage, width: 1200, height: 630, alt: "Dexponent: Where Strategy meets Capital" };
 
 export const KEYWORDS = [
   "Dexponent",

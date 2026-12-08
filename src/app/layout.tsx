@@ -6,6 +6,7 @@ import NewFooter from "../components/layout/NewFooter";
 import PageLoader from "../components/layout/PageLoader";
 import { DEFAULT_DESCRIPTION, DEFAULT_TITLE, KEYWORDS, SITE_NAME, SITE_URL, pageMeta } from "../lib/seo";
 import { siteJsonLd } from "../lib/jsonld";
+import { BRAND } from "../lib/brand";
 
 const archivo = localFont({
   src: "../assets/fonts/archivo-latin-wdth-normal.woff2",
@@ -44,6 +45,14 @@ export const metadata: Metadata = {
   formatDetection: { telephone: false, email: false, address: false },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 } },
   appleWebApp: { title: SITE_NAME, statusBarStyle: "black-translucent" },
+  // favicons of the active logo version (lib/brand)
+  icons: {
+    icon: [
+      { url: BRAND.favicon, sizes: "48x48" },
+      { url: BRAND.faviconSvg, type: "image/svg+xml" },
+    ],
+    apple: [{ url: BRAND.appleIcon, sizes: "180x180", type: "image/png" }],
+  },
 };
 
 export const viewport: Viewport = {

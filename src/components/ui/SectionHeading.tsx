@@ -2,6 +2,7 @@
 
 import React from "react";
 import { motion } from "framer-motion";
+import { BRAND } from "../../lib/brand";
 
 // Shared section title pieces (homepage Capabilities / How it works, and every inner page): green eyebrow with the
 // Dex mark, and an H2 whose lines each rise out of their own clipped box (DESIGN §8.7).
@@ -20,7 +21,7 @@ const EYEBROW = "flex items-center gap-[4px] text-[16px] uppercase leading-[24px
 const Mark = () => (
   <span className="relative size-[22px] shrink-0">
     <img
-      src="/images/capabilities/eyebrow-logo.svg"
+      src={BRAND.eyebrow}
       alt=""
       aria-hidden
       className="absolute left-[4.78px] top-[2.06px] h-[17.417px] w-[13.688px] max-w-none"

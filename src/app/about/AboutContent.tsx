@@ -11,6 +11,7 @@ import WorldPresenceMap from "../../components/effects/WorldPresenceMap";
 import { ShieldLayers, DataRingsPortal } from "../../components/effects/lazy";
 import { PROTECTION_LAYERS_IMG } from "../../components/effects/sceneConfig";
 import NudgeBanner from "../../components/sections/NudgeBanner";
+import { BRAND } from "../../lib/brand";
 
 // Same section language as the DTF guide and homepage: two-column SectionHeader title blocks
 // (green eyebrow, clipped line-reveal H2, right-aligned aside), #161719 cards, no dividers
@@ -134,7 +135,7 @@ function CompanySection() {
             transition={{ duration: 0.8, ease: EASE }}
             className="relative size-[88px] shrink-0"
           >
-            <img src="/images/about/company-logo.svg" alt="Dexponent" width={54.752} height={69.667} className="absolute left-[19.13px] top-[8.25px] h-[69.667px] w-[54.752px] max-w-none" />
+            <img src={BRAND.mark} alt="Dexponent" width={54.752} height={69.667} className="absolute left-[19.13px] top-[8.25px] h-[69.667px] w-[54.752px] max-w-none" />
           </motion.div>
           <div className="flex w-full flex-col items-center gap-1">
             <h2 className={`${GEIST_HEADING} text-[36px] font-medium leading-[44px] text-white sm:text-[48px] sm:leading-[58px]`}>

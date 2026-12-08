@@ -9,6 +9,7 @@ import { usePathname } from "next/navigation";
 import { NAV_MENU } from "../../lib/content";
 import Letter3DButton from "../ui/Letter3DButton";
 import RollLink from "../ui/RollLink";
+import { BRAND } from "../../lib/brand";
 
 // Wordmark font: one weight, not preloaded (the system fallback is visually close for 23px text).
 const anuphan = Anuphan({ subsets: ["latin"], weight: ["500"], display: "swap", preload: false });
@@ -113,7 +114,7 @@ export default function Navbar() {
         >
           <div className="flex h-[68px] items-center justify-between gap-[24px] px-[24px]">
             <Link ref={brandRef} href="/" onClick={close} className="flex shrink-0 items-center gap-[4px]" aria-label="Dexponent home">
-              <img src="/images/brand/dex-logo-shimmer.svg" alt="" className="size-[32px] shrink-0" />
+              <img src={BRAND.shimmer} alt="" className="size-[32px] shrink-0" />
               <span className={`${anuphan.className} text-[23px] font-medium leading-none text-white`}>Dexponent</span>
             </Link>
             <button
