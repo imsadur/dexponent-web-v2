@@ -1,20 +1,14 @@
 import React from "react";
 import type { Metadata } from "next";
 import LiquidityProvidersContent from "./LiquidityProvidersContent";
+import { pageMeta } from "../../lib/seo";
 
-export const metadata: Metadata = {
-  title: "Dexponent | Liquidity Providers",
+export const metadata: Metadata = pageMeta({
+  title: "Dexponent for Liquidity Providers: Invest in Strategies",
   description:
-    "Invest in strategies, not just tokens. Discover DTFs created by everyday traders and deposit into the ones that suit your goals and risk appetite.",
-  openGraph: {
-    title: "Dexponent for Liquidity Providers",
-    description: "Discover strategies created by everyday traders and explore new ways to earn with your crypto.",
-    url: "https://dexponent.com/liquidity-providers",
-    siteName: "Dexponent",
-    images: [{ url: "/images/og-image.png", width: 1200, height: 630 }],
-    type: "website",
-  },
-};
+    "Invest in strategies, not just tokens. Discover trader-run DTFs on Dexponent, deposit USDC into non-custodial vaults on Base and track every position onchain.",
+  path: "/liquidity-providers",
+});
 
 export default function LiquidityProvidersPage() {
   return <LiquidityProvidersContent />;

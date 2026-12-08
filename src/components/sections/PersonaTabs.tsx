@@ -6,11 +6,11 @@ import { Icon, type Pillar } from "../ui/PillarGrid";
 import { EASE, VIEWPORT } from "../ui/SectionHeading";
 import { PERSONA_GRAPHICS } from "./PersonaGraphics";
 
-// "Built for people like you" personas as six selectable cards, straight on the section's grey:
-// one row of cards (the persona's icon on a soft tile, the name under it; sideways-scrolling on
-// phones and tablets), the selected card ringed in the CTA green. Below, the animated graphic
-// slides in on the left and the title and copy on the right, both bottom-aligned; fixed
-// heights so the page doesn't jump. ARIA tabs: arrow keys / Home / End move between them.
+// "Built for people like you" personas as six selectable oval chips, straight on the section's grey:
+// one row of chips (the persona's icon on a round tile, the name beside it; sideways-scrolling on
+// phones and tablets), the selected chip ringed in the CTA green. Below, the animated graphic
+// (80% width on phones; on desktop its column is sized to the same width) slides in on the left and the title and copy on the right, both
+// bottom-aligned; fixed heights so the page doesn't jump. ARIA tabs: arrow keys / Home / End move between them.
 
 const short = (title: string) => title.replace(/^The\s+/, "");
 
@@ -49,13 +49,13 @@ export default function PersonaTabs({ items }: { items: readonly Pillar[] }) {
       viewport={VIEWPORT}
       transition={{ duration: 0.8, ease: EASE, delay: 0.1 }}
     >
-      {/* six persona cards in one row (sideways-scrolling on phones and tablets): the persona's icon
-          on a soft tile with the name under it; the selected card turns deep green with the CTA-green ring */}
+      {/* six persona chips in one row (sideways-scrolling on phones and tablets): the persona's icon
+          on a round tile with the name beside it; the selected chip turns deep green with the CTA-green ring */}
       <div
         role="tablist"
         aria-label="Personas"
         onKeyDown={onKey}
-        className="-mx-5 flex snap-x gap-3 overflow-x-auto px-5 py-1 [scrollbar-width:none] [mask-image:linear-gradient(90deg,transparent,#000_20px,#000_calc(100%-20px),transparent)] lg:mx-0 lg:grid lg:grid-cols-6 lg:gap-4 lg:overflow-visible lg:px-0 lg:[mask-image:none] [&::-webkit-scrollbar]:hidden"
+        className="-mx-5 flex snap-x gap-3 overflow-x-auto px-5 py-1 [scrollbar-width:none] [mask-image:linear-gradient(90deg,transparent,#000_20px,#000_calc(100%-20px),transparent)] lg:mx-0 lg:flex-wrap lg:overflow-visible lg:px-0 lg:[mask-image:none] [&::-webkit-scrollbar]:hidden"
       >
         {items.map((it, i) => {
           const on = i === active;
@@ -72,12 +72,12 @@ export default function PersonaTabs({ items }: { items: readonly Pillar[] }) {
               aria-controls={`${base}-panel`}
               tabIndex={on ? 0 : -1}
               onClick={() => select(i)}
-              className={`group/tab flex w-[156px] shrink-0 snap-center flex-col items-start gap-6 rounded-[14px] p-4 text-left transition-[background-color,box-shadow] duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#3dc486] sm:w-[180px] lg:w-auto ${
+              className={`group/tab flex shrink-0 snap-center items-center gap-2.5 whitespace-nowrap rounded-full py-2 pl-2 pr-5 text-left transition-[background-color,box-shadow] duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#3dc486] ${
                 on ? "bg-[#01563e] shadow-[inset_0_0_0_2px_#3dc486]" : "bg-white/[0.035] hover:bg-white/[0.06]"
               }`}
             >
-              <span aria-hidden className={`grid size-12 place-items-center rounded-[12px] transition-colors duration-300 ${on ? "bg-black/20" : "bg-white/[0.06] group-hover/tab:bg-white/[0.09]"}`}>
-                <Icon name={it.icon} className={`size-6 transition-colors duration-300 ${on ? "text-[#7dffae]" : "text-white/60 group-hover/tab:text-white/80"}`} />
+              <span aria-hidden className={`grid size-9 place-items-center rounded-full transition-colors duration-300 ${on ? "bg-black/20" : "bg-white/[0.06] group-hover/tab:bg-white/[0.09]"}`}>
+                <Icon name={it.icon} className={`size-[18px] transition-colors duration-300 ${on ? "text-[#7dffae]" : "text-white/60 group-hover/tab:text-white/80"}`} />
               </span>
               <span className={`text-[14px] font-medium leading-[18px] transition-colors duration-300 sm:text-[15px] ${on ? "text-white" : "text-white/65 group-hover/tab:text-white"}`}>
                 {short(it.title)}
@@ -91,10 +91,10 @@ export default function PersonaTabs({ items }: { items: readonly Pillar[] }) {
         id={`${base}-panel`}
         role="tabpanel"
         aria-labelledby={`${base}-tab-${active}`}
-        className="mt-10 grid grid-cols-1 items-end gap-8 sm:mt-14 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-16"
+        className="mt-10 grid grid-cols-1 items-end gap-4 sm:mt-14 lg:grid-cols-[minmax(0,15fr)_minmax(0,16fr)] lg:gap-[110px]"
       >
         {/* left: the persona's animated graphic */}
-        <div ref={stage} className="relative aspect-[3/2] w-full">
+        <div ref={stage} className="relative mx-auto aspect-[3/2] w-[80%] lg:mx-0 lg:w-full">
           <div aria-hidden className="pointer-events-none absolute inset-[-10%] bg-[radial-gradient(ellipse_55%_55%_at_50%_50%,rgba(61,196,134,0.12),transparent_70%)]" />
           <AnimatePresence mode="wait" initial={false}>
             <motion.div

@@ -1340,17 +1340,9 @@ export const ABOUT = {
     ],
   },
   company: {
-    eyebrow: "Company",
-    name: "Dexponent Inc.",
-    // Figma 337:486: incorporation line, then the registered office (label + two lines)
-    lines: [
-      "Incorporated in the British Virgin Islands, Company Number 2122012.",
-      {
-        // PLACEHOLDER: dummy Singapore address, replace with the real one before launch.
-        label: "Registered office:",
-        lines: ["Level 12, 1 Sample Street,", "Singapore 000001."],
-      },
-    ] as const,
+    name: "Dexponent",
+    // PLACEHOLDER: dummy Singapore address, replace with the real one before launch.
+    address: ["Level 12, 1 Sample Street,", "Singapore 000001."] as const,
   },
 };
 

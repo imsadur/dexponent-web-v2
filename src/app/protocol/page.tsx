@@ -1,20 +1,14 @@
 import React from "react";
 import type { Metadata } from "next";
 import ProtocolContent from "./ProtocolContent";
+import { pageMeta } from "../../lib/seo";
 
-export const metadata: Metadata = {
-  title: "Dexponent | Protocol",
+export const metadata: Metadata = pageMeta({
+  title: "Dexponent Protocol: How DTFs Work Onchain",
   description:
-    "How Dexponent's DTF protocol works: composability, ownership, on-chain verifiability and the trust model behind Index, Spot and Perpetual strategies on Base.",
-  openGraph: {
-    title: "Dexponent Protocol",
-    description: "Tokenized assets, managed by DTFs. The mechanics behind the Base mainnet beta.",
-    url: "https://dexponent.com/protocol",
-    siteName: "Dexponent",
-    images: [{ url: "/images/og-image.png", width: 1200, height: 630 }],
-    type: "website",
-  },
-};
+    "How the Dexponent DTF protocol works: non-custodial vaults, onchain verifiability, defined manager permissions and the lifecycle of Index, Spot and Perp DTFs.",
+  path: "/protocol",
+});
 
 export default function ProtocolPage() {
   return <ProtocolContent />;

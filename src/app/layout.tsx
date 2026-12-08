@@ -1,8 +1,11 @@
+import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import "../styles/globals.css";
 import Navbar from "../components/layout/Navbar";
 import NewFooter from "../components/layout/NewFooter";
 import PageLoader from "../components/layout/PageLoader";
+import { DEFAULT_DESCRIPTION, DEFAULT_TITLE, KEYWORDS, SITE_NAME, SITE_URL, pageMeta } from "../lib/seo";
+import { siteJsonLd } from "../lib/jsonld";
 
 const archivo = localFont({
   src: "../assets/fonts/archivo-latin-wdth-normal.woff2",
@@ -29,28 +32,23 @@ const jetbrains = localFont({
   preload: false,
 });
 
-export const metadata = {
-  metadataBase: new URL("https://dexponent.com"),
-  title: "Dexponent | Launch and invest in onchain funds",
-  description:
-    "Launch and explore Index, Spot and Perpetual DTFs on the Base mainnet beta. Onchain funds for strategy managers and LPs.",
-  icons: { icon: "/images/brand/dex_logo_icon_green.svg" },
-  openGraph: {
-    title: "Dexponent | Launch and invest in onchain funds",
-    description: "Index, Spot and Perpetual DTFs, live in beta on Base.",
-    url: "https://dexponent.com",
-    siteName: "Dexponent",
-    images: [{ url: "/images/og-image.png", width: 1200, height: 630 }],
-    type: "website",
-  },
-  twitter: { card: "summary_large_image", site: "@0xDexponent" },
+export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
+  ...pageMeta({ title: DEFAULT_TITLE, description: DEFAULT_DESCRIPTION, path: "/" }),
+  applicationName: SITE_NAME,
+  keywords: KEYWORDS,
+  authors: [{ name: SITE_NAME, url: SITE_URL }],
+  creator: SITE_NAME,
+  publisher: SITE_NAME,
+  category: "finance",
+  formatDetection: { telephone: false, email: false, address: false },
+  robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 } },
+  appleWebApp: { title: SITE_NAME, statusBarStyle: "black-translucent" },
 };
 
-export const viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f3f6fa" },
-    { media: "(prefers-color-scheme: dark)", color: "#0d0f0f" },
-  ],
+export const viewport: Viewport = {
+  themeColor: "#0d0f0f",
+  colorScheme: "dark",
 };
 
 export default function RootLayout({
@@ -61,6 +59,7 @@ export default function RootLayout({
   return (
     <html lang="en" data-scroll-behavior="smooth" className={`${archivo.variable} ${publicSans.variable} ${jetbrains.variable}`}>
       <body>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: siteJsonLd() }} />
         <PageLoader />
         <main className="relative z-10 min-h-screen w-full overflow-x-clip">
           <Navbar />

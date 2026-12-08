@@ -1,19 +1,14 @@
 import React from "react";
 import type { Metadata } from "next";
 import PressReleaseContent from "./PressReleaseContent";
+import { pageMeta } from "../../lib/seo";
 
-export const metadata: Metadata = {
-  title: "Dexponent | Press Release",
-  description: "News and insights on Dexponent strategies, partnerships and product announcements.",
-  openGraph: {
-    title: "Dexponent Press Release",
-    description: "News and insights on Dexponent strategies.",
-    url: "https://dexponent.com/pressrelease",
-    siteName: "Dexponent",
-    images: [{ url: "/images/og-image.png", width: 1200, height: 630 }],
-    type: "website",
-  },
-};
+export const metadata: Metadata = pageMeta({
+  title: "Dexponent Press Releases & News",
+  description:
+    "The latest Dexponent news, press releases and product announcements, including new DTF types, partnerships and updates from the Base mainnet beta.",
+  path: "/pressrelease",
+});
 
 export default function PressReleasePage() {
   return <PressReleaseContent />;

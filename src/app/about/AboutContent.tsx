@@ -109,14 +109,12 @@ export default function AboutContent() {
 // section and drifts as the section scrolls past, so more of it is revealed while scrolling.
 // Company (Figma 337:486): the office photo fills the whole section, under a flat 50% black wash.
 // The photo is taller than the section and drifts as the section scrolls past, so more of it is
-// revealed while scrolling. Copy centred: 88px Dex logo, green eyebrow, 48/74 semibold name,
-// 24/32 incorporation line, then the registered office (label semibold) at 20/32.
+// revealed while scrolling. Copy centred: 88px Dex logo, the company name, then the office address.
 function CompanySection() {
   const ref = useRef<HTMLElement>(null);
   const reduce = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
   const y = useTransform(scrollYProgress, [0, 1], reduce ? ["0%", "0%"] : ["-14%", "14%"]);
-  const [incorporated, office] = ABOUT.company.lines;
 
   return (
     <section
@@ -139,22 +137,18 @@ function CompanySection() {
             <img src="/images/about/company-logo.svg" alt="Dexponent" width={54.752} height={69.667} className="absolute left-[19.13px] top-[8.25px] h-[69.667px] w-[54.752px] max-w-none" />
           </motion.div>
           <div className="flex w-full flex-col items-center gap-1">
-            <p className="text-[16px] uppercase leading-[24px] text-[#3dc486] sm:text-[20px]">{ABOUT.company.eyebrow}</p>
             <h2 className={`${GEIST_HEADING} text-[36px] font-medium leading-[44px] text-white sm:text-[48px] sm:leading-[58px]`}>
               {ABOUT.company.name}
             </h2>
-            <p className="text-[18px] leading-[28px] text-white [text-wrap:balance] sm:text-[22px] sm:leading-[30px]">{incorporated}</p>
-            <p className="mt-6 text-[16px] leading-[28px] text-white [text-wrap:balance] sm:mt-8 sm:text-[18px] sm:leading-[28px]">
-              <span className="font-semibold">{office.label}</span>
-              <br />
-              {office.lines.map((l, k) => (
+            <address className="mt-3 text-[18px] not-italic leading-[28px] text-white [text-wrap:balance] sm:mt-4 sm:text-[22px] sm:leading-[32px]">
+              {ABOUT.company.address.map((l, k) => (
                 <React.Fragment key={l}>
                   {k > 0 && <br className="hidden sm:block" />}
                   {k > 0 && " "}
                   {l}
                 </React.Fragment>
               ))}
-            </p>
+            </address>
           </div>
         </motion.div>
       </div>
